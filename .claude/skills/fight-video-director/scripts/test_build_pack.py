@@ -69,15 +69,56 @@ class BuildPackTest(unittest.TestCase):
         self.assertIn("add 'translation'", self.errors())
 
     def test_real_people_are_stylized_and_not_quoted(self):
-        self.fight["category"] = "real"
+        for fighter in self.fight["fighters"]:
+            fighter["origin"] = "named_person"
         self.fight["shots"][1]["line"] = {"speaker": "A", "text": "No.", "delivery": "low"}
-        self.assertIn("never live action", self.errors())
+        self.assertIn("can be realistic", self.errors())
         self.assertIn("real person's mouth", self.errors())
 
     def test_anime_needs_originals_and_hides_names(self):
-        self.fight["category"] = "anime"
-        self.assertIn("need an 'original'", self.errors())
+        for fighter in self.fight["fighters"]:
+            fighter["origin"] = "anime"
+        self.assertIn("needs an 'original'", self.errors())
         self.assertIn("contains the name(s)", self.errors())
+
+    def test_look_follows_the_fighters(self):
+        cases = {
+            ("anime", "anime"): "anime", ("anime", "cartoon"): "anime", ("cartoon", "cartoon"): "cartoon",
+            ("cartoon", "real_world"): "cartoon", ("comic", "game"): "comic", ("game", "game"): "game",
+            ("film", "real_world"): "stylized", ("named_person", "real_world"): "stylized",
+            ("anime", "named_person"): "anime", ("real_world", "real_world"): "realistic",
+        }
+        for origins, family in cases.items():
+            for order in (origins, origins[::-1]):
+                with self.subTest(order):
+                    self.assertEqual(bp.expected_family(set(order)), family)
+
+    def set_style(self, origin, family, medium, **more):
+        for fighter in self.fight["fighters"]:
+            fighter["origin"] = origin
+        self.fight["style"].update(family=family, medium=medium, **more)
+        return " | ".join(bp.check_style(self.fight)[0])
+
+    def test_wrong_look_is_rejected_unless_requested(self):
+        self.assertIn("should look cartoon", self.set_style("cartoon", "anime", "2d"))
+        self.assertEqual(self.set_style("cartoon", "anime", "2d", requested=True), "")
+        self.assertEqual(self.set_style("real_world", "stylized", "3d", requested=True), "")
+
+    def test_a_request_cannot_make_named_or_owned_fighters_realistic(self):
+        for origin in ("named_person", "film", "anime"):
+            with self.subTest(origin):
+                self.assertIn("can be realistic", self.set_style(origin, "realistic", "live_action", requested=True))
+
+    def test_mixed_fight_protects_only_the_named_person(self):
+        self.fight["fighters"][0]["origin"] = "named_person"
+        line = {"text": "No.", "delivery": "low"}
+        self.fight["shots"][1]["line"] = {**line, "speaker": "B"}
+        self.assertNotIn("real person's mouth", self.errors())
+        self.fight["shots"][1]["line"] = {**line, "speaker": "A"}
+        self.assertIn("real person's mouth", self.errors())
+
+    def test_realistic_start_frame_is_not_an_illustration(self):
+        self.assertIn("film still", bp.render_start_frame(self.fight))
 
     def test_original_version_replaces_both_designs(self):
         for key, fighter in zip("AB", self.fight["fighters"]):

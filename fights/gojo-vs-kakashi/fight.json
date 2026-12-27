@@ -1,12 +1,12 @@
 {
   "title": "Gojo vs Kakashi",
-  "category": "anime",
   "duration": 30,
   "aspect": "16:9",
   "logline": "Nothing can touch {A}, not even the rain, until {B} studies how the rain falls and finds the one instant when something can.",
   "rule": "An invisible barrier stops everything a finger's width from {A}, so raindrops hang in the air around him. The barrier opens for an instant whenever {A} strikes. {B} can only win by seeing that instant.",
   "outcome": "Gojo is standing and Kakashi is spent, but Gojo was touched. Fans can argue that either one won.",
   "style": {
+    "family": "anime",
     "medium": "2d",
     "look": "Hand-drawn 2D action animation, raw black ink lines of uneven weight, sharp two-tone cel shading, flat color, hand-painted rainy backgrounds",
     "avoid": "3D rendering, plastic gloss, smooth gradients, soft glow over everything, floaty motion",
@@ -15,6 +15,7 @@
   "fighters": [
     {
       "name": "Satoru Gojo",
+      "origin": "anime",
       "label": "Blindfolded Sorcerer",
       "look": "Very tall, slim young man, snow-white hair standing straight up, both eyes hidden behind a black cloth strip, relaxed grin, loose easy posture",
       "outfit": "Plain black high-collared jacket zipped to the chin, slim black trousers, black shoes, bare hands",
@@ -31,6 +32,7 @@
     },
     {
       "name": "Kakashi Hatake",
+      "origin": "anime",
       "label": "Masked Tactician",
       "look": "Lean man of medium height, ash-grey spiky hair swept hard to one side, dark cloth mask over nose and mouth, left eye covered by a slanted steel-plated headband, right eye dark and sleepy",
       "outfit": "Olive green padded vest with chest pockets over a navy long-sleeved shirt, navy trousers bandaged at the shins, open-toed sandals, fingerless gloves with a metal plate on the back of the hand",

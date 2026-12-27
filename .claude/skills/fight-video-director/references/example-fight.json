@@ -1,19 +1,20 @@
 {
   "title": "Samurai vs Janissary",
-  "category": "history",
   "duration": 30,
   "aspect": "16:9",
   "logline": "On a fogbound shore, {A} must get past one volley and a wall of short, fast cuts before the tide takes the ground between him and {B}.",
   "rule": "{B} owns the distance with one shot and the close range with a curved blade; {A} owns only the single step in between, and the rising tide keeps moving where that step is.",
   "outcome": "Debatable. Both blades stop at the throat at the same moment, but the janissary's second hand holds a dagger the samurai has not seen.",
   "style": {
+    "family": "realistic",
     "medium": "live_action",
-    "look": "Period war film on 35mm, natural overcast light, visible breath, real wet wool, lacquer and steel, weighty deliberate movement, shallow depth of field in close shots",
+    "look": "Photorealistic period war film on 35mm, natural overcast light, visible breath, real wet wool, lacquer and steel, weighty deliberate movement, shallow depth of field in close shots",
     "avoid": "video game look, plastic skin, clean costumes, weightless swords, slow motion throughout, extra soldiers"
   },
   "fighters": [
     {
       "name": "Samurai",
+      "origin": "real_world",
       "label": "Samurai",
       "look": "Japanese man of about forty, weathered face, thin moustache, topknot under an iron helmet with a small gold crescent, compact and very still",
       "outfit": "Black lacquered lamellar armor laced in deep indigo cord, large square shoulder guards, dark hakama tucked into shin guards, straw sandals, one long curved katana, empty scabbard at the left hip",
@@ -23,6 +24,7 @@
     },
     {
       "name": "Janissary",
+      "origin": "real_world",
       "label": "Janissary",
       "look": "Ottoman man of about thirty, long dark moustache, no beard, strong nose, tall and loose in the shoulders",
       "outfit": "Tall white felt cap falling behind the neck with a brass plume holder, long crimson wool coat with the front hems tucked into a wide sash, loose blue trousers, yellow leather boots, matchlock musket, curved kilij sabre with a flared tip, small dagger in the sash",

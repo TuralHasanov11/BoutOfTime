@@ -20,8 +20,14 @@ from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
-CATEGORIES = {"anime", "fiction", "real", "history"}
-MEDIUMS = {"2d", "3d", "live_action"}
+# Where a fighter comes from decides how the fight looks.
+OWNED = {"anime", "cartoon", "comic", "game", "film"}
+ORIGINS = OWNED | {"named_person", "real_world"}
+# The first origin found in the matchup sets the family, so a mixed fight has one answer.
+FAMILY_ORDER = (("anime", "anime"), ("comic", "comic"), ("cartoon", "cartoon"), ("game", "game"),
+                ("film", "stylized"), ("named_person", "stylized"), ("real_world", "realistic"))
+FAMILY_MEDIUMS = {"anime": {"2d"}, "comic": {"2d"}, "cartoon": {"2d", "3d"}, "game": {"3d"},
+                  "stylized": {"2d", "3d"}, "realistic": {"live_action"}}
 ASPECTS = {"16:9", "9:16"}
 SPEAKERS = {"A", "B", "announcer"}
 
@@ -73,20 +79,20 @@ def check_shape(fight: dict) -> list[str]:
     if not isinstance(fight, dict):
         return ["fight.json must hold one object"]
     errors = required(fight, {
-        "title": str, "category": str, "duration": int, "aspect": str, "logline": str, "rule": str,
+        "title": str, "duration": int, "aspect": str, "logline": str, "rule": str,
         "outcome": str, "style": dict, "fighters": list, "arena": dict, "start_frame": str,
         "shots": list, "sound": str, "youtube": dict,
     }, "fight")
     if errors:
         return errors
-    errors += required(fight["style"], {"medium": str, "look": str, "avoid": str}, "style")
+    errors += required(fight["style"], {"family": str, "medium": str, "look": str, "avoid": str}, "style")
     errors += required(fight["arena"], {"place": str, "light": str, "reactive": str}, "arena")
     errors += required(fight["youtube"], {
         "title": str, "hook": str, "tags": list, "thumbnail": str, "pinned_comment": str}, "youtube")
     if len(fight["fighters"]) != 2 or not all(isinstance(f, dict) for f in fight["fighters"]):
         return errors + ["fighters: exactly two are needed (A on the left, B on the right)"]
     for key, fighter in zip("AB", fight["fighters"]):
-        errors += required(fighter, {"name": str, "label": str, "look": str, "outfit": str,
+        errors += required(fighter, {"name": str, "origin": str, "label": str, "look": str, "outfit": str,
                                      "voice": str, "power": str, "color": str}, f"fighter {key}")
         if fighter.get("original") is not None:
             errors += required(fighter["original"], {"label": str, "look": str, "outfit": str},
@@ -169,7 +175,8 @@ def check_dialogue(fight: dict) -> tuple[list[str], list[str]]:
         line, seconds = shot["line"], shot["end"] - shot["start"]
         if line["speaker"] not in SPEAKERS:
             errors.append(f"shot {i} line: speaker must be A, B or announcer")
-        if fight["category"] == "real" and line["speaker"] in "AB":
+        speaker = dict(zip("AB", fight["fighters"])).get(line["speaker"])
+        if speaker and speaker["origin"] == "named_person":
             errors.append(f"shot {i} line: do not put invented words in a real person's mouth; use the announcer")
         cjk = len(CJK.findall(line["text"]))
         rate, limit, unit = (cjk / seconds, 7, "characters") if cjk else (len(line["text"].split()) / seconds, 2.6, "words")
@@ -180,23 +187,42 @@ def check_dialogue(fight: dict) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
+def expected_family(origins: set[str]) -> str:
+    return next(family for origin, family in FAMILY_ORDER if origin in origins)
+
+
+def check_style(fight: dict) -> tuple[list[str], list[str]]:
+    style = fight["style"]
+    origins = {f["origin"] for f in fight["fighters"]}
+    if origins - ORIGINS:
+        return [f"fighters: origin must be one of {', '.join(sorted(ORIGINS))}"], []
+    if style["family"] not in FAMILY_MEDIUMS:
+        return [f"style.family: must be one of {', '.join(sorted(FAMILY_MEDIUMS))}"], []
+    errors = []
+    allowed = FAMILY_MEDIUMS[style["family"]]
+    if style["medium"] not in allowed:
+        errors.append(f"style.medium: a {style['family']} look needs {' or '.join(sorted(allowed))}")
+    realistic = style["family"] == "realistic" or style["medium"] == "live_action"
+    if realistic and origins != {"real_world"}:
+        errors.append("style: only invented real-world fighters can be realistic; named people and owned characters stay stylized")
+    expected = expected_family(origins)
+    if style["family"] != expected and style.get("requested") is not True:
+        errors.append(f"style.family: this matchup should look {expected}, not {style['family']}; "
+                      "set style.requested to true only if the user asked for another look")
+    return errors, []
+
+
 def check_safety(fight: dict) -> tuple[list[str], list[str]]:
     errors, warnings = [], []
-    category, medium = fight["category"], fight["style"]["medium"]
-    if category not in CATEGORIES:
-        errors.append(f"category: must be one of {', '.join(sorted(CATEGORIES))}")
-    if medium not in MEDIUMS:
-        errors.append(f"style.medium: must be one of {', '.join(sorted(MEDIUMS))}")
     if fight["aspect"] not in ASPECTS:
         errors.append(f"aspect: must be one of {', '.join(sorted(ASPECTS))}")
-    if category == "real" and medium == "live_action":
-        errors.append("style: real people must be clearly stylized (2d or 3d), never live action")
     for i, shot in enumerate(fight["shots"], 1):
         found = GORE.search(" ".join((shot["action"], shot.get("sound", ""))))
         if found:
             errors.append(f"shot {i}: '{found.group()}' risks a refusal and ad limits; show dust, sparks or cracked armor")
-    if category in ("anime", "fiction") and not all(f.get("original") for f in fight["fighters"]):
-        errors.append("fighters: anime and fiction need an 'original' design each, for the backup version")
+    for key, fighter in zip("AB", fight["fighters"]):
+        if fighter["origin"] in OWNED and not fighter.get("original"):
+            errors.append(f"fighter {key}: a character someone owns needs an 'original' design, for the backup version")
     a, b = fight["fighters"]
     for field in ("label", "color"):
         if a[field].strip().lower() == b[field].strip().lower():
@@ -205,17 +231,16 @@ def check_safety(fight: dict) -> tuple[list[str], list[str]]:
 
 
 def name_tokens(fight: dict) -> set[str]:
-    words = (w for f in fight["fighters"] for w in re.findall(r"[^\W\d_]{3,}", f["name"]))
+    words = (w for f in fight["fighters"] if f["origin"] != "real_world" for w in re.findall(r"[^\W\d_]{3,}", f["name"]))
     return {w.lower() for w in words} - NAME_STOPWORDS
 
 
 def check_prompts(fight: dict, prompts: dict[str, str], openart: dict) -> tuple[list[str], list[str]]:
     errors, warnings = [], []
-    if fight["category"] != "history":
-        for file, text in prompts.items():
-            leaked = sorted(t for t in name_tokens(fight) if re.search(rf"\b{re.escape(t)}\b", text, re.I))
-            if leaked:
-                errors.append(f"{file}: contains the name(s) {', '.join(leaked)}; describe the look instead")
+    for file, text in prompts.items():
+        leaked = sorted(t for t in name_tokens(fight) if re.search(rf"\b{re.escape(t)}\b", text, re.I))
+        if leaked:
+            errors.append(f"{file}: contains the name(s) {', '.join(leaked)}; describe the look instead")
     limits = {"video": openart["video"]["max_prompt_chars"], "backup": openart["backup"]["max_prompt_chars"]}
     for file, text in prompts.items():
         limit = limits["backup"] if "backup-model" in file else limits["video"]
@@ -240,7 +265,7 @@ def check_youtube(fight: dict) -> tuple[list[str], list[str]]:
 
 def cast(fight: dict, original: bool) -> dict[str, dict]:
     """Fighters keyed A and B; `original` swaps in the original designs."""
-    return {k: {**f, **(f["original"] if original else {})} for k, f in zip("AB", fight["fighters"])}
+    return {k: {**f, **((f.get("original") or {}) if original else {})} for k, f in zip("AB", fight["fighters"])}
 
 
 def fill(text: str, fighters: dict[str, dict]) -> str:
@@ -298,7 +323,7 @@ def render_video(fight: dict, original: bool = False, references: bool = False) 
                    "Neither image is a frame of the video.")
     else:
         opening = ("START FRAME. The video begins exactly on the start frame. Keep its characters, clothes, "
-                   "place, light and drawing style in every shot.")
+                   "place, light and visual style in every shot.")
     blocks = [
         f"{fight['duration']}-second fight scene, {n} shots, hard cuts between shots. {sentence(fill(fight['logline'], fighters))}",
         opening,
@@ -332,8 +357,9 @@ def render_video(fight: dict, original: bool = False, references: bool = False) 
 def render_start_frame(fight: dict, original: bool = False) -> str:
     fighters = cast(fight, original)
     a, b = fighters["A"], fighters["B"]
+    kind = "photorealistic film still" if fight["style"]["medium"] == "live_action" else "illustration"
     return fill("\n\n".join((
-        f"One single {fight['aspect']} illustration: the opening frame of a fight scene. Not a poster, not a collage, no split screen.",
+        f"One single {fight['aspect']} {kind}: the opening frame of a fight scene. Not a poster, not a collage, no split screen.",
         f"STYLE. {sentence(fight['style']['look'])} Both fighters in this one style. Avoid: {sentence(fight['style']['avoid'])}",
         f"LEFT, facing right: {a['label'].upper()}. {describe(a)}",
         f"RIGHT, facing left: {b['label'].upper()}. {describe(b)}",
@@ -355,7 +381,7 @@ def render_character(fight: dict, key: str, original: bool = False) -> str:
 
 def build_prompts(fight: dict, openart: dict) -> dict[str, str]:
     files = {"1-start-frame.txt": render_start_frame(fight), "2-video.txt": render_video(fight)}
-    if all(f.get("original") for f in fight["fighters"]):
+    if any(f.get("original") for f in fight["fighters"]):
         files["original-1-start-frame.txt"] = render_start_frame(fight, original=True)
         files["original-2-video.txt"] = render_video(fight, original=True)
     if fight["duration"] <= openart["backup"]["max_seconds"]:
@@ -410,7 +436,7 @@ def render_page(fight: dict, prompts: dict[str, str], openart: dict) -> str:
     review = [
         "Both fighters still look like the start frame, in every shot.",
         "You can follow who hits whom, and each hit gets a reaction.",
-        "One drawing style throughout, with no drift to glossy 3D." if fight["style"]["medium"] == "2d"
+        f"One {fight['style']['family']} look throughout, with no drift to glossy 3D." if fight["style"]["medium"] == "2d"
         else "One look throughout, from the first shot to the last.",
         "Hands are clean, nobody extra walks in, and no writing appears.",
         "The ending is quiet and the last beat lands.",
@@ -471,7 +497,7 @@ def check(fight: dict, openart: dict) -> tuple[list[str], list[str], dict[str, s
     if shape:
         return shape, [], {}
     prompts = build_prompts(fight, openart)
-    results = [check_timing(fight, openart), check_shots(fight), check_dialogue(fight), check_safety(fight),
+    results = [check_timing(fight, openart), check_shots(fight), check_dialogue(fight), check_style(fight), check_safety(fight),
                check_prompts(fight, prompts, openart), check_youtube(fight)]
     return [e for r in results for e in r[0]], [w for r in results for w in r[1]], prompts
 
