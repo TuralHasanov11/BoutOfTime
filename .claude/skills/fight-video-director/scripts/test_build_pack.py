@@ -9,7 +9,7 @@ import build_pack as bp
 ROOT = bp.ASSETS.parent
 OPENART = json.loads((bp.ASSETS / "openart.json").read_text(encoding="utf-8"))
 EXAMPLE = json.loads((ROOT / "references" / "example-fight.json").read_text(encoding="utf-8"))
-ORIGINAL = {"label": "New", "look": "New face", "outfit": "New coat"}
+STAND_IN = {"label": "New", "look": "New face", "outfit": "New coat"}
 
 
 class BuildPackTest(unittest.TestCase):
@@ -75,10 +75,10 @@ class BuildPackTest(unittest.TestCase):
         self.assertIn("can be realistic", self.errors())
         self.assertIn("real person's mouth", self.errors())
 
-    def test_anime_needs_originals_and_hides_names(self):
+    def test_famous_fight_needs_next_bout_and_hides_names(self):
         for fighter in self.fight["fighters"]:
             fighter["origin"] = "anime"
-        self.assertIn("needs an 'original'", self.errors())
+        self.assertIn("next_bout: missing", self.errors())
         self.assertIn("contains the name(s)", self.errors())
 
     def test_look_follows_the_fighters(self):
@@ -120,10 +120,24 @@ class BuildPackTest(unittest.TestCase):
     def test_realistic_start_frame_is_not_an_illustration(self):
         self.assertIn("film still", bp.render_start_frame(self.fight))
 
-    def test_original_version_replaces_both_designs(self):
+    def test_next_bout_reaches_the_viewer(self):
+        self.fight["next_bout"] = {"title": "Karate vs Muay Thai", "bridge": "Same problem"}
+        fields = bp.youtube_fields(self.fight)
+        for box in ("Description", "Pinned comment"):
+            self.assertIn("Next bout: Karate vs Muay Thai. Same problem.", fields[box])
+        self.assertIn("end screen over", bp.next_bout_help(self.fight))
+        self.assertIn("related video", bp.next_bout_help({**self.fight, "aspect": "9:16"}))
+        self.assertIn("too short", bp.next_bout_help({**self.fight, "duration": 20}))
+
+    def test_next_bout_shape(self):
+        for bad in ("Karate", {"title": "x"}):
+            self.fight["next_bout"] = bad
+            self.assertIn("next_bout", self.errors())
+
+    def test_stand_in_version_replaces_both_designs(self):
         for key, fighter in zip("AB", self.fight["fighters"]):
-            fighter["original"] = {**ORIGINAL, "label": f"New {key}"}
-        text = bp.build_prompts(self.fight, OPENART)["original-2-video.txt"]
+            fighter["stand_in"] = {**STAND_IN, "label": f"New {key}"}
+        text = bp.build_prompts(self.fight, OPENART)["stand-in-2-video.txt"]
         self.assertNotIn("JANISSARY", text)
         self.assertNotIn("SAMURAI", text)
         self.assertIn("NEW A", text)

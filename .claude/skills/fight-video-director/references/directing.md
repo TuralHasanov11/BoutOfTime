@@ -140,4 +140,4 @@ Slower and heavier. Fewer cuts (2 to 3.5 seconds), more footwork and breathing, 
 | Text or logos appear | Remake the start frame without writing on clothes |
 | Wrong person speaks | Put the line on a close-up with only the speaker in view |
 | Everything good except the end | Rebuild a short fight.json with only the last shots and cut it on |
-| Refused by OpenArt | Use the original designs or another matchup. Do not disguise it |
+| Refused by OpenArt | Offer another matchup, or add a `stand_in` for each fighter and rebuild. Do not disguise it |

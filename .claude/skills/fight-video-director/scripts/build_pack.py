@@ -21,8 +21,7 @@ from pathlib import Path
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
 # Where a fighter comes from decides how the fight looks.
-OWNED = {"anime", "cartoon", "comic", "game", "film"}
-ORIGINS = OWNED | {"named_person", "real_world"}
+ORIGINS = {"anime", "cartoon", "comic", "game", "film", "named_person", "real_world"}
 # The first origin found in the matchup sets the family, so a mixed fight has one answer.
 FAMILY_ORDER = (("anime", "anime"), ("comic", "comic"), ("cartoon", "cartoon"), ("game", "game"),
                 ("film", "stylized"), ("named_person", "stylized"), ("real_world", "realistic"))
@@ -33,6 +32,7 @@ SPEAKERS = {"A", "B", "announcer"}
 
 MIN_SHOT, MAX_SHOT, MIN_LAST_SHOT = 1.0, 4.0, 2.0
 MAX_IMPACTS = 4
+END_SCREEN_MIN = 25  # seconds; YouTube's minimum length
 MAX_LINES = 4
 LONG_PROMPT = 9000
 EPS = 1e-6
@@ -89,14 +89,19 @@ def check_shape(fight: dict) -> list[str]:
     errors += required(fight["arena"], {"place": str, "light": str, "reactive": str}, "arena")
     errors += required(fight["youtube"], {
         "title": str, "hook": str, "tags": list, "thumbnail": str, "pinned_comment": str}, "youtube")
+    if fight.get("next_bout") is not None:
+        if not isinstance(fight["next_bout"], dict):
+            errors.append("next_bout: must be an object with 'title' and 'bridge'")
+        else:
+            errors += required(fight["next_bout"], {"title": str, "bridge": str}, "next_bout")
     if len(fight["fighters"]) != 2 or not all(isinstance(f, dict) for f in fight["fighters"]):
         return errors + ["fighters: exactly two are needed (A on the left, B on the right)"]
     for key, fighter in zip("AB", fight["fighters"]):
         errors += required(fighter, {"name": str, "origin": str, "label": str, "look": str, "outfit": str,
                                      "voice": str, "power": str, "color": str}, f"fighter {key}")
-        if fighter.get("original") is not None:
-            errors += required(fighter["original"], {"label": str, "look": str, "outfit": str},
-                               f"fighter {key} original")
+        if fighter.get("stand_in") is not None:
+            errors += required(fighter["stand_in"], {"label": str, "look": str, "outfit": str},
+                               f"fighter {key} stand_in")
     for i, shot in enumerate(fight["shots"], 1):
         if not isinstance(shot, dict):
             errors.append(f"shot {i}: must be an object")
@@ -220,9 +225,6 @@ def check_safety(fight: dict) -> tuple[list[str], list[str]]:
         found = GORE.search(" ".join((shot["action"], shot.get("sound", ""))))
         if found:
             errors.append(f"shot {i}: '{found.group()}' risks a refusal and ad limits; show dust, sparks or cracked armor")
-    for key, fighter in zip("AB", fight["fighters"]):
-        if fighter["origin"] in OWNED and not fighter.get("original"):
-            errors.append(f"fighter {key}: a character someone owns needs an 'original' design, for the backup version")
     a, b = fight["fighters"]
     for field in ("label", "color"):
         if a[field].strip().lower() == b[field].strip().lower():
@@ -253,6 +255,9 @@ def check_prompts(fight: dict, prompts: dict[str, str], openart: dict) -> tuple[
 
 def check_youtube(fight: dict) -> tuple[list[str], list[str]]:
     errors = []
+    famous = any(f["origin"] != "real_world" for f in fight["fighters"])
+    if famous and not fight.get("next_bout"):
+        errors.append("next_bout: missing; a famous matchup must lead viewers to an original fight (references/audience.md)")
     yt = fight["youtube"]
     if len(yt["title"]) > 100:
         errors.append("youtube.title: over YouTube's 100 characters")
@@ -263,9 +268,9 @@ def check_youtube(fight: dict) -> tuple[list[str], list[str]]:
 
 # --------------------------------------------------------------- rendering
 
-def cast(fight: dict, original: bool) -> dict[str, dict]:
-    """Fighters keyed A and B; `original` swaps in the original designs."""
-    return {k: {**f, **((f.get("original") or {}) if original else {})} for k, f in zip("AB", fight["fighters"])}
+def cast(fight: dict, stand_in: bool) -> dict[str, dict]:
+    """Fighters keyed A and B; `stand_in` swaps in the newly invented characters."""
+    return {k: {**f, **((f.get("stand_in") or {}) if stand_in else {})} for k, f in zip("AB", fight["fighters"])}
 
 
 def fill(text: str, fighters: dict[str, dict]) -> str:
@@ -310,10 +315,10 @@ def render_shot(number: int, shot: dict, fighters: dict) -> str:
     return fill(" ".join(parts), fighters)
 
 
-def render_video(fight: dict, original: bool = False, references: bool = False) -> str:
+def render_video(fight: dict, stand_in: bool = False, references: bool = False) -> str:
     """The one prompt that makes the fight. `references` writes it for a model that takes
     character pictures instead of a start frame."""
-    fighters = cast(fight, original)
+    fighters = cast(fight, stand_in)
     a, b = fighters["A"], fighters["B"]
     n = len(fight["shots"])
     look = " ".join(sentence(fight["style"][k]) for k in ("look", "motion") if fight["style"].get(k))
@@ -354,8 +359,8 @@ def render_video(fight: dict, original: bool = False, references: bool = False) 
     return fill("\n\n".join(blocks), fighters) + "\n"
 
 
-def render_start_frame(fight: dict, original: bool = False) -> str:
-    fighters = cast(fight, original)
+def render_start_frame(fight: dict, stand_in: bool = False) -> str:
+    fighters = cast(fight, stand_in)
     a, b = fighters["A"], fighters["B"]
     kind = "photorealistic film still" if fight["style"]["medium"] == "live_action" else "illustration"
     return fill("\n\n".join((
@@ -370,8 +375,8 @@ def render_start_frame(fight: dict, original: bool = False) -> str:
     )), fighters) + "\n"
 
 
-def render_character(fight: dict, key: str, original: bool = False) -> str:
-    f = cast(fight, original)[key]
+def render_character(fight: dict, key: str, stand_in: bool = False) -> str:
+    f = cast(fight, stand_in)[key]
     side = "right" if key == "A" else "left"
     return (f"Character reference of one person on a plain light grey background. {f['label'].upper()}. {describe(f)}\n\n"
             f"Full body, standing relaxed, facing slightly {side}, hands empty and visible, feet visible.\n\n"
@@ -381,9 +386,9 @@ def render_character(fight: dict, key: str, original: bool = False) -> str:
 
 def build_prompts(fight: dict, openart: dict) -> dict[str, str]:
     files = {"1-start-frame.txt": render_start_frame(fight), "2-video.txt": render_video(fight)}
-    if any(f.get("original") for f in fight["fighters"]):
-        files["original-1-start-frame.txt"] = render_start_frame(fight, original=True)
-        files["original-2-video.txt"] = render_video(fight, original=True)
+    if any(f.get("stand_in") for f in fight["fighters"]):
+        files["stand-in-1-start-frame.txt"] = render_start_frame(fight, stand_in=True)
+        files["stand-in-2-video.txt"] = render_video(fight, stand_in=True)
     if fight["duration"] <= openart["backup"]["max_seconds"]:
         files["backup-model-1-character-left.txt"] = render_character(fight, "A")
         files["backup-model-2-character-right.txt"] = render_character(fight, "B")
@@ -393,16 +398,18 @@ def build_prompts(fight: dict, openart: dict) -> dict[str, str]:
 
 def youtube_fields(fight: dict) -> dict[str, str]:
     """One entry per box in YouTube Studio, so each can be copied on its own."""
-    yt = fight["youtube"]
+    yt, after = fight["youtube"], fight.get("next_bout")
+    next_line = [f"Next bout: {after['title']}. {sentence(after['bridge'])}"] if after else []
     description = "\n\n".join((
         f"{fight['title']}. {yt['hook']}",
+        *next_line,
         "Who did you have winning? Tell us in the comments, and name the next two fighters.",
         "Subscribe for the next bout: https://www.youtube.com/@boutoftime?sub_confirmation=1",
         DISCLOSURE,
         "#WhoWouldWin #Versus #BoutOfTime",
     ))
     return {"Title": yt["title"], "Description": description, "Tags": ", ".join(yt["tags"]),
-            "Thumbnail idea": yt["thumbnail"], "Pinned comment": yt["pinned_comment"]}
+            "Thumbnail idea": yt["thumbnail"], "Pinned comment": "\n\n".join((yt["pinned_comment"], *next_line))}
 
 
 def render_youtube(fight: dict) -> str:
@@ -416,6 +423,23 @@ def render_subtitles(fight: dict) -> str:
 
 
 # -------------------------------------------------------------------- page
+
+def next_bout_help(fight: dict) -> str:
+    """How to send viewers on, which depends on the kind of YouTube video."""
+    after = fight.get("next_bout")
+    if not after:
+        return ""
+    title = html.escape(after["title"])
+    if fight["aspect"] == "9:16":
+        how = ("Links do not work in the description or comments of a Short. In YouTube Studio, open the Short and set "
+               f"<b>{title}</b> as its related video.")
+    elif fight["duration"] >= END_SCREEN_MIN:
+        how = (f"In YouTube Studio, add an end screen over the last 5 seconds with <b>{title}</b> and Subscribe. "
+               "Then add its link to the description and the pinned comment.")
+    else:
+        how = f"This video is too short for an end screen, so add the link to <b>{title}</b> to the description and pinned comment."
+    return f"<h3>Send viewers to {title}</h3><p>Post {title} first, so there is something to link to. {how}</p>"
+
 
 def copy_block(file: str, text: str) -> str:
     return (f'<div class="block"><div class="bar"><span>{html.escape(file)}</span>'
@@ -445,13 +469,13 @@ def render_page(fight: dict, prompts: dict[str, str], openart: dict) -> str:
         review.insert(2, f"The ink impact frames land on the big hits (planned for shots {', '.join(map(str, impacts))}).")
     if any(s.get("line") for s in fight["shots"]):
         review.append("Each line is said once, by the correct speaker.")
-    original = ""
-    if "original-2-video.txt" in prompts:
-        original = ("<details><summary>Original designs: same fight, new characters</summary><p>Use these two prompts instead "
-                    "if OpenArt refuses the first ones, or if you want to lower the risk of a copyright claim over the characters. "
+    stand_in = ""
+    if "stand-in-2-video.txt" in prompts:
+        stand_in = ("<details><summary>Same fight, newly invented characters</summary><p>Use these two prompts instead "
+                    "if OpenArt refuses the first ones. "
                     "The steps and settings are the same.</p>"
-                    + copy_block("Start frame", prompts["original-1-start-frame.txt"])
-                    + copy_block("Video", prompts["original-2-video.txt"]) + "</details>")
+                    + copy_block("Start frame", prompts["stand-in-1-start-frame.txt"])
+                    + copy_block("Video", prompts["stand-in-2-video.txt"]) + "</details>")
     backup = ""
     if "backup-model-3-video.txt" in prompts:
         backup = (f"<details><summary>If faces keep changing: use {bk['name']} with character pictures</summary><p>Make the two character "
@@ -481,9 +505,9 @@ def render_page(fight: dict, prompts: dict[str, str], openart: dict) -> str:
 <section><h2><b>3</b> Check it, then upgrade</h2><ul>{"".join(f"<li>{html.escape(r)}</li>" for r in review)}</ul>
 <p>Happy? Upgrade that same draft to 1080p within 14 days, so the fight stays the same. Read the price on the button first; a new 1080p video of this length costs about {final:,} credits.</p>
 <p>Not happy? Tell Claude what went wrong and at which second, and you get a corrected pack. Do not just press Generate again.</p></section>
-<section><h2><b>4</b> Post it</h2>{subtitles}<h3>YouTube</h3>{"".join(copy_block(k, t) for k, t in youtube_fields(fight).items())}
+<section><h2><b>4</b> Post it</h2>{subtitles}<h3>YouTube</h3>{"".join(copy_block(k, t) for k, t in youtube_fields(fight).items())}{next_bout_help(fight)}
 <p>In YouTube Studio, answer the AI use question for this video.</p></section>
-<section><h2>Backups</h2>{original}{backup}</section>
+<section><h2>Backups</h2>{stand_in}{backup}</section>
 <footer>OpenArt screens and prices checked {html.escape(openart['checked'])}. The price on the Generate button is the one that counts.</footer>
 </main>"""
     template = (ASSETS / "page.html").read_text(encoding="utf-8")

@@ -1,6 +1,6 @@
 # fight.json
 
-Refer to the fighters as `{A}` and `{B}` in `logline`, `rule`, `start_frame` and every shot. The script puts in the right labels, for both the normal and the original version. Never write a character's name anywhere except `title`, `fighters[].name` and `youtube`.
+Refer to the fighters as `{A}` and `{B}` in `logline`, `rule`, `start_frame` and every shot. The script puts in the right labels, for both the main and the stand-in version. Never write a character's name anywhere except `title`, `fighters[].name` and `youtube`.
 
 | Field | What to write |
 | --- | --- |
@@ -24,14 +24,15 @@ Refer to the fighters as `{A}` and `{B}` in `logline`, `rule`, `start_frame` and
 | `fighters[].voice` | Pitch and manner |
 | `fighters[].power` | What it looks like when used, not its official name |
 | `fighters[].color` | Power color, different for each |
-| `fighters[].original` | `label`, `look`, `outfit` of a new character who can perform the same shots. Required for anime, cartoon, comic, game and film characters. Change hair, face, silhouette and costume, not just the color. Add `hidden`, `power` or `color` here only if they should differ too |
+| `fighters[].stand_in` | Optional, and left out by default. Only when OpenArt refused the fight or the user asks for new characters. `label`, `look`, `outfit` of a new character who can perform the same shots. Change hair, face, silhouette and costume, not just the color. Add `hidden`, `power` or `color` here only if they should differ too |
 | `arena.place`, `arena.light`, `arena.reactive` | Where, light, how it shows force |
 | `start_frame` | Poses, distance, camera height |
 | `shots` | See below |
 | `sound` | The sound bed and key effects. "No music" is added for you |
+| `next_bout` | `title` of an original fight, and a one-line `bridge` to it. Required unless both fighters are `real_world`. See audience.md |
 | `youtube` | `title` (up to 100 characters), `hook` (one sentence), `tags` (list), `thumbnail`, `pinned_comment` |
 
-Because the original version uses the same shots, do not mention clothing or hair in a shot unless both designs have it.
+If there are stand-ins, they use the same shots, so do not mention clothing or hair in a shot unless both designs have it.
 
 ## A shot
 
@@ -57,6 +58,7 @@ Because the original version uses the same shots, do not mention clothing or hai
 - At most 4 impact frames, only in 2D. At most 4 spoken lines. Speech stays under 2.6 words, or 7 Japanese characters, per second.
 - The look matches the matchup, unless `style.requested` is true.
 - Realistic only when both fighters are `real_world`.
+- A famous matchup names its next bout.
 - No gore words. No names in prompts, except for `real_world` fighters.
 - A named person never has a spoken line.
 - Prompt length within OpenArt's limit. Title and tags within YouTube's.
