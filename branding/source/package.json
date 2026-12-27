@@ -1,0 +1,12 @@
+{
+  "name": "bout-of-time-branding",
+  "private": true,
+  "description": "Generates the Bout of Time logo, banner and watermark",
+  "scripts": {
+    "build": "node export.js"
+  },
+  "dependencies": {
+    "@fontsource/league-gothic": "^6.0.1",
+    "playwright": "^1.63.0"
+  }
+}

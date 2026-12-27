@@ -1,0 +1,30 @@
+# Bout of Time
+
+Files for the Bout of Time YouTube channel: the fights history never let happen.
+
+## Branding
+
+Everything is in [`branding/`](branding/).
+
+![Channel preview](branding/channel-preview.png)
+
+| File | Use |
+| --- | --- |
+| `profile-picture.png` | Channel profile picture |
+| `banner.png` | Channel banner, 2560 x 1440 |
+| `video-watermark.png` | Video watermark |
+| `bout-of-time-logo.svg` | Scalable logo |
+| `channel-text.md` | Description, keywords and handle |
+| `channel-preview.png` | Mock-up of the channel page |
+
+To change the artwork, edit the files in `branding/source/`, then run:
+
+```sh
+cd branding/source
+npm install
+npx playwright install chromium
+npm run build
+```
+
+This overwrites the images in `branding/`. To write them somewhere else, use `npm run build -- <folder>`.
+The banner font is League Gothic, installed from `@fontsource/league-gothic`.
