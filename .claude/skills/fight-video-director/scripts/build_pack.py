@@ -1,0 +1,516 @@
+#!/usr/bin/env python3
+"""Check a fight.json and turn it into a ready-to-paste OpenArt pack.
+
+Usage:
+    python build_pack.py path/to/fight.json            # check, then write the pack beside it
+    python build_pack.py path/to/fight.json --check    # check only
+
+Exit code 0: pack written (warnings may be printed). 1: errors, nothing written.
+Standard library only. The format of fight.json is in references/fight-schema.md.
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+ASSETS = Path(__file__).resolve().parent.parent / "assets"
+
+CATEGORIES = {"anime", "fiction", "real", "history"}
+MEDIUMS = {"2d", "3d", "live_action"}
+ASPECTS = {"16:9", "9:16"}
+SPEAKERS = {"A", "B", "announcer"}
+
+MIN_SHOT, MAX_SHOT, MIN_LAST_SHOT = 1.0, 4.0, 2.0
+MAX_IMPACTS = 4
+MAX_LINES = 4
+LONG_PROMPT = 9000
+EPS = 1e-6
+
+FRAMINGS = (
+    "close-up", "close up", "wide", "medium", "low angle", "high angle", "overhead",
+    "top-down", "over-the-shoulder", "pov", "two-shot", "aerial",
+)
+GORE = re.compile(
+    r"\b(blood\w*|gor[ey]\w*|decapitat\w*|behead\w*|dismember\w*|entrails|"
+    r"sever(?:s|ed|ing)?|impal\w*|corpse\w*)\b", re.I)
+SLOT = re.compile(r"\{([^{}]*)\}")
+CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
+NAME_STOPWORDS = {"the", "and", "von", "van", "der", "del", "king", "queen",
+                  "lord", "sir", "god", "captain", "man", "woman", "boy", "girl"}
+
+DISCLOSURE = (
+    "Bout of Time uses AI to stage the fights fans argue about: real legends, anime heroes, "
+    "movie icons and warriors from history.\n\n"
+    "This fight is a fictional scene made with AI. It does not show real events. Bout of Time is an "
+    "unofficial fan channel, not affiliated with or endorsed by any person, studio or publisher featured."
+)
+
+
+# ---------------------------------------------------------------- checking
+
+def required(obj: dict, fields: dict, where: str) -> list[str]:
+    """Report missing, empty or wrongly typed fields."""
+    errors = []
+    for name, kind in fields.items():
+        value = obj.get(name)
+        if value is None or value == "" or value == []:
+            errors.append(f"{where}: '{name}' is missing or empty")
+        elif not isinstance(value, kind) or (isinstance(value, bool) and kind is not bool):
+            errors.append(f"{where}: '{name}' has the wrong type")
+    return errors
+
+
+NUM = (int, float)
+
+
+def check_shape(fight: dict) -> list[str]:
+    """Structure only. The other checks assume this one passed."""
+    if not isinstance(fight, dict):
+        return ["fight.json must hold one object"]
+    errors = required(fight, {
+        "title": str, "category": str, "duration": int, "aspect": str, "logline": str, "rule": str,
+        "outcome": str, "style": dict, "fighters": list, "arena": dict, "start_frame": str,
+        "shots": list, "sound": str, "youtube": dict,
+    }, "fight")
+    if errors:
+        return errors
+    errors += required(fight["style"], {"medium": str, "look": str, "avoid": str}, "style")
+    errors += required(fight["arena"], {"place": str, "light": str, "reactive": str}, "arena")
+    errors += required(fight["youtube"], {
+        "title": str, "hook": str, "tags": list, "thumbnail": str, "pinned_comment": str}, "youtube")
+    if len(fight["fighters"]) != 2 or not all(isinstance(f, dict) for f in fight["fighters"]):
+        return errors + ["fighters: exactly two are needed (A on the left, B on the right)"]
+    for key, fighter in zip("AB", fight["fighters"]):
+        errors += required(fighter, {"name": str, "label": str, "look": str, "outfit": str,
+                                     "voice": str, "power": str, "color": str}, f"fighter {key}")
+        if fighter.get("original") is not None:
+            errors += required(fighter["original"], {"label": str, "look": str, "outfit": str},
+                               f"fighter {key} original")
+    for i, shot in enumerate(fight["shots"], 1):
+        if not isinstance(shot, dict):
+            errors.append(f"shot {i}: must be an object")
+            continue
+        errors += required(shot, {"start": NUM, "end": NUM, "camera": str, "action": str}, f"shot {i}")
+        if shot.get("line") is not None:
+            errors += required(shot["line"], {"speaker": str, "text": str, "delivery": str},
+                               f"shot {i} line")
+    return errors
+
+
+def check_timing(fight: dict, openart: dict) -> tuple[list[str], list[str]]:
+    errors, warnings = [], []
+    shots, duration = fight["shots"], fight["duration"]
+    low, high = openart["video"]["min_seconds"], openart["video"]["max_seconds"]
+    if not low <= duration <= high:
+        errors.append(f"duration: {duration}s is outside {low}-{high}s for {openart['video']['name']}")
+    if abs(shots[0]["start"]) > EPS:
+        errors.append("shot 1: must start at 0")
+    for i, (a, b) in enumerate(zip(shots, shots[1:]), 1):
+        if abs(a["end"] - b["start"]) > EPS:
+            errors.append(f"shots {i}-{i + 1}: gap or overlap ({a['end']}s then {b['start']}s)")
+    if abs(shots[-1]["end"] - duration) > EPS:
+        errors.append(f"last shot ends at {shots[-1]['end']}s but the video is {duration}s")
+    for i, shot in enumerate(shots, 1):
+        length = shot["end"] - shot["start"]
+        if length < MIN_SHOT - EPS:
+            errors.append(f"shot {i}: {length:.1f}s is too short to read (minimum {MIN_SHOT}s)")
+        elif length > MAX_SHOT + EPS and i < len(shots):
+            warnings.append(f"shot {i}: {length:.1f}s is long for a fight; split it or make it a deliberate pause")
+    lengths = [s["end"] - s["start"] for s in shots]
+    if len(shots) > 5 and max(lengths) - min(lengths) < 0.75:
+        warnings.append("rhythm: every shot is about the same length; hold on some beats and burst on others")
+    if lengths[-1] < MIN_LAST_SHOT - EPS:
+        errors.append(f"last shot: give the ending at least {MIN_LAST_SHOT}s so it lands")
+    if shots[-1].get("impact"):
+        errors.append("last shot: end on a quiet beat, not an impact frame")
+    return errors, warnings
+
+
+def check_shots(fight: dict) -> tuple[list[str], list[str]]:
+    errors, warnings = [], []
+    shots = fight["shots"]
+    for i, shot in enumerate(shots, 1):
+        if not any(f in shot["camera"].lower() for f in FRAMINGS):
+            errors.append(f"shot {i}: camera has no framing (for example: {', '.join(FRAMINGS[2:7])})")
+        if i > 1 and shot["camera"].strip().lower() == shots[i - 2]["camera"].strip().lower():
+            errors.append(f"shots {i - 1}-{i}: same camera twice; the cut will not read")
+        if len(shot["action"].split()) > 50:
+            warnings.append(f"shot {i}: over 50 words of action; one shot carries one main action")
+        if i < len(shots) and not shot.get("cut_on"):
+            errors.append(f"shot {i}: 'cut_on' is missing; name the movement that triggers the cut")
+        for slot in SLOT.findall(shot["camera"] + shot["action"] + shot.get("cut_on", "") + shot.get("sound", "")):
+            if slot not in ("A", "B"):
+                errors.append(f"shot {i}: unknown placeholder {{{slot}}}; only {{A}} and {{B}} exist")
+    everything = " ".join(s["action"] for s in shots)
+    for key in "AB":
+        if f"{{{key}}}" not in everything:
+            errors.append(f"shots: {{{key}}} never appears; refer to fighters with {{A}} and {{B}}")
+    impacts = [i for i, s in enumerate(shots, 1) if s.get("impact")]
+    if len(impacts) > MAX_IMPACTS:
+        errors.append(f"impact frames: {len(impacts)} is too many (maximum {MAX_IMPACTS}); they lose their punch")
+    if impacts and fight["style"]["medium"] != "2d":
+        errors.append("impact frames: a drawn effect; use them only when style.medium is 2d")
+    if any(b - a == 1 for a, b in zip(impacts, impacts[1:])):
+        warnings.append("impact frames: two in a row; space them out")
+    return errors, warnings
+
+
+def check_dialogue(fight: dict) -> tuple[list[str], list[str]]:
+    errors, warnings = [], []
+    spoken = [(i, s) for i, s in enumerate(fight["shots"], 1) if s.get("line")]
+    if len(spoken) > MAX_LINES:
+        errors.append(f"dialogue: {len(spoken)} lines is too many (maximum {MAX_LINES})")
+    for i, shot in spoken:
+        line, seconds = shot["line"], shot["end"] - shot["start"]
+        if line["speaker"] not in SPEAKERS:
+            errors.append(f"shot {i} line: speaker must be A, B or announcer")
+        if fight["category"] == "real" and line["speaker"] in "AB":
+            errors.append(f"shot {i} line: do not put invented words in a real person's mouth; use the announcer")
+        cjk = len(CJK.findall(line["text"]))
+        rate, limit, unit = (cjk / seconds, 7, "characters") if cjk else (len(line["text"].split()) / seconds, 2.6, "words")
+        if rate > limit + EPS:
+            errors.append(f"shot {i} line: {rate:.1f} {unit} per second will not fit (maximum {limit})")
+        if cjk and not line.get("translation"):
+            errors.append(f"shot {i} line: add 'translation' for the subtitles")
+    return errors, warnings
+
+
+def check_safety(fight: dict) -> tuple[list[str], list[str]]:
+    errors, warnings = [], []
+    category, medium = fight["category"], fight["style"]["medium"]
+    if category not in CATEGORIES:
+        errors.append(f"category: must be one of {', '.join(sorted(CATEGORIES))}")
+    if medium not in MEDIUMS:
+        errors.append(f"style.medium: must be one of {', '.join(sorted(MEDIUMS))}")
+    if fight["aspect"] not in ASPECTS:
+        errors.append(f"aspect: must be one of {', '.join(sorted(ASPECTS))}")
+    if category == "real" and medium == "live_action":
+        errors.append("style: real people must be clearly stylized (2d or 3d), never live action")
+    for i, shot in enumerate(fight["shots"], 1):
+        found = GORE.search(" ".join((shot["action"], shot.get("sound", ""))))
+        if found:
+            errors.append(f"shot {i}: '{found.group()}' risks a refusal and ad limits; show dust, sparks or cracked armor")
+    if category in ("anime", "fiction") and not all(f.get("original") for f in fight["fighters"]):
+        errors.append("fighters: anime and fiction need an 'original' design each, for the backup version")
+    a, b = fight["fighters"]
+    for field in ("label", "color"):
+        if a[field].strip().lower() == b[field].strip().lower():
+            errors.append(f"fighters: both have the same {field}; viewers and the model will mix them up")
+    return errors, warnings
+
+
+def name_tokens(fight: dict) -> set[str]:
+    words = (w for f in fight["fighters"] for w in re.findall(r"[^\W\d_]{3,}", f["name"]))
+    return {w.lower() for w in words} - NAME_STOPWORDS
+
+
+def check_prompts(fight: dict, prompts: dict[str, str], openart: dict) -> tuple[list[str], list[str]]:
+    errors, warnings = [], []
+    if fight["category"] != "history":
+        for file, text in prompts.items():
+            leaked = sorted(t for t in name_tokens(fight) if re.search(rf"\b{re.escape(t)}\b", text, re.I))
+            if leaked:
+                errors.append(f"{file}: contains the name(s) {', '.join(leaked)}; describe the look instead")
+    limits = {"video": openart["video"]["max_prompt_chars"], "backup": openart["backup"]["max_prompt_chars"]}
+    for file, text in prompts.items():
+        limit = limits["backup"] if "backup-model" in file else limits["video"]
+        if len(text) > limit:
+            errors.append(f"{file}: {len(text)} characters is over OpenArt's {limit}")
+        elif len(text) > LONG_PROMPT:
+            warnings.append(f"{file}: {len(text)} characters; long prompts drop beats, so trim adjectives")
+    return errors, warnings
+
+
+def check_youtube(fight: dict) -> tuple[list[str], list[str]]:
+    errors = []
+    yt = fight["youtube"]
+    if len(yt["title"]) > 100:
+        errors.append("youtube.title: over YouTube's 100 characters")
+    if len(", ".join(yt["tags"])) > 500:
+        errors.append("youtube.tags: over YouTube's 500 characters")
+    return errors, []
+
+
+# --------------------------------------------------------------- rendering
+
+def cast(fight: dict, original: bool) -> dict[str, dict]:
+    """Fighters keyed A and B; `original` swaps in the original designs."""
+    return {k: {**f, **(f["original"] if original else {})} for k, f in zip("AB", fight["fighters"])}
+
+
+def fill(text: str, fighters: dict[str, dict]) -> str:
+    return SLOT.sub(lambda m: fighters[m[1]]["label"].upper() if m[1] in fighters else m[0], text)
+
+
+def sentence(text: str) -> str:
+    text = text.strip()
+    return text if text.endswith((".", "!", "?", "」")) else text + "."
+
+
+def clock(seconds: float) -> str:
+    return f"{seconds:g}"
+
+
+def describe(fighter: dict, reveal: bool = False) -> str:
+    """`reveal` adds what is covered at first. Pictures leave it out, or they would show it."""
+    parts = [sentence(fighter["look"]), "Outfit: " + sentence(fighter["outfit"])]
+    if reveal and fighter.get("hidden"):
+        parts.append("Covered until a shot reveals it: " + sentence(fighter["hidden"]))
+    return " ".join(parts)
+
+
+def has_impacts(fight: dict) -> bool:
+    return any(s.get("impact") for s in fight["shots"])
+
+
+def render_shot(number: int, shot: dict, fighters: dict) -> str:
+    parts = [f"SHOT {number} ({clock(shot['start'])}-{clock(shot['end'])}s) {shot['camera'].strip().rstrip('.')}:",
+             sentence(shot["action"])]
+    if shot.get("impact"):
+        parts.append("IMPACT FRAME at the moment of contact, then a short camera shake.")
+    if shot.get("line"):
+        line = shot["line"]
+        who = "ANNOUNCER (off screen)" if line["speaker"] == "announcer" else fighters[line["speaker"]]["label"].upper()
+        quote = f"「{line['text'].strip('「」')}」" if CJK.search(line["text"]) else f"\"{line['text']}\""
+        parts.append(f"{who} ({line['delivery']}): {quote}")
+    if shot.get("sound"):
+        parts.append("Sound: " + sentence(shot["sound"]))
+    if shot.get("cut_on"):
+        parts.append("Cut on " + sentence(shot["cut_on"]))
+    return fill(" ".join(parts), fighters)
+
+
+def render_video(fight: dict, original: bool = False, references: bool = False) -> str:
+    """The one prompt that makes the fight. `references` writes it for a model that takes
+    character pictures instead of a start frame."""
+    fighters = cast(fight, original)
+    a, b = fighters["A"], fighters["B"]
+    n = len(fight["shots"])
+    look = " ".join(sentence(fight["style"][k]) for k in ("look", "motion") if fight["style"].get(k))
+    if references:
+        opening = (f"REFERENCES. Image 1 is {a['label'].upper()}. Image 2 is {b['label'].upper()}. Take face, hair, "
+                   "body and outfit from them. Ignore their poses, backgrounds and any writing. "
+                   "Neither image is a frame of the video.")
+    else:
+        opening = ("START FRAME. The video begins exactly on the start frame. Keep its characters, clothes, "
+                   "place, light and drawing style in every shot.")
+    blocks = [
+        f"{fight['duration']}-second fight scene, {n} shots, hard cuts between shots. {sentence(fill(fight['logline'], fighters))}",
+        opening,
+        f"STYLE. {look} Both fighters are rendered in this one style. Avoid: {sentence(fight['style']['avoid'])}",
+        "CHARACTERS, identical in every shot.\n" + "\n".join(
+            f"{f['label'].upper()} (starts on the {side}): {describe(f, reveal=True)} Power: {sentence(f['power'])} "
+            f"Power color: {f['color']}. Voice: {sentence(f['voice'])}"
+            for f, side in ((a, "left"), (b, "right"))),
+        f"PLACE. {sentence(fight['arena']['place'])} Light: {sentence(fight['arena']['light'])} "
+        f"The place reacts to every hit: {sentence(fight['arena']['reactive'])}",
+        "RULE OF THE FIGHT. " + sentence(fill(fight["rule"], fighters)),
+        "MOTION. Every attack has a wind-up, a contact and a visible reaction. Hold still for a split second on "
+        "contact so hits feel heavy, then burst. Never one constant floaty speed. Keep both fighters readable, "
+        "without smearing faces or bodies.",
+    ]
+    if has_impacts(fight):
+        blocks.append("IMPACT FRAME means one or two frames of stark black and white ink drawing with radial lines, "
+                      "then straight back to full color. Use it only where a shot asks for it.")
+    blocks.append("\n".join(render_shot(i, s, fighters) for i, s in enumerate(fight["shots"], 1)))
+    if any(s.get("line") for s in fight["shots"]):
+        blocks.append("TALK. Only the lines written above, each spoken once by the named speaker, one voice at a time. "
+                      "Mouths move only on those lines.")
+    else:
+        blocks.append("TALK. No speech. Only breaths and effort sounds.")
+    blocks.append("SOUND. " + sentence(fight["sound"]) + " No music.")
+    blocks.append("NEVER. No on-screen text, subtitles, logos or watermarks. No extra people joining the fight. "
+                  "No change of clothes, hair or side without a visible move. No injuries shown.")
+    return fill("\n\n".join(blocks), fighters) + "\n"
+
+
+def render_start_frame(fight: dict, original: bool = False) -> str:
+    fighters = cast(fight, original)
+    a, b = fighters["A"], fighters["B"]
+    return fill("\n\n".join((
+        f"One single {fight['aspect']} illustration: the opening frame of a fight scene. Not a poster, not a collage, no split screen.",
+        f"STYLE. {sentence(fight['style']['look'])} Both fighters in this one style. Avoid: {sentence(fight['style']['avoid'])}",
+        f"LEFT, facing right: {a['label'].upper()}. {describe(a)}",
+        f"RIGHT, facing left: {b['label'].upper()}. {describe(b)}",
+        f"PLACE. {sentence(fight['arena']['place'])} Light: {sentence(fight['arena']['light'])}",
+        "FRAMING. " + sentence(fight["start_frame"]) + " Both full bodies and both pairs of feet visible, hands clearly "
+        "drawn, a wide empty gap between the fighters.",
+        "No text, no logos, no watermark, no other people in the foreground.",
+    )), fighters) + "\n"
+
+
+def render_character(fight: dict, key: str, original: bool = False) -> str:
+    f = cast(fight, original)[key]
+    side = "right" if key == "A" else "left"
+    return (f"Character reference of one person on a plain light grey background. {f['label'].upper()}. {describe(f)}\n\n"
+            f"Full body, standing relaxed, facing slightly {side}, hands empty and visible, feet visible.\n\n"
+            f"STYLE. {sentence(fight['style']['look'])} Avoid: {sentence(fight['style']['avoid'])}\n\n"
+            "One figure only. No text, no logos.\n")
+
+
+def build_prompts(fight: dict, openart: dict) -> dict[str, str]:
+    files = {"1-start-frame.txt": render_start_frame(fight), "2-video.txt": render_video(fight)}
+    if all(f.get("original") for f in fight["fighters"]):
+        files["original-1-start-frame.txt"] = render_start_frame(fight, original=True)
+        files["original-2-video.txt"] = render_video(fight, original=True)
+    if fight["duration"] <= openart["backup"]["max_seconds"]:
+        files["backup-model-1-character-left.txt"] = render_character(fight, "A")
+        files["backup-model-2-character-right.txt"] = render_character(fight, "B")
+        files["backup-model-3-video.txt"] = render_video(fight, references=True)
+    return files
+
+
+def youtube_fields(fight: dict) -> dict[str, str]:
+    """One entry per box in YouTube Studio, so each can be copied on its own."""
+    yt = fight["youtube"]
+    description = "\n\n".join((
+        f"{fight['title']}. {yt['hook']}",
+        "Who did you have winning? Tell us in the comments, and name the next two fighters.",
+        "Subscribe for the next bout: https://www.youtube.com/@boutoftime?sub_confirmation=1",
+        DISCLOSURE,
+        "#WhoWouldWin #Versus #BoutOfTime",
+    ))
+    return {"Title": yt["title"], "Description": description, "Tags": ", ".join(yt["tags"]),
+            "Thumbnail idea": yt["thumbnail"], "Pinned comment": yt["pinned_comment"]}
+
+
+def render_youtube(fight: dict) -> str:
+    return "\n\n".join(f"{name.upper()}\n{text}" for name, text in youtube_fields(fight).items()) + "\n"
+
+
+def render_subtitles(fight: dict) -> str:
+    rows = [f"{clock(s['start'])}s  {s['line'].get('translation') or s['line']['text']}"
+            for s in fight["shots"] if s.get("line")]
+    return "\n".join(rows) + "\n" if rows else ""
+
+
+# -------------------------------------------------------------------- page
+
+def copy_block(file: str, text: str) -> str:
+    return (f'<div class="block"><div class="bar"><span>{html.escape(file)}</span>'
+            f'<button type="button">Copy</button></div><pre tabindex="0">{html.escape(text)}</pre></div>')
+
+
+def chips(*values: str) -> str:
+    return '<p class="chips">' + "".join(f"<span>{html.escape(v)}</span>" for v in values) + "</p>"
+
+
+def render_page(fight: dict, prompts: dict[str, str], openart: dict) -> str:
+    v, img, bk, d = openart["video"], openart["image"], openart["backup"], fight["duration"]
+    draft, final = d * v["draft_credits_per_second"], d * v["final_credits_per_second"]
+    subs = render_subtitles(fight)
+    names = {k: f["name"] for k, f in zip("AB", fight["fighters"])}
+    logline = SLOT.sub(lambda m: names.get(m[1], m[0]), fight["logline"])
+    impacts = [i for i, s in enumerate(fight["shots"], 1) if s.get("impact")]
+    review = [
+        "Both fighters still look like the start frame, in every shot.",
+        "You can follow who hits whom, and each hit gets a reaction.",
+        "One drawing style throughout, with no drift to glossy 3D." if fight["style"]["medium"] == "2d"
+        else "One look throughout, from the first shot to the last.",
+        "Hands are clean, nobody extra walks in, and no writing appears.",
+        "The ending is quiet and the last beat lands.",
+    ]
+    if impacts:
+        review.insert(2, f"The ink impact frames land on the big hits (planned for shots {', '.join(map(str, impacts))}).")
+    if any(s.get("line") for s in fight["shots"]):
+        review.append("Each line is said once, by the correct speaker.")
+    original = ""
+    if "original-2-video.txt" in prompts:
+        original = ("<details><summary>Original designs: same fight, new characters</summary><p>Use these two prompts instead "
+                    "if OpenArt refuses the first ones, or if you want to lower the risk of a copyright claim over the characters. "
+                    "The steps and settings are the same.</p>"
+                    + copy_block("Start frame", prompts["original-1-start-frame.txt"])
+                    + copy_block("Video", prompts["original-2-video.txt"]) + "</details>")
+    backup = ""
+    if "backup-model-3-video.txt" in prompts:
+        backup = (f"<details><summary>If faces keep changing: use {bk['name']} with character pictures</summary><p>Make the two character "
+                  f"pictures in {img['name']} (3:4). Then open Video, choose {bk['name']}, and add them as visual references: left "
+                  f"fighter first, right fighter second. Set {d}s, 720p, {fight['aspect']}. About {d * bk['credits_per_second_720p']:,} credits.</p>"
+                  + copy_block("Left fighter picture", prompts["backup-model-1-character-left.txt"])
+                  + copy_block("Right fighter picture", prompts["backup-model-2-character-right.txt"])
+                  + copy_block("Video", prompts["backup-model-3-video.txt"]) + "</details>")
+    subtitles = ""
+    if subs:
+        subtitles = ("<h3>Subtitles</h3><p>Planned times. The voice can start a second or two off, so match each line to what you hear.</p>"
+                     + copy_block("Subtitles", subs))
+    body = f"""
+<header><p class="brand">Bout of Time</p><h1>{html.escape(fight['title'])}</h1><p>{html.escape(logline)}</p>
+{chips(f"{d} seconds", fight['aspect'], f"{len(fight['shots'])} shots", f"Draft about {draft + 2 * img['credits']:,} credits")}</header>
+<main>
+<section><h2><b>1</b> Make the start frame</h2>
+<p><a href="{img['url']}" target="_blank" rel="noopener">Open {img['name']} on OpenArt</a>, paste, and set:</p>
+{chips("Output: " + fight['aspect'] + ", 2K", "Quantity: 2", "Auto Polish: off", "Transparent Background: off")}
+{copy_block("Start frame prompt", prompts["1-start-frame.txt"])}
+<p>Keep the picture where both full bodies and hands are clean and there is space between them. About {2 * img['credits']} credits for two.</p></section>
+<section><h2><b>2</b> Make the draft video</h2>
+<p><a href="{v['url']}" target="_blank" rel="noopener">Open {v['name']}, Frame to Video</a>. Under <i>Add a start frame</i>, choose History and pick your picture. Leave the end frame empty. Clear any sample text, paste, and set:</p>
+{chips(f"Output: {d}s", "Resolution: 480p", "Quantity: 1")}
+{copy_block("Video prompt", prompts["2-video.txt"])}
+<p>The Generate button should read about {draft:,} credits. If it reads about {final:,}, it is still on 1080p.</p></section>
+<section><h2><b>3</b> Check it, then upgrade</h2><ul>{"".join(f"<li>{html.escape(r)}</li>" for r in review)}</ul>
+<p>Happy? Upgrade that same draft to 1080p within 14 days, so the fight stays the same. Read the price on the button first; a new 1080p video of this length costs about {final:,} credits.</p>
+<p>Not happy? Tell Claude what went wrong and at which second, and you get a corrected pack. Do not just press Generate again.</p></section>
+<section><h2><b>4</b> Post it</h2>{subtitles}<h3>YouTube</h3>{"".join(copy_block(k, t) for k, t in youtube_fields(fight).items())}
+<p>In YouTube Studio, answer the AI use question for this video.</p></section>
+<section><h2>Backups</h2>{original}{backup}</section>
+<footer>OpenArt screens and prices checked {html.escape(openart['checked'])}. The price on the Generate button is the one that counts.</footer>
+</main>"""
+    template = (ASSETS / "page.html").read_text(encoding="utf-8")
+    return template.replace("%TITLE%", html.escape(fight["title"])).replace("%BODY%", body)
+
+
+# -------------------------------------------------------------------- main
+
+def check(fight: dict, openart: dict) -> tuple[list[str], list[str], dict[str, str]]:
+    shape = check_shape(fight)
+    if shape:
+        return shape, [], {}
+    prompts = build_prompts(fight, openart)
+    results = [check_timing(fight, openart), check_shots(fight), check_dialogue(fight), check_safety(fight),
+               check_prompts(fight, prompts, openart), check_youtube(fight)]
+    return [e for r in results for e in r[0]], [w for r in results for w in r[1]], prompts
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Check a fight.json and build its OpenArt pack.")
+    parser.add_argument("fight", type=Path)
+    parser.add_argument("--check", action="store_true", help="check only, write nothing")
+    args = parser.parse_args()
+    try:
+        fight = json.loads(args.fight.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"ERROR  cannot read {args.fight}: {exc}")
+        return 1
+    openart = json.loads((ASSETS / "openart.json").read_text(encoding="utf-8"))
+    errors, warnings, prompts = check(fight, openart)
+    for w in warnings:
+        print("WARN  ", w)
+    for e in errors:
+        print("ERROR ", e)
+    if errors:
+        print(f"\n{len(errors)} error(s). Nothing written.")
+        return 1
+    print(f"OK     {len(fight['shots'])} shots, {fight['duration']}s, video prompt {len(prompts['2-video.txt'])} characters")
+    if args.check:
+        return 0
+    out = args.fight.resolve().parent
+    folder = out / "prompts"
+    folder.mkdir(exist_ok=True)
+    for old in folder.glob("*.txt"):
+        if old.name not in prompts:
+            old.unlink()
+    for name, text in prompts.items():
+        (folder / name).write_text(text, encoding="utf-8")
+    (out / "youtube.txt").write_text(render_youtube(fight), encoding="utf-8")
+    (out / "fight-pack.html").write_text(render_page(fight, prompts, openart), encoding="utf-8")
+    print(f"WROTE  {out / 'fight-pack.html'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

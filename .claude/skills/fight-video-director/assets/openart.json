@@ -1,0 +1,23 @@
+{
+  "checked": "2026-12-27",
+  "video": {
+    "name": "Kling 4.5 Preview",
+    "url": "https://openart.ai/suite/animate-video/kling-4-5-preview",
+    "min_seconds": 3,
+    "max_seconds": 45,
+    "max_prompt_chars": 20000,
+    "draft_credits_per_second": 35,
+    "final_credits_per_second": 130
+  },
+  "image": {
+    "name": "Nano Banana 3",
+    "url": "https://openart.ai/suite/create-image/nano-banana-3",
+    "credits": 35
+  },
+  "backup": {
+    "name": "Kling 4.0",
+    "max_seconds": 30,
+    "max_prompt_chars": 10000,
+    "credits_per_second_720p": 75
+  }
+}

@@ -1,0 +1,58 @@
+# fight.json
+
+Refer to the fighters as `{A}` and `{B}` in `logline`, `rule`, `start_frame` and every shot. The script puts in the right labels, for both the normal and the original version. Never write a character's name anywhere except `title`, `fighters[].name` and `youtube`.
+
+| Field | What to write |
+| --- | --- |
+| `title` | `Gojo vs Kakashi` |
+| `category` | `anime`, `fiction` (film, comics, games), `real` or `history` |
+| `duration` | Whole seconds, 3 to 45 |
+| `aspect` | `16:9` or `9:16` |
+| `logline` | The fight in one sentence |
+| `rule` | How the two abilities clash, in one or two sentences |
+| `outcome` | Who wins and why it is debatable. For you, not printed |
+| `style.medium` | `2d`, `3d` or `live_action` |
+| `style.look`, `style.avoid` | See "Looks" in directing.md. Only what a still picture can show |
+| `style.motion` | Optional. How it moves: smear frames, held poses, stepped motion. Left out of the pictures |
+| `fighters` | Exactly two. First is A, on the left. Second is B, on the right |
+| `fighters[].label` | Two or three visual words, printed in capitals |
+| `fighters[].look` | Hair, eyes, face, build, posture |
+| `fighters[].outfit` | Item by item |
+| `fighters[].hidden` | Optional. Anything covered at first and revealed later, such as an eye under a blindfold. Left out of the pictures, so they do not give it away |
+| `fighters[].voice` | Pitch and manner |
+| `fighters[].power` | What it looks like when used, not its official name |
+| `fighters[].color` | Power color, different for each |
+| `fighters[].original` | `label`, `look`, `outfit` of a new character who can perform the same shots. Required for anime and fiction. Change hair, face, silhouette and costume, not just the color. Add `hidden`, `power` or `color` here only if they should differ too |
+| `arena.place`, `arena.light`, `arena.reactive` | Where, light, how it shows force |
+| `start_frame` | Poses, distance, camera height |
+| `shots` | See below |
+| `sound` | The sound bed and key effects. "No music" is added for you |
+| `youtube` | `title` (up to 100 characters), `hook` (one sentence), `tags` (list), `thumbnail`, `pinned_comment` |
+
+Because the original version uses the same shots, do not mention clothing or hair in a shot unless both designs have it.
+
+## A shot
+
+```json
+{
+  "start": 4.0, "end": 5.8,
+  "camera": "LOW ANGLE MEDIUM, tracking left",
+  "action": "{A} ducks under the kick and drives a palm into {B}'s guard; {B} skids back three metres, heels cutting two lines in the sand.",
+  "impact": true,
+  "line": {"speaker": "B", "text": "「まだだ。」", "translation": "Not yet.", "delivery": "low, out of breath"},
+  "sound": "one dry thud, sand spraying",
+  "cut_on": "{B}'s heels stopping"
+}
+```
+
+`impact`, `line` and `sound` are optional. `cut_on` is needed on every shot but the last. `speaker` is `A`, `B` or `announcer`.
+
+## What the checker enforces
+
+- Shots start at 0, touch each other, and end exactly at `duration`.
+- Each shot is at least 1 second, and the last at least 2 with no impact frame.
+- Every camera names a framing, and no two shots in a row share a camera.
+- At most 4 impact frames, only in 2D. At most 4 spoken lines. Speech stays under 2.6 words, or 7 Japanese characters, per second.
+- No gore words. No names in prompts (history excepted).
+- Real people: no live action, and no lines for the fighters.
+- Prompt length within OpenArt's limit. Title and tags within YouTube's.

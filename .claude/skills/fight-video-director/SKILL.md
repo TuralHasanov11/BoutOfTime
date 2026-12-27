@@ -1,0 +1,86 @@
+---
+name: fight-video-director
+description: Turns a versus idea such as "Gojo vs Kakashi", "Samurai vs Janissary" or "Tyson vs Ali" into a complete OpenArt pack for a 30 to 45 second AI fight video - story, start frame prompt, timed shot-by-shot video prompt, settings, credit cost, backups and YouTube text, on one page with Copy buttons. Use it whenever the user names two fighters, asks who would win, wants a fight, battle, versus or crossover video, wants a fight prompt for OpenArt or Kling, or reports what went wrong in a fight take, even if they never say "skill" or "prompt".
+---
+
+# Fight Video Director
+
+The user names a matchup. You do all the thinking, and they only paste and press Generate on OpenArt. Judge every choice by that: if the user would have to write, decide or look something up, the pack is not finished.
+
+You write one file, `fight.json`. The script `scripts/build_pack.py` checks it and builds everything else. Never write the prompts by hand, because the script keeps the timings, limits and wording right.
+
+## Workflow
+
+### 1. Take the idea
+
+Two fighters are enough. Do not interview the user. Use these defaults and say which you used:
+
+| Choice | Default | Change it when |
+| --- | --- | --- |
+| Length | 30 seconds | They ask for longer (45 is the maximum), or the idea needs a full three-turn story |
+| Shape | 16:9 | They say Shorts, Reels or TikTok: 9:16 |
+| Look | Chosen from the matchup, see `references/directing.md` | They name a look |
+| Speech | Anime: 2 or 3 short Japanese lines. Others: English, or none | They ask |
+| Winner | You decide, with an ending people will argue about | They name a winner |
+
+Ask one question only when the matchup itself is unclear, for example a name shared by two characters.
+
+If you are not sure what a fighter looks like or does, search the web. A wrong eye color or a missing signature move is the first thing fans comment on.
+
+### 2. Check the matchup
+
+- **History, mythology, original characters:** go ahead.
+- **Anime, film, comics, games:** go ahead as unofficial fan work, and fill in an `original` design for each fighter. OpenArt's terms do not allow material the user has no rights to, and the owner can claim the video, so the pack always carries a version with new characters. Say this in one line, once.
+- **Real, famous people:** make it a clean sporting contest in a clearly drawn or sculpted style. Never live action, never a face photo as a reference, no invented quotes (use an announcer), nothing humiliating. End on the bell, a decision or mutual respect. OpenArt bans fakes that show a person doing or saying what they did not.
+- **Decline** private people, children as real people, and fights built on hatred of a group. Offer another matchup.
+
+Fighters are described by how they look, not by name. A description controls the picture better and stops the model from mixing in its own idea of the character. It is not a way around a filter: if OpenArt refuses a prompt, do not reword it to slip through. Move to the original designs or another matchup.
+
+### 3. Find the story
+
+Read `references/directing.md` now. It holds the craft from the tutorials: the one-rule idea, act structure, rhythm, camera, impact frames, sound.
+
+Before any shots, write:
+
+1. **The rule**: the one thing that makes this pairing interesting, built from how the two powers clash.
+2. **The logline**: the whole fight in one sentence. If you cannot, change the rule.
+3. **The turn**: the moment the losing side finds a way to shut the other's power down.
+4. **The ending**: a quiet image that starts an argument in the comments.
+
+### 4. Write fight.json
+
+Read `references/fight-schema.md` for the fields and limits, and look at `references/example-fight.json` for the level of detail. Save to `fights/<fighter-a>-vs-<fighter-b>/fight.json` in the working folder.
+
+### 5. Build
+
+```sh
+python <skill folder>/scripts/build_pack.py fights/<slug>/fight.json
+```
+
+Fix every ERROR. Treat a WARN as a question: change it, or have a reason. Then read `prompts/2-video.txt` once as a director. Can you see each shot? Does each one hand something to the next? Is it always clear who is where?
+
+If you cannot run Python, follow the same section order as the example's output and check the limits in the schema yourself. Say that the automatic check did not run.
+
+### 6. Refresh the OpenArt facts, if you can
+
+If OpenArt tools are connected, confirm the model is still listed and check the draft price for this length (`openart_model_list`, `openart_model_cost`). If something changed, edit `assets/openart.json` and rebuild. If the tools are missing, use the file as it is; the page shows the date it was checked.
+
+### 7. Hand it over
+
+Give the user `fight-pack.html`, which has every prompt, setting and link in order. Keep the message short: the rule of the fight in one line, the length, the draft cost, and anything they must decide.
+
+If OpenArt tools are connected, offer to make the start frame for them, with its price. Then they only have to pick it from History. Generate nothing, image or video, until they say yes, because every generation spends their credits.
+
+## When a take comes back wrong
+
+The user reports a problem, usually with a time. Find the shot in `fight.json`, look the problem up in the table at the end of `references/directing.md`, change only what is needed, and rebuild. Tell them which shot changed and whether the start frame must be remade (only if the problem is already visible in it).
+
+Suggest at most three rounds. If each take has a different good part, tell them to upgrade those takes and cut the best parts together. That costs less than chasing one perfect take.
+
+## Reference files
+
+- `references/directing.md`: story, rhythm, camera, looks, sound, and fixes. Read for every fight.
+- `references/fight-schema.md`: every field of `fight.json` and what the checker enforces.
+- `references/example-fight.json`: a complete fight that passes.
+- `references/tutorial-notes.md`: where each technique came from and why some were left out. Read only when asked, or when changing this skill.
+- `assets/openart.json`: models, links, limits and prices.

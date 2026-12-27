@@ -1,0 +1,108 @@
+"""Run with: python -m unittest discover -s scripts"""
+
+import copy
+import json
+import unittest
+
+import build_pack as bp
+
+ROOT = bp.ASSETS.parent
+OPENART = json.loads((bp.ASSETS / "openart.json").read_text(encoding="utf-8"))
+EXAMPLE = json.loads((ROOT / "references" / "example-fight.json").read_text(encoding="utf-8"))
+ORIGINAL = {"label": "New", "look": "New face", "outfit": "New coat"}
+
+
+class BuildPackTest(unittest.TestCase):
+    def setUp(self):
+        self.fight = copy.deepcopy(EXAMPLE)
+
+    def errors(self):
+        return " | ".join(bp.check(self.fight, OPENART)[0])
+
+    def test_example_passes_without_warnings(self):
+        errors, warnings, _ = bp.check(self.fight, OPENART)
+        self.assertEqual((errors, warnings), ([], []))
+
+    def test_prompts_have_no_unfilled_slots(self):
+        for text in bp.build_prompts(self.fight, OPENART).values():
+            self.assertNotRegex(text, r"[{}]|None")
+
+    def test_rejects_wrong_shapes_without_crashing(self):
+        for bad in ([], {}, {**self.fight, "shots": "x"}, {**self.fight, "fighters": [1, 2]},
+                    {**self.fight, "shots": [3]}, {**self.fight, "duration": True}):
+            self.assertTrue(bp.check(bad, OPENART)[0])
+
+    def test_timing(self):
+        cases = {
+            "gap or overlap": lambda f: f["shots"][2].update(start=4.9),
+            "must start at 0": lambda f: f["shots"][0].update(start=0.5),
+            "but the video is": lambda f: f.update(duration=29),
+            "too short": lambda f: (f["shots"][1].update(end=3.2), f["shots"][2].update(start=3.2)),
+            "outside 3-45s": lambda f: (f.update(duration=46), f["shots"][-1].update(end=46)),
+        }
+        for message, change in cases.items():
+            with self.subTest(message):
+                self.fight = copy.deepcopy(EXAMPLE)
+                change(self.fight)
+                self.assertIn(message, self.errors())
+
+    def test_shot_craft(self):
+        cases = {
+            "same camera twice": lambda s: s[1].update(camera=s[0]["camera"]),
+            "no framing": lambda s: s[1].update(camera="slowly forward"),
+            "'cut_on' is missing": lambda s: s[1].pop("cut_on"),
+            "unknown placeholder": lambda s: s[1].update(action="{C} jumps"),
+            "drawn effect": lambda s: s[1].update(impact=True),
+            "risks a refusal": lambda s: s[1].update(action="{A} is covered in blood"),
+        }
+        for message, change in cases.items():
+            with self.subTest(message):
+                self.fight = copy.deepcopy(EXAMPLE)
+                change(self.fight["shots"])
+                self.assertIn(message, self.errors())
+
+    def test_dialogue_must_fit(self):
+        shot = self.fight["shots"][1]
+        shot["line"] = {"speaker": "A", "text": "one two three four five six", "delivery": "low"}
+        self.assertIn("will not fit", self.errors())
+        shot["line"]["text"] = "「まだだ。」"
+        self.assertIn("add 'translation'", self.errors())
+
+    def test_real_people_are_stylized_and_not_quoted(self):
+        self.fight["category"] = "real"
+        self.fight["shots"][1]["line"] = {"speaker": "A", "text": "No.", "delivery": "low"}
+        self.assertIn("never live action", self.errors())
+        self.assertIn("real person's mouth", self.errors())
+
+    def test_anime_needs_originals_and_hides_names(self):
+        self.fight["category"] = "anime"
+        self.assertIn("need an 'original'", self.errors())
+        self.assertIn("contains the name(s)", self.errors())
+
+    def test_original_version_replaces_both_designs(self):
+        for key, fighter in zip("AB", self.fight["fighters"]):
+            fighter["original"] = {**ORIGINAL, "label": f"New {key}"}
+        text = bp.build_prompts(self.fight, OPENART)["original-2-video.txt"]
+        self.assertNotIn("JANISSARY", text)
+        self.assertNotIn("SAMURAI", text)
+        self.assertIn("NEW A", text)
+
+    def test_hidden_detail_stays_out_of_pictures(self):
+        self.fight["fighters"][0]["hidden"] = "a green eye"
+        prompts = bp.build_prompts(self.fight, OPENART)
+        self.assertIn("a green eye", prompts["2-video.txt"])
+        self.assertNotIn("a green eye", prompts["1-start-frame.txt"])
+
+    def test_backup_only_when_the_model_is_long_enough(self):
+        self.assertIn("backup-model-3-video.txt", bp.build_prompts(self.fight, OPENART))
+        self.fight["duration"] = 45
+        self.assertNotIn("backup-model-3-video.txt", bp.build_prompts(self.fight, OPENART))
+
+    def test_page_escapes_text(self):
+        self.fight["title"] = "<script>x</script>"
+        page = bp.render_page(self.fight, bp.build_prompts(self.fight, OPENART), OPENART)
+        self.assertNotIn("<script>x", page)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,63 @@
+{
+  "title": "Samurai vs Janissary",
+  "category": "history",
+  "duration": 30,
+  "aspect": "16:9",
+  "logline": "On a fogbound shore, {A} must get past one volley and a wall of short, fast cuts before the tide takes the ground between him and {B}.",
+  "rule": "{B} owns the distance with one shot and the close range with a curved blade; {A} owns only the single step in between, and the rising tide keeps moving where that step is.",
+  "outcome": "Debatable. Both blades stop at the throat at the same moment, but the janissary's second hand holds a dagger the samurai has not seen.",
+  "style": {
+    "medium": "live_action",
+    "look": "Period war film on 35mm, natural overcast light, visible breath, real wet wool, lacquer and steel, weighty deliberate movement, shallow depth of field in close shots",
+    "avoid": "video game look, plastic skin, clean costumes, weightless swords, slow motion throughout, extra soldiers"
+  },
+  "fighters": [
+    {
+      "name": "Samurai",
+      "label": "Samurai",
+      "look": "Japanese man of about forty, weathered face, thin moustache, topknot under an iron helmet with a small gold crescent, compact and very still",
+      "outfit": "Black lacquered lamellar armor laced in deep indigo cord, large square shoulder guards, dark hakama tucked into shin guards, straw sandals, one long curved katana, empty scabbard at the left hip",
+      "voice": "low, short, controlled breaths",
+      "power": "patient stillness, then one long explosive two-handed cut",
+      "color": "indigo"
+    },
+    {
+      "name": "Janissary",
+      "label": "Janissary",
+      "look": "Ottoman man of about thirty, long dark moustache, no beard, strong nose, tall and loose in the shoulders",
+      "outfit": "Tall white felt cap falling behind the neck with a brass plume holder, long crimson wool coat with the front hems tucked into a wide sash, loose blue trousers, yellow leather boots, matchlock musket, curved kilij sabre with a flared tip, small dagger in the sash",
+      "voice": "warm baritone, breath like a runner",
+      "power": "one musket shot, then fast flowing one-handed sabre cuts from the wrist",
+      "color": "crimson"
+    }
+  ],
+  "arena": {
+    "place": "A flat tidal beach of dark wet sand, ankle-deep water sliding in, black rocks far behind, thick sea fog hiding the horizon",
+    "light": "Cold early morning, soft light from behind the fog, silver reflections on the water",
+    "reactive": "water jumps off the sand, fog curls around blades, footprints fill and vanish"
+  },
+  "start_frame": "Eye-level wide shot. {A} stands with the katana held low in both hands. {B} stands with the musket raised to the shoulder, its match cord glowing. Fifteen metres of wet sand and thin moving water between them",
+  "shots": [
+    {"start": 0, "end": 2.8, "camera": "EYE-LEVEL WIDE, slow push-in", "action": "Neither man moves. Water slides between them. The match cord on {B}'s musket glows brighter.", "sound": "surf, a faint hiss from the cord", "cut_on": "the cord flaring"},
+    {"start": 2.8, "end": 4.6, "camera": "CLOSE-UP on {A}, locked", "action": "{A}'s eyes drop to the glowing cord, and his front foot turns a few degrees in the wet sand.", "cut_on": "the foot turning"},
+    {"start": 4.6, "end": 6.6, "camera": "OVER-THE-SHOULDER past {B}, handheld", "action": "{B} fires; white smoke swallows the frame while {A} drops his shoulder and turns side-on.", "sound": "one flat musket crack rolling away over the sea", "cut_on": "smoke covering the lens"},
+    {"start": 6.6, "end": 8.6, "camera": "MEDIUM on {A}, tracking right", "action": "The ball rips the left shoulder guard loose, and it spins away; {A} bursts through the smoke already running.", "sound": "lacquer cracking, splashing steps", "cut_on": "{A} raising the blade"},
+    {"start": 8.6, "end": 10.8, "camera": "LOW ANGLE WIDE, locked", "action": "{A} cuts straight down with both hands; {B} catches it on the thrown-up musket, which splits, and is driven to one knee in the water.", "sound": "wood splitting, a heavy splash", "cut_on": "the musket breaking"},
+    {"start": 10.8, "end": 12.6, "camera": "CLOSE-UP on {B}'s hand, whip pan up", "action": "{B} lets the wood go, draws the curved sabre from the hip and rises inside the longer blade in one motion.", "sound": "steel leaving a scabbard", "cut_on": "the sabre crossing the lens"},
+    {"start": 12.6, "end": 15, "camera": "MEDIUM TWO-SHOT, tracking left", "action": "{B} presses with three quick wrist cuts, high, low, high; {A} gives ground, each parry later than the last.", "sound": "three bright rings, faster each time", "cut_on": "the third parry"},
+    {"start": 15, "end": 17, "camera": "TOP-DOWN, slow crane up", "action": "Seen from straight above, the two circle; the tide closes over their footprints and the dry strip shrinks to a narrow bar of sand.", "sound": "surf growing", "cut_on": "water reaching the last dry sand"},
+    {"start": 17, "end": 19, "camera": "LOW ANGLE CLOSE-UP on feet, locked", "action": "A wave slides in; {B}'s smooth boot slips a hand's width, while {A}'s straw sandal grips.", "cut_on": "the boot slipping"},
+    {"start": 19, "end": 21.4, "camera": "MEDIUM CLOSE-UP on {A}, slow push-in", "action": "{A} stops retreating, lowers the blade to his side and breathes out. The fog holds still.", "sound": "everything drops away but one breath", "cut_on": "the end of the breath"},
+    {"start": 21.4, "end": 23.4, "camera": "EXTREME WIDE side view, locked", "action": "Two small dark figures rush each other across a mirror of water and meet in the exact centre in one crossing strike.", "sound": "one long steel note", "cut_on": "the blades meeting"},
+    {"start": 23.4, "end": 25.6, "camera": "CLOSE TWO-SHOT, half orbit", "action": "Both are frozen face to face: the katana edge rests beside {B}'s neck, the sabre edge beside {A}'s. Water drips from both blades.", "sound": "dripping, two men breathing", "cut_on": "{A}'s eyes moving down"},
+    {"start": 25.6, "end": 30, "camera": "MEDIUM LOW ANGLE, very slow pull-back", "action": "In {B}'s other hand, half hidden by the sash, a small dagger is already drawn. {A} sees it and the corner of his mouth lifts. Neither lowers his blade as the fog closes over them.", "sound": "surf, then almost nothing"}
+  ],
+  "sound": "Slow surf and wind under everything, wet footsteps, creaking lacquer, ringing steel. Near silence before the final rush",
+  "youtube": {
+    "title": "Samurai vs Janissary: Who Would Win?",
+    "hook": "Two of the most disciplined soldiers of their age meet on a shrinking strip of sand, with one shot, two blades and no way back.",
+    "tags": ["bout of time", "who would win", "samurai vs janissary", "samurai", "janissary", "historical warriors", "warrior vs warrior", "katana vs kilij", "ottoman empire", "feudal japan", "AI fight"],
+    "thumbnail": "The two blades crossed at the centre, indigo on the left and crimson on the right, fog behind. Text: ONE SHOT",
+    "pinned_comment": "Did you see the dagger before he did? Who really won this one?"
+  }
+}
