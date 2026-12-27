@@ -37,7 +37,7 @@ class BuildPackTest(unittest.TestCase):
             "gap or overlap": lambda f: f["shots"][2].update(start=4.9),
             "must start at 0": lambda f: f["shots"][0].update(start=0.5),
             "but the video is": lambda f: f.update(duration=29),
-            "too short": lambda f: (f["shots"][1].update(end=3.2), f["shots"][2].update(start=3.2)),
+            "too short": lambda f: (f["shots"][1].update(end=2.4), f["shots"][2].update(start=2.4)),
             "outside 3-45s": lambda f: (f.update(duration=46), f["shots"][-1].update(end=46)),
         }
         for message, change in cases.items():
@@ -60,6 +60,50 @@ class BuildPackTest(unittest.TestCase):
                 self.fight = copy.deepcopy(EXAMPLE)
                 change(self.fight["shots"])
                 self.assertIn(message, self.errors())
+
+    def test_action_is_enforced(self):
+        def slow(shots):
+            for shot in shots:
+                if shot["beat"] == "exchange":
+                    shot["strikes"] = 1
+        exchange = next(i for i, s in enumerate(EXAMPLE["shots"]) if s["beat"] == "exchange")
+        pause = next(i for i, s in enumerate(EXAMPLE["shots"]) if s["beat"] == "hold" and i > 0)
+        cases = {
+            "'beat' is missing": lambda s: s[1].pop("beat"),
+            "beat must be one of": lambda s: s[1].update(beat="rest"),
+            "'strikes' is missing": lambda s: s[exchange].pop("strikes"),
+            "at least one strike": lambda s: s[exchange].update(strikes=0),
+            "will blur": lambda s: s[exchange].update(strikes=20),
+            "is too few": slow,
+            "two holds in a row": lambda s: s[pause - 1].update(beat="hold"),
+            "stops the fight": lambda s: (s[pause].update(end=s[pause]["end"] + 1), s[pause + 1].update(start=s[pause]["end"])),
+            "is exchanges": lambda s: [x.update(beat="move") for x in s[1:8]],
+            "of the video is holds": lambda s: [x.update(beat="hold") for x in s[1:8]],
+        }
+        for message, change in cases.items():
+            with self.subTest(message):
+                self.fight = copy.deepcopy(EXAMPLE)
+                change(self.fight["shots"])
+                self.assertIn(message, self.errors())
+
+    def test_first_real_take_would_now_be_rejected(self):
+        """The plan behind it: 14 shots, 8 strikes, and no attack in about half of the time."""
+        plan = [(2.6, 0), (1.6, 0), (1.6, 1), (1.8, 1), (2.2, 0), (1.8, 2), (1.8, 1), (1.8, 0), (2.2, 1),
+                (1.6, 0), (2, 0), (2, 2), (2, 0), (5, 0)]
+        at, shots = 0, []
+        for length, strikes in plan:
+            shots.append({"start": at, "end": at + length, "beat": "exchange" if strikes else "hold", "strikes": strikes})
+            at += length
+        errors = " | ".join(bp.check_action({"duration": 30, "shots": shots})[0])
+        for message in ("is exchanges", "is holds", "is too few", "stops the fight"):
+            self.assertIn(message, errors)
+
+    def test_motion_rules_reach_the_prompt(self):
+        text = bp.render_video(self.fight)
+        self.assertEqual(text.count(" HOLD ("), sum(s["beat"] == "hold" for s in self.fight["shots"]))
+        self.assertIn("Nothing freezes on contact", text)
+        self.fight["style"]["medium"] = "2d"
+        self.assertNotIn("Nothing freezes on contact", bp.render_video(self.fight))
 
     def test_dialogue_must_fit(self):
         shot = self.fight["shots"][1]

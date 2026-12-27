@@ -84,7 +84,7 @@ One prompt of 20 numbered shots of about 2 seconds. Each has a framing in capita
 | Higgsfield | OpenArt | It is where the videos are made. Credit numbers do not carry over |
 | Character pictures sent straight to Kling 4.5 (videos 4 and 5) | One start frame (video 6's method) | On OpenArt, Kling 4.5 takes a start frame and no character references. Kling 4.0 does take them, so it is the backup |
 | One picture per character sent to the video model (video 5) | The same kind of picture, sent to the start frame instead | It fixes the design where OpenArt accepts references. Used for anime, cartoon, comic and game characters |
-| 28 shots in 45 seconds as standard | 30 seconds, 13 to 17 shots | A third cheaper per take, and easier to follow. 45 is there when the story needs it |
+| 28 shots in 45 seconds as standard | 30 seconds, 13 to 16 shots | A third cheaper per take, and easier to follow. 45 is there when the story needs it |
 | "Do not copy the reference as a frame" | "Begin exactly on the start frame" | The opposite input needs the opposite instruction |
 
 **Left out:**
@@ -94,6 +94,17 @@ One prompt of 20 numbered shots of about 2 seconds. Each has a framing in capita
 - **First and last frame.** Good for a transformation, but it forces the ending of a fight.
 - **Five separate clips** (video 1). More control, more work. Kept as a repair for one bad ending.
 - **Paid tools, courses and prompt kits** linked in the videos. None were needed or opened.
+
+## What the first real take taught us
+
+Karate vs Muay Thai, 30 seconds, 480p, checked on 27 December 2026 from stills and a frame-to-frame motion measurement.
+
+- The cuts landed within about 0.2 seconds of the plan, and faces, clothes and place held. The start frame and descriptions work, so they stayed.
+- Seven of the 14 planned shots had no attack in them, about 17 of the 30 seconds. Those were the still parts. The whole plan had 8 strikes.
+- The clash planned for two seconds was over in half a second, and the fighters then stood frozen until the cut.
+- Close and medium shots with a moving camera showed far more motion than the extreme wide and top-down ones.
+
+So the skill now counts strikes, limits pauses and ends shots in motion. Two guides point the same way: [a kickboxer's tips](https://higgsfield.ai/@igormg27/blogs/realistic-fights) (name the whole combination in order, and never let one fighter wait for the other) and [a Kling 4.5 anime guide](https://kling45.video/kling-4-5-anime-fight-prompts) (no idle standing poses). The denser plans have not been generated yet.
 
 ## Not covered
 

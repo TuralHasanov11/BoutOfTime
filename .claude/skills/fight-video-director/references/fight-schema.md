@@ -14,7 +14,7 @@ Refer to the fighters as `{A}` and `{B}` in `logline`, `rule`, `start_frame` and
 | `style.medium` | `2d`, `3d` or `live_action`. Anime and comic are 2d, game is 3d, cartoon and stylized are either, realistic is live_action |
 | `style.requested` | Optional. `true` only when the user asked for a look that differs from the table |
 | `style.look`, `style.avoid` | See "Looks" in directing.md. Only what a still picture can show |
-| `style.motion` | Optional. How it moves: smear frames, held poses, stepped motion. Left out of the pictures |
+| `style.motion` | Optional. How it moves: smear frames, stepped motion, real weapon weight. Nothing slow or still. Left out of the pictures |
 | `fighters` | Exactly two. First is A, on the left. Second is B, on the right |
 | `fighters[].origin` | `anime`, `cartoon`, `comic`, `game`, `film`, `named_person` (a recognizable real person) or `real_world` (an invented fighter of a real kind) |
 | `fighters[].label` | Two or three visual words, printed in capitals |
@@ -38,22 +38,25 @@ If there are stand-ins, they use the same shots, so do not mention clothing or h
 
 ```json
 {
-  "start": 4.0, "end": 5.8,
-  "camera": "LOW ANGLE MEDIUM, tracking left",
-  "action": "{A} ducks under the kick and drives a palm into {B}'s guard; {B} skids back three metres, heels cutting two lines in the sand.",
+  "start": 4.0, "end": 6.2,
+  "beat": "exchange", "strikes": 3,
+  "camera": "LOW ANGLE MEDIUM, fast tracking right",
+  "action": "{B} whips a kick at the head. {A} ducks under it, drives a palm into {B}'s guard and follows with a knee that sends him skidding back three metres, heels cutting two lines in the sand.",
   "impact": true,
   "line": {"speaker": "B", "text": "「まだだ。」", "translation": "Not yet.", "delivery": "low, out of breath"},
   "sound": "one dry thud, sand spraying",
-  "cut_on": "{B}'s heels stopping"
+  "cut_on": "{B}'s heels cutting the sand"
 }
 ```
 
-`impact`, `line` and `sound` are optional. `cut_on` is needed on every shot but the last. `speaker` is `A`, `B` or `announcer`.
+`beat` is `exchange`, `move` or `hold`; see "Action" in directing.md. `strikes` is needed on exchanges: count every attack named in `action`, whether it lands or not. `impact`, `line` and `sound` are optional. `cut_on` is needed on every shot but the last. `speaker` is `A`, `B` or `announcer`.
 
 ## What the checker enforces
 
 - Shots start at 0, touch each other, and end exactly at `duration`.
 - Each shot is at least 1 second, and the last at least 2 with no impact frame.
+- At least 55% of the time is exchanges, at most 30% is holds, and no two holds touch. The first hold is at most 2 seconds, the last 4, any other 1.5.
+- At least 0.7 strikes a second over the whole video, at most 2.5 a second in one shot.
 - Every camera names a framing, and no two shots in a row share a camera.
 - At most 4 impact frames, only in 2D. At most 4 spoken lines. Speech stays under 2.6 words, or 7 Japanese characters, per second.
 - The look matches the matchup, unless `style.requested` is true.

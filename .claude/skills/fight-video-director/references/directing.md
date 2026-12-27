@@ -1,6 +1,6 @@
 # Directing a fight
 
-Contents: story, acts, rhythm, camera, impact, looks, characters, place, sound, live action, fixes.
+Contents: story, acts, action, rhythm, camera, impact, looks, characters, place, sound, live action, fixes.
 
 ## Story: the powers write it
 
@@ -21,20 +21,42 @@ Plant the winning move early. If a clock, puddle or loose strap decides the figh
 
 | Act | Share | Job |
 | --- | --- | --- |
-| Standoff | 10-15% | Who, where, how far apart. One breath of stillness |
-| First clash | 20% | Close contact. The rule shows itself |
+| Standoff | 5% | Who, where, how far apart. Someone is already starting to move |
+| First clash | 25% | Close contact within the first 2 seconds. The rule shows itself |
 | The rule bites | 25% | One side is clearly in trouble |
-| The turn and the peak | 30% | The shutdown, the answer, the biggest hit |
-| Quiet ending | 10-15% | Slow, almost silent, one image worth arguing about |
+| The turn and the peak | 35% | The shutdown, the answer, the longest exchange, the biggest hit |
+| Quiet ending | 10% | Slow, almost silent, one image worth arguing about |
+
+## Action: keep them fighting
+
+The model films the plan it gets. The first real take from this skill matched its shot list almost cut for cut and looked good, but it felt slow, because half of the planned shots were stares, nods and pauses and the others held one attack each. So plan the action first, then place the pauses.
+
+Every shot has a `beat`:
+
+| Beat | What it is | How much |
+| --- | --- | --- |
+| `exchange` | Attacks thrown, landed, blocked or dodged. Give the number in `strikes` | At least 55% of the time, better 65 to 75% |
+| `move` | Whole bodies travelling: a sprint, a leap, a crash, a chase | Fill between exchanges |
+| `hold` | A stare, a breath, a line, the ending | At most 30%, better 25%. One second is enough in mid-fight |
+
+- **Count the strikes.** 25 to 35 in 30 seconds. The checker wants at least 0.7 a second overall and no more than 2.5 a second inside a shot.
+- **Write a chain, not a blow.** Name two to five attacks in the order a trained body would throw them: jab, cross, shin kick. "They fight" or "a flurry" gives you waving arms.
+- **Both fighters act in every exchange.** One throws, the other blocks, slips, gives ground, answers. Nobody stands and receives.
+- **Cover ground.** Drive someone across the floor, around a post, into a wall. Change the place in the room with every exchange.
+- **End in motion.** Cut while a kick swings through or a body lands. If the action finishes on a touch or a pose, the model reaches it early and freezes there for the rest of the shot.
+- **Put story inside the action.** A look or a grin can happen while somebody is still walking in. Give it its own shot only when it turns the fight.
+- **Get close.** Medium and wide-medium shots with a moving camera carry action best. In an extreme wide or straight top-down shot the same fight looks almost still, so use those for a big shape such as a shockwave, or a jump in scale.
+
+What keeps the picture steady is the start frame, the same descriptions in every shot, clear sides, and named moves. Leave those alone when you add action.
 
 ## Rhythm
 
 The main thing that makes AI fights look cheap is everything moving at one floaty speed. Build contrast:
 
-- Shots of 1.2 to 2.5 seconds, with a few held longer. 30 seconds takes about 13 to 17 shots. 45 seconds takes about 20 to 28.
-- Before a big hit, one still or slow shot. After it, a reaction shot.
-- One main action per shot. If you write "then" twice, split the shot.
-- Every attack is wind-up, contact, reaction. Always say where the other fighter ends up.
+- Exchanges of 2 to 3 seconds, single big hits and pauses of 1 to 2. 30 seconds takes about 13 to 16 shots. 45 seconds takes about 20 to 26.
+- Before the biggest hit, one very short pause. Elsewhere, show the reaction inside the next exchange.
+- One exchange per shot: one place, one chain of attacks, one result. Split it when the place or the attacker's goal changes.
+- Every chain ends in a visible result. Always say where the other fighter ends up.
 - Each shot ends on something the next one picks up: eyes look, cut to what they see; a hand throws, cut to the thing in flight. Put that in `cut_on`.
 - Close distance at least once: a punch, a dodge, a knee, a kick. Beams from far away get dull.
 
@@ -43,13 +65,13 @@ The main thing that makes AI fights look cheap is everything moving at one float
 Give each shot a framing and one move: `LOW WIDE, slow push-in`. Capital letters for the framing help.
 
 Useful set: extreme close-up, close-up, medium, low angle, over-the-shoulder, POV, top-down, wide, extreme wide.
-Useful moves: locked, push-in, pull-back, tracking, whip pan, crane up, crane down, handheld, half orbit.
+Useful moves: push-in, pull-back, tracking, whip pan, crane up, crane down, handheld, half orbit. Add "fast" in exchanges. Use locked only for holds.
 
 - Never the same camera twice in a row.
-- After every two or three tight shots, one wide or top-down shot so viewers can find both fighters.
+- After every two or three tight shots, one wide or high angle shot so viewers can find both fighters.
 - Include one jump in scale: an eye filling the screen, then two tiny figures under a huge sky.
 - Use top-down for a shockwave crossing the ground.
-- Keep A on the left and B on the right. If they swap, show the move that swaps them.
+- Keep A on the left and B on the right. If they swap, show the move that swaps them, say in that shot who is now on which side, and keep it from there.
 
 ## Impact
 
@@ -80,7 +102,7 @@ One scene, one look. Fighters from two shows must be redrawn in the same style, 
 
 | Look | Good for | Write something like |
 | --- | --- | --- |
-| Modern action TV anime | Speed, most crossovers | Hand-drawn 2D, raw ink lines of uneven weight, sharp two-tone cel shading, flat color, painted backgrounds (motion: smear frames, held poses) |
+| Modern action TV anime | Speed, most crossovers | Hand-drawn 2D, raw ink lines of uneven weight, sharp two-tone cel shading, flat color, painted backgrounds (motion: smear frames, sharp poses at the end of a swing) |
 | 1990s cel anime | Grit, night, rain | Hand-painted cels, sharp ink outlines, film grain, muted shadows. Fast detail gets rough |
 | Classic TV cartoon | Cartoon matchups | Clean even outlines, simple rounded shapes, flat bright color, simple painted backgrounds, squash and stretch in poses (motion: snappy, exaggerated anticipation) |
 | Rounded 3D cartoon | Characters from 3D films | Soft rounded 3D shapes, oversized eyes and hands, clean matte surfaces, warm studio light |
@@ -89,8 +111,8 @@ One scene, one look. Fighters from two shows must be redrawn in the same style, 
 | Bold comic print | Real athletes, heroes | Heavy brush ink, halftone dots, limited palette, exaggerated shapes |
 | Sculpted stop motion | Real athletes, humor | Carved clay figures, thumbprints, miniature set (motion: stepped, 12 frames per second) |
 | Ink and woodblock | Samurai, myth | Brush ink, rice paper texture, flat mineral color |
-| Period film, live action | Warriors from history | Photorealistic, 35mm film, natural light, real wool, steel and mud (motion: weighty, deliberate) |
-| Modern film, live action | Martial arts, today's fighters | Photorealistic, handheld film camera, natural skin and sweat, real gym, ring or street light (motion: weighty, real balance and footwork) |
+| Period film, live action | Warriors from history | Photorealistic, 35mm film, natural light, real wool, steel and mud (motion: fast and heavy, real weapon weight) |
+| Modern film, live action | Martial arts, today's fighters | Photorealistic, handheld film camera, natural skin and sweat, real gym, ring or street light (motion: fast and heavy, real balance and footwork) |
 
 For 2D, `avoid` should always include: 3D rendering, plastic gloss, smooth gradients, floaty motion. For a cartoon, add: anime faces. For realistic, use: video game look, plastic skin, cartoon proportions, weightless movement.
 
@@ -120,7 +142,7 @@ Dialogue: two or three very short lines, on shots where the speaker's face is vi
 
 ## Live action
 
-Slower and heavier. Fewer cuts (2 to 3.5 seconds), more footwork and breathing, real weapon weight, no power colors beyond a cloth or shield. Set `power` to a fighting method and `color` to the main cloth color. Correct gear matters: check the century, armor and weapon of both sides.
+Just as busy as anime, but heavier: longer exchanges (2 to 3 seconds) with fewer cuts, real footwork and weapon weight, combinations a trained fighter could throw. Never write "deliberate", "slow" or "stillness" in `style.motion`. No power colors beyond a cloth or shield. Set `power` to a fighting method and `color` to the main cloth color. Correct gear matters: check the century, armor and weapon of both sides.
 
 ## Fixing a take
 
@@ -128,8 +150,9 @@ Slower and heavier. Fewer cuts (2 to 3.5 seconds), more footwork and breathing, 
 | --- | --- |
 | A famous character looks wrong from the first moment | Remake the start frame with a clearer reference picture |
 | A face or outfit drifts | Add the missing detail to `look` or `outfit`. If it still drifts, use the backup model with character pictures |
-| Slow and floaty | Shorten the middle shots, put a still shot before each big hit |
-| Middle is a blur or chaos | One action per shot, closer to 2 seconds, add a wide shot, use locked or tracking cameras |
+| Too little action, or they stand and look | Turn holds into exchanges, add named attacks to each chain, make the other fighter answer, end shots in motion |
+| Slow and floaty | Name each attack, move the camera fast, take slow words out of `style.motion` and the shots |
+| Middle is a blur or chaos | Take one attack out of that shot's chain or give it half a second more, and use a tracking camera from further back |
 | Same rhythm throughout | Vary shot lengths and angles |
 | Hits feel weak | Write the reaction and where the body lands. Add sound to the hit |
 | Opening rushes by | Give the first shot 2.5 to 3 seconds |

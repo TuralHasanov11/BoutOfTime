@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -35,9 +36,16 @@ SPEAKERS = {"A", "B", "announcer"}
 
 MIN_SHOT, MAX_SHOT, MIN_LAST_SHOT = 1.0, 4.0, 2.0
 MAX_IMPACTS = 4
+# How much of the fight is fighting. A first real take followed its plan cut for cut and still felt
+# slow, because half of the planned shots had no attack in them.
+BEATS = {"exchange", "move", "hold"}
+MIN_EXCHANGE_SHARE, MAX_HOLD_SHARE = 0.55, 0.30
+MIN_STRIKES_PER_SECOND = 0.7   # over the whole video
+MAX_STRIKES_PER_SECOND = 2.5   # inside one shot; more than this turns into a blur
+MAX_OPENING_HOLD, MAX_HOLD, MAX_ENDING_HOLD = 2.0, 1.5, 4.0
 END_SCREEN_MIN = 25  # seconds; YouTube's minimum length
 MAX_LINES = 4
-LONG_PROMPT = 9000
+LONG_PROMPT = 10000
 EPS = 1e-6
 
 FRAMINGS = (
@@ -109,7 +117,9 @@ def check_shape(fight: dict) -> list[str]:
         if not isinstance(shot, dict):
             errors.append(f"shot {i}: must be an object")
             continue
-        errors += required(shot, {"start": NUM, "end": NUM, "camera": str, "action": str}, f"shot {i}")
+        errors += required(shot, {"start": NUM, "end": NUM, "camera": str, "action": str, "beat": str}, f"shot {i}")
+        if shot.get("beat") == "exchange":
+            errors += required(shot, {"strikes": int}, f"shot {i}")
         if shot.get("line") is not None:
             errors += required(shot["line"], {"speaker": str, "text": str, "delivery": str},
                                f"shot {i} line")
@@ -153,8 +163,8 @@ def check_shots(fight: dict) -> tuple[list[str], list[str]]:
             errors.append(f"shot {i}: camera has no framing (for example: {', '.join(FRAMINGS[2:7])})")
         if i > 1 and shot["camera"].strip().lower() == shots[i - 2]["camera"].strip().lower():
             errors.append(f"shots {i - 1}-{i}: same camera twice; the cut will not read")
-        if len(shot["action"].split()) > 50:
-            warnings.append(f"shot {i}: over 50 words of action; one shot carries one main action")
+        if len(shot["action"].split()) > 60:
+            warnings.append(f"shot {i}: over 60 words of action; one shot carries one exchange")
         if i < len(shots) and not shot.get("cut_on"):
             errors.append(f"shot {i}: 'cut_on' is missing; name the movement that triggers the cut")
         for slot in SLOT.findall(shot["camera"] + shot["action"] + shot.get("cut_on", "") + shot.get("sound", "")):
@@ -172,6 +182,46 @@ def check_shots(fight: dict) -> tuple[list[str], list[str]]:
     if any(b - a == 1 for a, b in zip(impacts, impacts[1:])):
         warnings.append("impact frames: two in a row; space them out")
     return errors, warnings
+
+
+def seconds_of(fight: dict, beat: str) -> float:
+    return sum(s["end"] - s["start"] for s in fight["shots"] if s["beat"] == beat)
+
+
+def count_strikes(fight: dict) -> int:
+    return sum(s.get("strikes", 0) for s in fight["shots"] if s["beat"] == "exchange")
+
+
+def check_action(fight: dict) -> tuple[list[str], list[str]]:
+    """Keep the fight busy: enough attacks, and short, rare pauses."""
+    errors = []
+    shots, duration = fight["shots"], fight["duration"]
+    unknown = [i for i, s in enumerate(shots, 1) if s["beat"] not in BEATS]
+    if unknown:
+        return [f"shot {i}: beat must be one of {', '.join(sorted(BEATS))}" for i in unknown], []
+    for i, shot in enumerate(shots, 1):
+        length = shot["end"] - shot["start"]
+        if shot["beat"] == "exchange":
+            if shot["strikes"] < 1:
+                errors.append(f"shot {i}: an exchange needs at least one strike; call it a move or a hold")
+            elif shot["strikes"] / length > MAX_STRIKES_PER_SECOND + EPS:
+                errors.append(f"shot {i}: {shot['strikes']} strikes in {length:.1f}s will blur; "
+                              f"stay under {MAX_STRIKES_PER_SECOND} a second")
+        elif shot["beat"] == "hold":
+            limit = MAX_OPENING_HOLD if i == 1 else MAX_ENDING_HOLD if i == len(shots) else MAX_HOLD
+            if length > limit + EPS:
+                errors.append(f"shot {i}: a {length:.1f}s hold stops the fight (maximum {limit}s here)")
+            if i > 1 and shots[i - 2]["beat"] == "hold":
+                errors.append(f"shots {i - 1}-{i}: two holds in a row; put an exchange between them")
+    exchange, hold = seconds_of(fight, "exchange") / duration, seconds_of(fight, "hold") / duration
+    if exchange < MIN_EXCHANGE_SHARE - EPS:
+        errors.append(f"action: only {exchange:.0%} of the video is exchanges (minimum {MIN_EXCHANGE_SHARE:.0%})")
+    if hold > MAX_HOLD_SHARE + EPS:
+        errors.append(f"action: {hold:.0%} of the video is holds (maximum {MAX_HOLD_SHARE:.0%})")
+    needed = math.ceil(duration * MIN_STRIKES_PER_SECOND - EPS)
+    if count_strikes(fight) < needed:
+        errors.append(f"action: {count_strikes(fight)} strikes is too few for {duration}s (minimum {needed})")
+    return errors, []
 
 
 def check_dialogue(fight: dict) -> tuple[list[str], list[str]]:
@@ -302,7 +352,8 @@ def has_impacts(fight: dict) -> bool:
 
 
 def render_shot(number: int, shot: dict, fighters: dict) -> str:
-    parts = [f"SHOT {number} ({clock(shot['start'])}-{clock(shot['end'])}s) {shot['camera'].strip().rstrip('.')}:",
+    tag = " HOLD" if shot["beat"] == "hold" else ""
+    parts = [f"SHOT {number}{tag} ({clock(shot['start'])}-{clock(shot['end'])}s) {shot['camera'].strip().rstrip('.')}:",
              sentence(shot["action"])]
     if shot.get("impact"):
         parts.append("IMPACT FRAME at the moment of contact, then a short camera shake.")
@@ -316,6 +367,18 @@ def render_shot(number: int, shot: dict, fighters: dict) -> str:
     if shot.get("cut_on"):
         parts.append("Cut on " + sentence(shot["cut_on"]))
     return fill(" ".join(parts), fighters)
+
+
+def render_motion(fight: dict) -> str:
+    contact = ("A big hit may freeze for two frames, then the bodies fly on. " if fight["style"]["medium"] == "2d" else
+               "Nothing freezes on contact: the blow lands, the body gives way, and both keep moving. ")
+    return ("MOTION. Relentless fighting at full speed. Only shots marked HOLD are calm; in every other shot both fighters "
+            "move from the first frame to the last. Perform every attack a shot names, in order, each flowing out of the "
+            "one before. While one attacks, the other blocks, slips or counters; nobody waits for a turn. Feet keep "
+            "travelling. Every hit has a short "
+            f"wind-up and a visible reaction. {contact}If the listed moves end early, they keep fighting until the cut. "
+            "Real weight and momentum, never floaty, no slow motion unless a shot asks for it. Faces and bodies stay "
+            "clear; only fast hands, feet and weapons blur.")
 
 
 def render_video(fight: dict, stand_in: bool = False, references: bool = False) -> str:
@@ -343,9 +406,7 @@ def render_video(fight: dict, stand_in: bool = False, references: bool = False) 
         f"PLACE. {sentence(fight['arena']['place'])} Light: {sentence(fight['arena']['light'])} "
         f"The place reacts to every hit: {sentence(fight['arena']['reactive'])}",
         "RULE OF THE FIGHT. " + sentence(fill(fight["rule"], fighters)),
-        "MOTION. Every attack has a wind-up, a contact and a visible reaction. Hold still for a split second on "
-        "contact so hits feel heavy, then burst. Never one constant floaty speed. Keep both fighters readable, "
-        "without smearing faces or bodies.",
+        render_motion(fight),
     ]
     if has_impacts(fight):
         blocks.append("IMPACT FRAME means one or two frames of stark black and white ink drawing with radial lines, "
@@ -358,7 +419,8 @@ def render_video(fight: dict, stand_in: bool = False, references: bool = False) 
         blocks.append("TALK. No speech. Only breaths and effort sounds.")
     blocks.append("SOUND. " + sentence(fight["sound"]) + " No music.")
     blocks.append("NEVER. No on-screen text, subtitles, logos or watermarks. No extra people joining the fight. "
-                  "No change of clothes, hair or side without a visible move. No injuries shown.")
+                  "No change of clothes, hair or side without a visible move. No injuries shown. Outside HOLD shots, no idle "
+                  "standing, no posing, no stop-start motion.")
     return fill("\n\n".join(blocks), fighters) + "\n"
 
 
@@ -497,6 +559,7 @@ def render_page(fight: dict, prompts: dict[str, str], openart: dict) -> str:
     impacts = [i for i, s in enumerate(fight["shots"], 1) if s.get("impact")]
     review = [
         "Both fighters still look like the start frame, in every shot.",
+        "The fight stays busy: outside the short pauses, both fighters are always moving.",
         "You can follow who hits whom, and each hit gets a reaction.",
         f"One {fight['style']['family']} look throughout, with no drift to glossy 3D." if fight["style"]["medium"] == "2d"
         else "One look throughout, from the first shot to the last.",
@@ -528,7 +591,7 @@ def render_page(fight: dict, prompts: dict[str, str], openart: dict) -> str:
                      + copy_block("Subtitles", subs))
     body = f"""
 <header><p class="brand">Bout of Time</p><h1>{html.escape(fight['title'])}</h1><p>{html.escape(logline)}</p>
-{chips(f"{d} seconds", fight['aspect'], f"{len(fight['shots'])} shots", f"Draft about {draft + 2 * img['credits_with_pictures' if pictured(fight) else 'credits']:,} credits")}</header>
+{chips(f"{d} seconds", fight['aspect'], f"{len(fight['shots'])} shots", f"{count_strikes(fight)} strikes", f"Draft about {draft + 2 * img['credits_with_pictures' if pictured(fight) else 'credits']:,} credits")}</header>
 <main>
 <section><h2><b>1</b> Make the start frame</h2>
 {start_frame_step(fight, prompts, openart)}</section>
@@ -556,7 +619,7 @@ def check(fight: dict, openart: dict) -> tuple[list[str], list[str], dict[str, s
     if shape:
         return shape, [], {}
     prompts = build_prompts(fight, openart)
-    results = [check_timing(fight, openart), check_shots(fight), check_dialogue(fight), check_style(fight), check_safety(fight),
+    results = [check_timing(fight, openart), check_shots(fight), check_action(fight), check_dialogue(fight), check_style(fight), check_safety(fight),
                check_prompts(fight, prompts, openart), check_youtube(fight)]
     return [e for r in results for e in r[0]], [w for r in results for w in r[1]], prompts
 
@@ -581,6 +644,8 @@ def main() -> int:
         print(f"\n{len(errors)} error(s). Nothing written.")
         return 1
     print(f"OK     {len(fight['shots'])} shots, {fight['duration']}s, video prompt {len(prompts['2-video.txt'])} characters")
+    print(f"ACTION {count_strikes(fight)} strikes, {seconds_of(fight, 'exchange') / fight['duration']:.0%} exchanges, "
+          f"{seconds_of(fight, 'hold') / fight['duration']:.0%} holds")
     if args.check:
         return 0
     out = args.fight.resolve().parent
