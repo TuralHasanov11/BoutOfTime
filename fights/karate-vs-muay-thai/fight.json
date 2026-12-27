@@ -1,0 +1,68 @@
+{
+  "title": "Karate vs Muay Thai",
+  "duration": 30,
+  "aspect": "16:9",
+  "logline": "{A} can step in, strike and be gone before anyone answers, and {B} only needs him to be late once.",
+  "rule": "{A} owns the long step: one straight strike in, one step out. {B} owns everything closer than an arm's length. Whoever chooses the distance wins the exchange.",
+  "outcome": "Even. The chalk tally on the post is level before the fight, and the winner gives a point back.",
+  "style": {
+    "family": "realistic",
+    "medium": "live_action",
+    "look": "Photorealistic martial arts film, 35mm, natural skin with sweat, real cotton and worn wood, soft grey daylight, shallow depth of field in close shots",
+    "motion": "Weighty and quick, real balance and footwork, feet gripping the floor, short sharp bursts between stillness",
+    "avoid": "video game look, plastic skin, cartoon proportions, wire-work leaps, weightless movement, glowing effects"
+  },
+  "fighters": [
+    {
+      "name": "Karate fighter",
+      "origin": "real_world",
+      "label": "White Gi Fighter",
+      "look": "Lean Okinawan man in his early thirties, close-cropped black hair, clean-shaven, calm narrow face, very upright posture",
+      "outfit": "Heavy white cotton karate uniform with sleeves to mid-forearm, frayed black belt, bare feet, bare hands with taped knuckles",
+      "voice": "silent, then one short sharp breath on each strike",
+      "power": "a long explosive lunge with a straight punch, and an instant step back out of range",
+      "color": "white"
+    },
+    {
+      "name": "Muay Thai fighter",
+      "origin": "real_world",
+      "label": "Red Shorts Fighter",
+      "look": "Compact, muscular Thai man in his late twenties, short black hair wet with sweat, slightly bent nose, easy friendly eyes",
+      "outfit": "Bright red satin shorts with a plain gold hem, red cord armbands on both upper arms, white hand wraps to the wrist, bare chest, bare feet",
+      "voice": "rhythmic hiss of breath through the teeth",
+      "power": "heavy shin kicks, short elbows, and a two-handed grip behind the neck with rising knees",
+      "color": "red"
+    }
+  ],
+  "arena": {
+    "place": "An old open-sided wooden training hall beside a river, worn dark floorboards, one thick wooden post on the left with two equal rows of white chalk tally strokes, a heavy bag hanging far behind, no people",
+    "light": "Soft grey morning light from the open sides, curtains of monsoon rain outside",
+    "reactive": "floorboards boom and dust jumps from the gaps, the hanging bag sways, sweat flies in the light"
+  },
+  "start_frame": "Eye-level wide shot. {A} stands side-on in a long stance with one open hand forward. {B} stands square and light on his toes with both hands high. About five metres of bare floor between them, the chalk-marked post visible at the left edge",
+  "shots": [
+    {"start": 0, "end": 2.6, "camera": "EYE-LEVEL WIDE, slow push-in", "action": "{A} does not move at all. {B} rocks gently from foot to foot, finding a rhythm. Rain falls beyond the open walls.", "sound": "steady rain, bare feet tapping wood", "cut_on": "{B}'s heel touching down"},
+    {"start": 2.6, "end": 4.2, "camera": "LOW ANGLE CLOSE-UP on {A}'s back foot, locked", "action": "The toes of {A}'s back foot spread and grip the board.", "sound": "wood creaking", "cut_on": "the heel lifting"},
+    {"start": 4.2, "end": 5.8, "camera": "MEDIUM WIDE side view, fast tracking right", "action": "{A} covers the whole gap in one lunge and lands a straight punch on {B}'s chest; {B} rocks back two steps.", "sound": "one sharp breath, one flat thud", "cut_on": "{B}'s back foot catching him"},
+    {"start": 5.8, "end": 7.6, "camera": "OVER-THE-SHOULDER past {A}, handheld", "action": "{B} swings a heavy kick at where {A} was, but {A} has already stepped out and the shin cuts empty air.", "sound": "a deep whoosh", "cut_on": "the kick passing"},
+    {"start": 7.6, "end": 9.8, "camera": "CLOSE-UP on {B}, locked", "action": "{B} looks down at his chest, then up, and nods with a small smile.", "sound": "rain, one breath through the teeth", "cut_on": "the nod"},
+    {"start": 9.8, "end": 11.6, "camera": "MEDIUM, tracking left", "action": "{A} lunges again; {B} lifts one foot and pushes it into {A}'s hip, stopping the lunge halfway.", "sound": "a dull slap of foot on cotton", "cut_on": "{A} stopping dead"},
+    {"start": 11.6, "end": 13.4, "camera": "LOW ANGLE MEDIUM, whip pan right", "action": "{B} turns his whole hip into a shin kick on {A}'s raised forearm; {A} slides sideways across the boards.", "sound": "a crack like a wooden bat, boards booming", "cut_on": "{A}'s feet stopping"},
+    {"start": 13.4, "end": 15.2, "camera": "TOP-DOWN, slow crane up", "action": "From straight above, {B} steps across the floor and closes {A}'s way out, until {A}'s heel meets the wooden post.", "cut_on": "the heel touching the post"},
+    {"start": 15.2, "end": 17.4, "camera": "CLOSE TWO-SHOT, handheld", "action": "{B} locks both hands behind {A}'s neck and drives a knee upward; {A} catches it on crossed forearms and is lifted onto his toes.", "sound": "cotton tearing slightly, a heavy thump", "cut_on": "{A}'s heels leaving the floor"},
+    {"start": 17.4, "end": 19, "camera": "EXTREME CLOSE-UP on {A}'s eyes, slow push-in", "action": "{A} stops struggling. His breathing slows and his eyes settle.", "sound": "everything fades but one slow breath", "cut_on": "the end of the breath"},
+    {"start": 19, "end": 21, "camera": "MEDIUM CLOSE-UP, half orbit", "action": "{A} drops his weight straight down, slips under the grip and turns {B} by the elbow; they swap sides and spring apart.", "sound": "feet slapping wood", "cut_on": "both landing"},
+    {"start": 21, "end": 23, "camera": "EXTREME WIDE side view, locked", "action": "Two dark shapes against the bright rain launch at the same instant and meet in the middle, a long punch against a rising elbow.", "sound": "both breaths at once", "cut_on": "the two arms crossing"},
+    {"start": 23, "end": 25, "camera": "CLOSE-UP two faces in profile, locked", "action": "Both strikes have stopped a finger's width from the other man's jaw. A drop of sweat falls between them. {B} grins first.", "sound": "silence, then rain returning", "cut_on": "the arms lowering"},
+    {"start": 25, "end": 30, "camera": "MEDIUM WIDE on the wooden post, very slow pull-back", "action": "Breathing hard, {B} takes the chalk and adds one stroke to his own row. He looks at it, then reaches over and adds one to {A}'s row too. {A} bows; {B} presses his palms together. The right half of the frame is open rain.", "sound": "chalk on wood, twice, then rain"}
+  ],
+  "sound": "Monsoon rain on a tin roof, bare feet on hollow boards, breath, dull heavy contact. True silence when the strikes stop",
+  "next_bout": {"title": "Samurai vs Janissary", "bridge": "Same question with steel: who controls the distance?"},
+  "youtube": {
+    "title": "Karate vs Muay Thai: Who Would Win?",
+    "hook": "One man strikes and vanishes. The other only needs to catch him once.",
+    "tags": ["bout of time", "who would win", "karate vs muay thai", "karate", "muay thai", "martial arts", "style vs style", "martial arts fight scene", "striking", "clinch", "AI fight"],
+    "thumbnail": "Two fists stopped a finger's width from two jaws, white uniform on the left, red shorts on the right, rain behind. Text: TOO CLOSE",
+    "pinned_comment": "He gave the point back. Was he being polite, or did he really lose that one?"
+  }
+}

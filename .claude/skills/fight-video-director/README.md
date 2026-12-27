@@ -94,7 +94,14 @@ I could not confirm the price of upgrading a draft to 1080p, because it only sho
 | `Zeus vs Odin for Shorts` | Vertical 9:16 |
 | `Bruce Lee vs a kangaroo, funny, claymation` | Your tone and look |
 | `Naruto vs Luffy, Luffy wins, English lines` | Your winner and language |
-| `Use the original designs for the last one` | The same fight with new characters |
+| `Same fight, but with new characters` | A version with invented fighters, for when OpenArt refuses a character |
+| `What should I make next?` | Ideas that lead viewers from famous fights to your own |
+
+## Growing your original fights
+
+Famous fights bring people in. Your own fights are what they should stay for. So every pack with famous fighters names a **next bout**: an original fight that asks the same question. Gojo vs Kakashi, about hitting someone nobody can reach, leads to [Karate vs Muay Thai](../../../fights/karate-vs-muay-thai/).
+
+The pack puts the next bout in the description and pinned comment, and tells you how to link it: an end screen for widescreen videos, or a related video for Shorts. Post the original fight first, then the famous one, so the link has somewhere to go.
 
 ## What is in a pack
 
@@ -102,16 +109,16 @@ I could not confirm the price of upgrading a draft to 1080p, because it only sho
 | --- | --- |
 | `fight-pack.html` | The page you use. Everything below is on it |
 | `prompts/1-start-frame.txt`, `prompts/2-video.txt` | The two main prompts |
-| `prompts/original-...` | Fights with characters someone owns: the same fight with newly invented characters |
+| `prompts/stand-in-...` | Only if you asked for it: the same fight with newly invented characters |
 | `prompts/backup-model-...` | The Kling 4.0 version, for fights up to 30 seconds |
 | `youtube.txt` | Title, description, tags, thumbnail idea, pinned comment |
 | `fight.json` | Claude's working file. Keep it: fixes are made from it |
 
 ## Know before you post
 
-- **Anime, film and game characters** belong to their owners. OpenArt's terms ask you to have the rights to what you use, and a video can be claimed or removed. The original designs are there for that reason.
+- **Copyright strikes hit the whole channel,** including your original fights: [three within 90 days can end it](https://support.google.com/youtube/answer/2814000?hl=en). A Content ID claim usually is not a strike. If you get a strike, pause fights from that franchise.
 - **Named real people** are always drawn or sculpted, never realistic, and never given invented quotes.
-- **If OpenArt refuses a prompt,** use the original designs or another matchup. Do not try to trick the filter; that breaks its terms.
+- **If OpenArt refuses a prompt,** ask for the same fight with new characters, or pick another matchup. Do not try to trick the filter; that breaks its terms.
 - **Every generation costs credits, including bad ones.** Always draft at 480p first.
 
 ## Where the method comes from

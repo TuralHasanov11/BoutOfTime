@@ -22,13 +22,13 @@
       "voice": "light, amused, unhurried",
       "power": "an invisible barrier that stops everything just before it touches him, and a dense violet sphere that erases what it passes through",
       "color": "deep violet",
-      "original": {
+      "hidden": "bright sky-blue eyes with white lashes",
+      "stand_in": {
         "label": "Veiled Duelist",
         "look": "Tall, broad-shouldered man, long copper hair in one thick braid, brown skin, both eyes hidden behind a strip of pale gold silk, calm half smile",
         "outfit": "Ivory knee-length coat with a wide open collar and red lining, wide grey trousers, bare forearms with bronze rings, soft boots",
         "hidden": "warm amber eyes"
-      },
-      "hidden": "bright sky-blue eyes with white lashes"
+      }
     },
     {
       "name": "Kakashi Hatake",
@@ -39,13 +39,13 @@
       "voice": "low, dry, tired",
       "power": "a crackling white-blue lightning blade held in the right hand, and a hidden eye that reads movement and can twist space into a small spiral",
       "color": "white-blue",
-      "original": {
+      "hidden": "the left eye, scarlet with three black comma marks, and a thin vertical scar through it",
+      "stand_in": {
         "label": "Scarred Courier",
         "look": "Wiry man of medium height, shaved head, short black beard, light brown skin, left eye covered by a round copper eyepiece on a leather strap, right eye green and alert",
         "outfit": "Mustard yellow short cloak with a hood, dark brown leather vest, rolled sleeves, rope belt with brass message tubes, one thick iron-knuckled glove on the right hand, laced boots",
         "hidden": "the left eye, glowing orange like a hot coal"
-      },
-      "hidden": "the left eye, scarlet with three black comma marks, and a thin vertical scar through it"
+      }
     }
   ],
   "arena": {
@@ -214,5 +214,9 @@
     ],
     "thumbnail": "Extreme close-up split by rain: violet light on the left face, white-blue lightning on the right, one raindrop frozen between them. Text: ONE DROP",
     "pinned_comment": "Gojo was still standing. But he got wet. So who really won?"
+  },
+  "next_bout": {
+    "title": "Karate vs Muay Thai",
+    "bridge": "No powers this time, same problem: how do you hit someone you cannot reach?"
   }
 }

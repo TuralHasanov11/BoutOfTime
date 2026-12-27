@@ -30,11 +30,11 @@ If you are not sure what a fighter looks like or does, search the web. A wrong e
 ### 2. Check the matchup
 
 - **History, martial arts styles, mythology, original characters:** go ahead. Real-world fighters who are nobody in particular are shown realistically.
-- **Anime, cartoons, film, comics, games:** go ahead as unofficial fan work, and fill in an `original` design for each fighter. OpenArt's terms do not allow material the user has no rights to, and the owner can claim the video, so the pack always carries a version with new characters. Say this in one line, once.
+- **Anime, cartoons, film, comics, games:** go ahead with the real characters, as unofficial fan work. Do not add copyright reminders; the README covers that. These fights bring in viewers, and each one names a `next_bout` that leads them to an original fight: read `references/audience.md`.
 - **Real, named people:** this is the one exception to "real world means realistic". Make it a clean sporting contest in a clearly drawn or sculpted style. Never live action, never a face photo as a reference, no invented quotes (use an announcer), nothing humiliating. End on the bell, a decision or mutual respect. OpenArt bans fakes that show a person doing or saying what they did not.
 - **Decline** private people, children as real people, and fights built on hatred of a group. Offer another matchup.
 
-Fighters are described by how they look, not by name. A description controls the picture better and stops the model from mixing in its own idea of the character. It is not a way around a filter: if OpenArt refuses a prompt, do not reword it to slip through. Move to the original designs or another matchup.
+Fighters are described by how they look, not by name. A description controls the picture better and stops the model from mixing in its own idea of the character. It is not a way around a filter: if OpenArt refuses a prompt, do not reword it to slip through. Offer another matchup, or the same fight with newly invented characters: add a `stand_in` to each fighter and rebuild.
 
 ### 3. Find the story
 
@@ -67,7 +67,7 @@ If OpenArt tools are connected, confirm the model is still listed and check the 
 
 ### 7. Hand it over
 
-Give the user `fight-pack.html`, which has every prompt, setting and link in order. Keep the message short: the rule of the fight in one line, the length, the draft cost, and anything they must decide.
+Give the user `fight-pack.html`, which has every prompt, setting and link in order. Keep the message short: the rule of the fight in one line, the length, the draft cost, the next bout, and anything they must decide. If the next bout has no pack yet, offer to make it.
 
 If OpenArt tools are connected, offer to make the start frame for them, with its price. Then they only have to pick it from History. Generate nothing, image or video, until they say yes, because every generation spends their credits.
 
@@ -80,6 +80,7 @@ Suggest at most three rounds. If each take has a different good part, tell them 
 ## Reference files
 
 - `references/directing.md`: story, rhythm, camera, looks, sound, and fixes. Read for every fight.
+- `references/audience.md`: how famous fights lead viewers to original ones. Read for every fight with famous fighters, and when the user asks what to make next.
 - `references/fight-schema.md`: every field of `fight.json` and what the checker enforces.
 - `references/example-fight.json`: a complete fight that passes.
 - `references/tutorial-notes.md`: where each technique came from and why some were left out. Read only when asked, or when changing this skill.

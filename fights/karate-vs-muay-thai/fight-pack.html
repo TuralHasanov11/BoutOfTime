@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karate vs Muay Thai</title>
+<style>
+:root{--bg:#fffaf0;--ink:#1a0d08;--soft:#6b564b;--card:#fff;--line:#e6d9c4;--hot:#b80f22;--gold:#ffc400;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#140d0a;--ink:#fff6dc;--soft:#c3ae9f;--card:#211713;--line:#403029;--hot:#ff8a4d;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+header{background:linear-gradient(90deg,#ffc400 20%,#ff6a13);color:#1a0d08;padding:28px max(20px,calc(50% - 400px)) 20px}
+header p{max-width:62ch;margin:0 0 12px}
+.brand{font-weight:700;margin:0 0 4px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+main{max-width:840px;margin:auto;padding:8px 20px 60px}
+section{padding:26px 0;border-bottom:1px solid var(--line)}
+h2{font-size:24px;line-height:1.2;margin:0 0 10px}
+h2 b{display:inline-block;min-width:1.5em;text-align:center;background:var(--gold);color:#1a0d08;border-radius:6px;margin-right:6px}
+h3{margin:0 0 4px;font-size:18px}
+p{margin:0 0 12px}a{color:var(--hot);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid currentColor;border-radius:6px;padding:3px 10px;font-size:14px;font-weight:600}
+.block{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 14px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line);font-weight:600}
+button{font:inherit;font-weight:700;background:var(--gold);color:#1a0d08;border:0;border-radius:7px;padding:8px 20px;min-width:104px;cursor:pointer}
+button:hover{background:#ffd447}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+pre{margin:0;padding:14px;max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,Consolas,monospace}
+summary{cursor:pointer;font-weight:600;padding:8px 0}
+li{margin:4px 0}footer{color:var(--soft);font-size:14px;padding-top:20px}
+</style>
+</head>
+<body>
+
+<header><p class="brand">Bout of Time</p><h1>Karate vs Muay Thai</h1><p>Karate fighter can step in, strike and be gone before anyone answers, and Muay Thai fighter only needs him to be late once.</p>
+<p class="chips"><span>30 seconds</span><span>16:9</span><span>14 shots</span><span>Draft about 1,120 credits</span></p></header>
+<main>
+<section><h2><b>1</b> Make the start frame</h2>
+<p><a href="https://openart.ai/suite/create-image/nano-banana-3" target="_blank" rel="noopener">Open Nano Banana 3 on OpenArt</a>, paste, and set:</p>
+<p class="chips"><span>Output: 16:9, 2K</span><span>Quantity: 2</span><span>Auto Polish: off</span><span>Transparent Background: off</span></p>
+<div class="block"><div class="bar"><span>Start frame prompt</span><button type="button">Copy</button></div><pre tabindex="0">One single 16:9 photorealistic film still: the opening frame of a fight scene. Not a poster, not a collage, no split screen.
+
+STYLE. Photorealistic martial arts film, 35mm, natural skin with sweat, real cotton and worn wood, soft grey daylight, shallow depth of field in close shots. Both fighters in this one style. Avoid: video game look, plastic skin, cartoon proportions, wire-work leaps, weightless movement, glowing effects.
+
+LEFT, facing right: WHITE GI FIGHTER. Lean Okinawan man in his early thirties, close-cropped black hair, clean-shaven, calm narrow face, very upright posture. Outfit: Heavy white cotton karate uniform with sleeves to mid-forearm, frayed black belt, bare feet, bare hands with taped knuckles.
+
+RIGHT, facing left: RED SHORTS FIGHTER. Compact, muscular Thai man in his late twenties, short black hair wet with sweat, slightly bent nose, easy friendly eyes. Outfit: Bright red satin shorts with a plain gold hem, red cord armbands on both upper arms, white hand wraps to the wrist, bare chest, bare feet.
+
+PLACE. An old open-sided wooden training hall beside a river, worn dark floorboards, one thick wooden post on the left with two equal rows of white chalk tally strokes, a heavy bag hanging far behind, no people. Light: Soft grey morning light from the open sides, curtains of monsoon rain outside.
+
+FRAMING. Eye-level wide shot. WHITE GI FIGHTER stands side-on in a long stance with one open hand forward. RED SHORTS FIGHTER stands square and light on his toes with both hands high. About five metres of bare floor between them, the chalk-marked post visible at the left edge. Both full bodies and both pairs of feet visible, hands clearly drawn, a wide empty gap between the fighters.
+
+No text, no logos, no watermark, no other people in the foreground.
+</pre></div>
+<p>Keep the picture where both full bodies and hands are clean and there is space between them. About 70 credits for two.</p></section>
+<section><h2><b>2</b> Make the draft video</h2>
+<p><a href="https://openart.ai/suite/animate-video/kling-4-5-preview" target="_blank" rel="noopener">Open Kling 4.5 Preview, Frame to Video</a>. Under <i>Add a start frame</i>, choose History and pick your picture. Leave the end frame empty. Clear any sample text, paste, and set:</p>
+<p class="chips"><span>Output: 30s</span><span>Resolution: 480p</span><span>Quantity: 1</span></p>
+<div class="block"><div class="bar"><span>Video prompt</span><button type="button">Copy</button></div><pre tabindex="0">30-second fight scene, 14 shots, hard cuts between shots. WHITE GI FIGHTER can step in, strike and be gone before anyone answers, and RED SHORTS FIGHTER only needs him to be late once.
+
+START FRAME. The video begins exactly on the start frame. Keep its characters, clothes, place, light and visual style in every shot.
+
+STYLE. Photorealistic martial arts film, 35mm, natural skin with sweat, real cotton and worn wood, soft grey daylight, shallow depth of field in close shots. Weighty and quick, real balance and footwork, feet gripping the floor, short sharp bursts between stillness. Both fighters are rendered in this one style. Avoid: video game look, plastic skin, cartoon proportions, wire-work leaps, weightless movement, glowing effects.
+
+CHARACTERS, identical in every shot.
+WHITE GI FIGHTER (starts on the left): Lean Okinawan man in his early thirties, close-cropped black hair, clean-shaven, calm narrow face, very upright posture. Outfit: Heavy white cotton karate uniform with sleeves to mid-forearm, frayed black belt, bare feet, bare hands with taped knuckles. Power: a long explosive lunge with a straight punch, and an instant step back out of range. Power color: white. Voice: silent, then one short sharp breath on each strike.
+RED SHORTS FIGHTER (starts on the right): Compact, muscular Thai man in his late twenties, short black hair wet with sweat, slightly bent nose, easy friendly eyes. Outfit: Bright red satin shorts with a plain gold hem, red cord armbands on both upper arms, white hand wraps to the wrist, bare chest, bare feet. Power: heavy shin kicks, short elbows, and a two-handed grip behind the neck with rising knees. Power color: red. Voice: rhythmic hiss of breath through the teeth.
+
+PLACE. An old open-sided wooden training hall beside a river, worn dark floorboards, one thick wooden post on the left with two equal rows of white chalk tally strokes, a heavy bag hanging far behind, no people. Light: Soft grey morning light from the open sides, curtains of monsoon rain outside. The place reacts to every hit: floorboards boom and dust jumps from the gaps, the hanging bag sways, sweat flies in the light.
+
+RULE OF THE FIGHT. WHITE GI FIGHTER owns the long step: one straight strike in, one step out. RED SHORTS FIGHTER owns everything closer than an arm&#x27;s length. Whoever chooses the distance wins the exchange.
+
+MOTION. Every attack has a wind-up, a contact and a visible reaction. Hold still for a split second on contact so hits feel heavy, then burst. Never one constant floaty speed. Keep both fighters readable, without smearing faces or bodies.
+
+SHOT 1 (0-2.6s) EYE-LEVEL WIDE, slow push-in: WHITE GI FIGHTER does not move at all. RED SHORTS FIGHTER rocks gently from foot to foot, finding a rhythm. Rain falls beyond the open walls. Sound: steady rain, bare feet tapping wood. Cut on RED SHORTS FIGHTER&#x27;s heel touching down.
+SHOT 2 (2.6-4.2s) LOW ANGLE CLOSE-UP on WHITE GI FIGHTER&#x27;s back foot, locked: The toes of WHITE GI FIGHTER&#x27;s back foot spread and grip the board. Sound: wood creaking. Cut on the heel lifting.
+SHOT 3 (4.2-5.8s) MEDIUM WIDE side view, fast tracking right: WHITE GI FIGHTER covers the whole gap in one lunge and lands a straight punch on RED SHORTS FIGHTER&#x27;s chest; RED SHORTS FIGHTER rocks back two steps. Sound: one sharp breath, one flat thud. Cut on RED SHORTS FIGHTER&#x27;s back foot catching him.
+SHOT 4 (5.8-7.6s) OVER-THE-SHOULDER past WHITE GI FIGHTER, handheld: RED SHORTS FIGHTER swings a heavy kick at where WHITE GI FIGHTER was, but WHITE GI FIGHTER has already stepped out and the shin cuts empty air. Sound: a deep whoosh. Cut on the kick passing.
+SHOT 5 (7.6-9.8s) CLOSE-UP on RED SHORTS FIGHTER, locked: RED SHORTS FIGHTER looks down at his chest, then up, and nods with a small smile. Sound: rain, one breath through the teeth. Cut on the nod.
+SHOT 6 (9.8-11.6s) MEDIUM, tracking left: WHITE GI FIGHTER lunges again; RED SHORTS FIGHTER lifts one foot and pushes it into WHITE GI FIGHTER&#x27;s hip, stopping the lunge halfway. Sound: a dull slap of foot on cotton. Cut on WHITE GI FIGHTER stopping dead.
+SHOT 7 (11.6-13.4s) LOW ANGLE MEDIUM, whip pan right: RED SHORTS FIGHTER turns his whole hip into a shin kick on WHITE GI FIGHTER&#x27;s raised forearm; WHITE GI FIGHTER slides sideways across the boards. Sound: a crack like a wooden bat, boards booming. Cut on WHITE GI FIGHTER&#x27;s feet stopping.
+SHOT 8 (13.4-15.2s) TOP-DOWN, slow crane up: From straight above, RED SHORTS FIGHTER steps across the floor and closes WHITE GI FIGHTER&#x27;s way out, until WHITE GI FIGHTER&#x27;s heel meets the wooden post. Cut on the heel touching the post.
+SHOT 9 (15.2-17.4s) CLOSE TWO-SHOT, handheld: RED SHORTS FIGHTER locks both hands behind WHITE GI FIGHTER&#x27;s neck and drives a knee upward; WHITE GI FIGHTER catches it on crossed forearms and is lifted onto his toes. Sound: cotton tearing slightly, a heavy thump. Cut on WHITE GI FIGHTER&#x27;s heels leaving the floor.
+SHOT 10 (17.4-19s) EXTREME CLOSE-UP on WHITE GI FIGHTER&#x27;s eyes, slow push-in: WHITE GI FIGHTER stops struggling. His breathing slows and his eyes settle. Sound: everything fades but one slow breath. Cut on the end of the breath.
+SHOT 11 (19-21s) MEDIUM CLOSE-UP, half orbit: WHITE GI FIGHTER drops his weight straight down, slips under the grip and turns RED SHORTS FIGHTER by the elbow; they swap sides and spring apart. Sound: feet slapping wood. Cut on both landing.
+SHOT 12 (21-23s) EXTREME WIDE side view, locked: Two dark shapes against the bright rain launch at the same instant and meet in the middle, a long punch against a rising elbow. Sound: both breaths at once. Cut on the two arms crossing.
+SHOT 13 (23-25s) CLOSE-UP two faces in profile, locked: Both strikes have stopped a finger&#x27;s width from the other man&#x27;s jaw. A drop of sweat falls between them. RED SHORTS FIGHTER grins first. Sound: silence, then rain returning. Cut on the arms lowering.
+SHOT 14 (25-30s) MEDIUM WIDE on the wooden post, very slow pull-back: Breathing hard, RED SHORTS FIGHTER takes the chalk and adds one stroke to his own row. He looks at it, then reaches over and adds one to WHITE GI FIGHTER&#x27;s row too. WHITE GI FIGHTER bows; RED SHORTS FIGHTER presses his palms together. The right half of the frame is open rain. Sound: chalk on wood, twice, then rain.
+
+TALK. No speech. Only breaths and effort sounds.
+
+SOUND. Monsoon rain on a tin roof, bare feet on hollow boards, breath, dull heavy contact. True silence when the strikes stop. No music.
+
+NEVER. No on-screen text, subtitles, logos or watermarks. No extra people joining the fight. No change of clothes, hair or side without a visible move. No injuries shown.
+</pre></div>
+<p>The Generate button should read about 1,050 credits. If it reads about 3,900, it is still on 1080p.</p></section>
+<section><h2><b>3</b> Check it, then upgrade</h2><ul><li>Both fighters still look like the start frame, in every shot.</li><li>You can follow who hits whom, and each hit gets a reaction.</li><li>One look throughout, from the first shot to the last.</li><li>Hands are clean, nobody extra walks in, and no writing appears.</li><li>The ending is quiet and the last beat lands.</li></ul>
+<p>Happy? Upgrade that same draft to 1080p within 14 days, so the fight stays the same. Read the price on the button first; a new 1080p video of this length costs about 3,900 credits.</p>
+<p>Not happy? Tell Claude what went wrong and at which second, and you get a corrected pack. Do not just press Generate again.</p></section>
+<section><h2><b>4</b> Post it</h2><h3>YouTube</h3><div class="block"><div class="bar"><span>Title</span><button type="button">Copy</button></div><pre tabindex="0">Karate vs Muay Thai: Who Would Win?</pre></div><div class="block"><div class="bar"><span>Description</span><button type="button">Copy</button></div><pre tabindex="0">Karate vs Muay Thai. One man strikes and vanishes. The other only needs to catch him once.
+
+Next bout: Samurai vs Janissary. Same question with steel: who controls the distance?
+
+Who did you have winning? Tell us in the comments, and name the next two fighters.
+
+Subscribe for the next bout: https://www.youtube.com/@boutoftime?sub_confirmation=1
+
+Bout of Time uses AI to stage the fights fans argue about: real legends, anime heroes, movie icons and warriors from history.
+
+This fight is a fictional scene made with AI. It does not show real events. Bout of Time is an unofficial fan channel, not affiliated with or endorsed by any person, studio or publisher featured.
+
+#WhoWouldWin #Versus #BoutOfTime</pre></div><div class="block"><div class="bar"><span>Tags</span><button type="button">Copy</button></div><pre tabindex="0">bout of time, who would win, karate vs muay thai, karate, muay thai, martial arts, style vs style, martial arts fight scene, striking, clinch, AI fight</pre></div><div class="block"><div class="bar"><span>Thumbnail idea</span><button type="button">Copy</button></div><pre tabindex="0">Two fists stopped a finger&#x27;s width from two jaws, white uniform on the left, red shorts on the right, rain behind. Text: TOO CLOSE</pre></div><div class="block"><div class="bar"><span>Pinned comment</span><button type="button">Copy</button></div><pre tabindex="0">He gave the point back. Was he being polite, or did he really lose that one?
+
+Next bout: Samurai vs Janissary. Same question with steel: who controls the distance?</pre></div><h3>Send viewers to Samurai vs Janissary</h3><p>Post Samurai vs Janissary first, so there is something to link to. In YouTube Studio, add an end screen over the last 5 seconds with <b>Samurai vs Janissary</b> and Subscribe. Then add its link to the description and the pinned comment.</p>
+<p>In YouTube Studio, answer the AI use question for this video.</p></section>
+<section><h2>Backups</h2><details><summary>If faces keep changing: use Kling 4.0 with character pictures</summary><p>Make the two character pictures in Nano Banana 3 (3:4). Then open Video, choose Kling 4.0, and add them as visual references: left fighter first, right fighter second. Set 30s, 720p, 16:9. About 2,250 credits.</p><div class="block"><div class="bar"><span>Left fighter picture</span><button type="button">Copy</button></div><pre tabindex="0">Character reference of one person on a plain light grey background. WHITE GI FIGHTER. Lean Okinawan man in his early thirties, close-cropped black hair, clean-shaven, calm narrow face, very upright posture. Outfit: Heavy white cotton karate uniform with sleeves to mid-forearm, frayed black belt, bare feet, bare hands with taped knuckles.
+
+Full body, standing relaxed, facing slightly right, hands empty and visible, feet visible.
+
+STYLE. Photorealistic martial arts film, 35mm, natural skin with sweat, real cotton and worn wood, soft grey daylight, shallow depth of field in close shots. Avoid: video game look, plastic skin, cartoon proportions, wire-work leaps, weightless movement, glowing effects.
+
+One figure only. No text, no logos.
+</pre></div><div class="block"><div class="bar"><span>Right fighter picture</span><button type="button">Copy</button></div><pre tabindex="0">Character reference of one person on a plain light grey background. RED SHORTS FIGHTER. Compact, muscular Thai man in his late twenties, short black hair wet with sweat, slightly bent nose, easy friendly eyes. Outfit: Bright red satin shorts with a plain gold hem, red cord armbands on both upper arms, white hand wraps to the wrist, bare chest, bare feet.
+
+Full body, standing relaxed, facing slightly left, hands empty and visible, feet visible.
+
+STYLE. Photorealistic martial arts film, 35mm, natural skin with sweat, real cotton and worn wood, soft grey daylight, shallow depth of field in close shots. Avoid: video game look, plastic skin, cartoon proportions, wire-work leaps, weightless movement, glowing effects.
+
+One figure only. No text, no logos.
+</pre></div><div class="block"><div class="bar"><span>Video</span><button type="button">Copy</button></div><pre tabindex="0">30-second fight scene, 14 shots, hard cuts between shots. WHITE GI FIGHTER can step in, strike and be gone before anyone answers, and RED SHORTS FIGHTER only needs him to be late once.
+
+REFERENCES. Image 1 is WHITE GI FIGHTER. Image 2 is RED SHORTS FIGHTER. Take face, hair, body and outfit from them. Ignore their poses, backgrounds and any writing. Neither image is a frame of the video.
+
+STYLE. Photorealistic martial arts film, 35mm, natural skin with sweat, real cotton and worn wood, soft grey daylight, shallow depth of field in close shots. Weighty and quick, real balance and footwork, feet gripping the floor, short sharp bursts between stillness. Both fighters are rendered in this one style. Avoid: video game look, plastic skin, cartoon proportions, wire-work leaps, weightless movement, glowing effects.
+
+CHARACTERS, identical in every shot.
+WHITE GI FIGHTER (starts on the left): Lean Okinawan man in his early thirties, close-cropped black hair, clean-shaven, calm narrow face, very upright posture. Outfit: Heavy white cotton karate uniform with sleeves to mid-forearm, frayed black belt, bare feet, bare hands with taped knuckles. Power: a long explosive lunge with a straight punch, and an instant step back out of range. Power color: white. Voice: silent, then one short sharp breath on each strike.
+RED SHORTS FIGHTER (starts on the right): Compact, muscular Thai man in his late twenties, short black hair wet with sweat, slightly bent nose, easy friendly eyes. Outfit: Bright red satin shorts with a plain gold hem, red cord armbands on both upper arms, white hand wraps to the wrist, bare chest, bare feet. Power: heavy shin kicks, short elbows, and a two-handed grip behind the neck with rising knees. Power color: red. Voice: rhythmic hiss of breath through the teeth.
+
+PLACE. An old open-sided wooden training hall beside a river, worn dark floorboards, one thick wooden post on the left with two equal rows of white chalk tally strokes, a heavy bag hanging far behind, no people. Light: Soft grey morning light from the open sides, curtains of monsoon rain outside. The place reacts to every hit: floorboards boom and dust jumps from the gaps, the hanging bag sways, sweat flies in the light.
+
+RULE OF THE FIGHT. WHITE GI FIGHTER owns the long step: one straight strike in, one step out. RED SHORTS FIGHTER owns everything closer than an arm&#x27;s length. Whoever chooses the distance wins the exchange.
+
+MOTION. Every attack has a wind-up, a contact and a visible reaction. Hold still for a split second on contact so hits feel heavy, then burst. Never one constant floaty speed. Keep both fighters readable, without smearing faces or bodies.
+
+SHOT 1 (0-2.6s) EYE-LEVEL WIDE, slow push-in: WHITE GI FIGHTER does not move at all. RED SHORTS FIGHTER rocks gently from foot to foot, finding a rhythm. Rain falls beyond the open walls. Sound: steady rain, bare feet tapping wood. Cut on RED SHORTS FIGHTER&#x27;s heel touching down.
+SHOT 2 (2.6-4.2s) LOW ANGLE CLOSE-UP on WHITE GI FIGHTER&#x27;s back foot, locked: The toes of WHITE GI FIGHTER&#x27;s back foot spread and grip the board. Sound: wood creaking. Cut on the heel lifting.
+SHOT 3 (4.2-5.8s) MEDIUM WIDE side view, fast tracking right: WHITE GI FIGHTER covers the whole gap in one lunge and lands a straight punch on RED SHORTS FIGHTER&#x27;s chest; RED SHORTS FIGHTER rocks back two steps. Sound: one sharp breath, one flat thud. Cut on RED SHORTS FIGHTER&#x27;s back foot catching him.
+SHOT 4 (5.8-7.6s) OVER-THE-SHOULDER past WHITE GI FIGHTER, handheld: RED SHORTS FIGHTER swings a heavy kick at where WHITE GI FIGHTER was, but WHITE GI FIGHTER has already stepped out and the shin cuts empty air. Sound: a deep whoosh. Cut on the kick passing.
+SHOT 5 (7.6-9.8s) CLOSE-UP on RED SHORTS FIGHTER, locked: RED SHORTS FIGHTER looks down at his chest, then up, and nods with a small smile. Sound: rain, one breath through the teeth. Cut on the nod.
+SHOT 6 (9.8-11.6s) MEDIUM, tracking left: WHITE GI FIGHTER lunges again; RED SHORTS FIGHTER lifts one foot and pushes it into WHITE GI FIGHTER&#x27;s hip, stopping the lunge halfway. Sound: a dull slap of foot on cotton. Cut on WHITE GI FIGHTER stopping dead.
+SHOT 7 (11.6-13.4s) LOW ANGLE MEDIUM, whip pan right: RED SHORTS FIGHTER turns his whole hip into a shin kick on WHITE GI FIGHTER&#x27;s raised forearm; WHITE GI FIGHTER slides sideways across the boards. Sound: a crack like a wooden bat, boards booming. Cut on WHITE GI FIGHTER&#x27;s feet stopping.
+SHOT 8 (13.4-15.2s) TOP-DOWN, slow crane up: From straight above, RED SHORTS FIGHTER steps across the floor and closes WHITE GI FIGHTER&#x27;s way out, until WHITE GI FIGHTER&#x27;s heel meets the wooden post. Cut on the heel touching the post.
+SHOT 9 (15.2-17.4s) CLOSE TWO-SHOT, handheld: RED SHORTS FIGHTER locks both hands behind WHITE GI FIGHTER&#x27;s neck and drives a knee upward; WHITE GI FIGHTER catches it on crossed forearms and is lifted onto his toes. Sound: cotton tearing slightly, a heavy thump. Cut on WHITE GI FIGHTER&#x27;s heels leaving the floor.
+SHOT 10 (17.4-19s) EXTREME CLOSE-UP on WHITE GI FIGHTER&#x27;s eyes, slow push-in: WHITE GI FIGHTER stops struggling. His breathing slows and his eyes settle. Sound: everything fades but one slow breath. Cut on the end of the breath.
+SHOT 11 (19-21s) MEDIUM CLOSE-UP, half orbit: WHITE GI FIGHTER drops his weight straight down, slips under the grip and turns RED SHORTS FIGHTER by the elbow; they swap sides and spring apart. Sound: feet slapping wood. Cut on both landing.
+SHOT 12 (21-23s) EXTREME WIDE side view, locked: Two dark shapes against the bright rain launch at the same instant and meet in the middle, a long punch against a rising elbow. Sound: both breaths at once. Cut on the two arms crossing.
+SHOT 13 (23-25s) CLOSE-UP two faces in profile, locked: Both strikes have stopped a finger&#x27;s width from the other man&#x27;s jaw. A drop of sweat falls between them. RED SHORTS FIGHTER grins first. Sound: silence, then rain returning. Cut on the arms lowering.
+SHOT 14 (25-30s) MEDIUM WIDE on the wooden post, very slow pull-back: Breathing hard, RED SHORTS FIGHTER takes the chalk and adds one stroke to his own row. He looks at it, then reaches over and adds one to WHITE GI FIGHTER&#x27;s row too. WHITE GI FIGHTER bows; RED SHORTS FIGHTER presses his palms together. The right half of the frame is open rain. Sound: chalk on wood, twice, then rain.
+
+TALK. No speech. Only breaths and effort sounds.
+
+SOUND. Monsoon rain on a tin roof, bare feet on hollow boards, breath, dull heavy contact. True silence when the strikes stop. No music.
+
+NEVER. No on-screen text, subtitles, logos or watermarks. No extra people joining the fight. No change of clothes, hair or side without a visible move. No injuries shown.
+</pre></div></details></section>
+<footer>OpenArt screens and prices checked 2026-12-27. The price on the Generate button is the one that counts.</footer>
+</main>
+<script>
+document.addEventListener('click', async (event) => {
+  const button = event.target.closest('.bar button');
+  if (!button) return;
+  const pre = button.closest('.block').querySelector('pre');
+  const select = () => {
+    const range = document.createRange();
+    range.selectNodeContents(pre);
+    const selection = getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  };
+  let copied = false;
+  try { await navigator.clipboard.writeText(pre.textContent); copied = true; }
+  catch { select(); copied = document.execCommand('copy'); }
+  if (!copied) select();
+  button.textContent = copied ? 'Copied' : 'Press Ctrl+C';
+  setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+});
+</script>
+</body>
+</html>
