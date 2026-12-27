@@ -59,19 +59,40 @@ Show force through the world: cracking stone, a trench in the grass, a coat snap
 
 ## Looks
 
+The look follows where the fighters come from. Set `origin` on each fighter, then take the family from this table. The checker enforces it.
+
+| Matchup | Family | Default look |
+| --- | --- | --- |
+| Anime vs anime | `anime` | Modern action TV anime, or the look that suits both shows |
+| Cartoon vs cartoon | `cartoon` | Classic TV cartoon, or rounded 3D cartoon if both come from 3D films |
+| Comic vs comic | `comic` | Bold comic print |
+| Game vs game | `game` | Stylized 3D game cinematic |
+| Real-world fighters who are nobody in particular: samurai vs janissary, karate fighter vs Muay Thai fighter, boxer vs wrestler | `realistic` | Period or modern film, live action |
+| Named real people, and film characters, whose faces belong to actors | `stylized` | Bold comic print or sculpted stop motion. Never realistic |
+
+**Mixed matchups** take the first family present in this order: anime, comic, cartoon, game, stylized, realistic. So anime vs cartoon is anime, cartoon vs samurai is cartoon, and a karate fighter vs a named boxer is stylized. Draw both fighters with the same line, shading and light. Let the outsider keep its own body shape: a round cartoon body among sharp anime lines is part of the joke.
+
+If the user asks for another look, use it and set `style.requested` to `true`. That cannot make a named person or an owned character realistic.
+
+"Named" means a real person people could recognize, living or dead, for whom photos or film exist. Figures known only from paintings and chronicles can be `real_world`. Realistic fighters are invented faces: never describe one so that it resembles a famous person.
+
 One scene, one look. Fighters from two shows must be redrawn in the same style, or the picture looks like a collage. Do not write only "anime style", which drifts to glossy 3D. Name line, shading, color, texture, and what to avoid.
 
 | Look | Good for | Write something like |
 | --- | --- | --- |
 | Modern action TV anime | Speed, most crossovers | Hand-drawn 2D, raw ink lines of uneven weight, sharp two-tone cel shading, flat color, painted backgrounds (motion: smear frames, held poses) |
 | 1990s cel anime | Grit, night, rain | Hand-painted cels, sharp ink outlines, film grain, muted shadows. Fast detail gets rough |
+| Classic TV cartoon | Cartoon matchups | Clean even outlines, simple rounded shapes, flat bright color, simple painted backgrounds, squash and stretch in poses (motion: snappy, exaggerated anticipation) |
+| Rounded 3D cartoon | Characters from 3D films | Soft rounded 3D shapes, oversized eyes and hands, clean matte surfaces, warm studio light |
+| Game cinematic | Game matchups | Stylized 3D, sculpted armor and cloth, dramatic rim light, painterly textures, slightly exaggerated proportions |
 | Painterly storybook | Mood, comedy | Soft watercolor backgrounds, gentle line, warm light. Weak for brutal hits |
 | Bold comic print | Real athletes, heroes | Heavy brush ink, halftone dots, limited palette, exaggerated shapes |
 | Sculpted stop motion | Real athletes, humor | Carved clay figures, thumbprints, miniature set (motion: stepped, 12 frames per second) |
 | Ink and woodblock | Samurai, myth | Brush ink, rice paper texture, flat mineral color |
-| Period film, live action | History only | 35mm film, natural light, real wool, steel and mud, weighty movement |
+| Period film, live action | Warriors from history | Photorealistic, 35mm film, natural light, real wool, steel and mud (motion: weighty, deliberate) |
+| Modern film, live action | Martial arts, today's fighters | Photorealistic, handheld film camera, natural skin and sweat, real gym, ring or street light (motion: weighty, real balance and footwork) |
 
-For 2D, `avoid` should always include: 3D rendering, plastic gloss, smooth gradients, floaty motion.
+For 2D, `avoid` should always include: 3D rendering, plastic gloss, smooth gradients, floaty motion. For a cartoon, add: anime faces. For realistic, use: video game look, plastic skin, cartoon proportions, weightless movement.
 
 Describe a look by its craft, not by a studio, artist or show title.
 

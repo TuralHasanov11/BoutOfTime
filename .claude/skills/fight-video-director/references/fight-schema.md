@@ -5,16 +5,18 @@ Refer to the fighters as `{A}` and `{B}` in `logline`, `rule`, `start_frame` and
 | Field | What to write |
 | --- | --- |
 | `title` | `Gojo vs Kakashi` |
-| `category` | `anime`, `fiction` (film, comics, games), `real` or `history` |
 | `duration` | Whole seconds, 3 to 45 |
 | `aspect` | `16:9` or `9:16` |
 | `logline` | The fight in one sentence |
 | `rule` | How the two abilities clash, in one or two sentences |
 | `outcome` | Who wins and why it is debatable. For you, not printed |
-| `style.medium` | `2d`, `3d` or `live_action` |
+| `style.family` | `anime`, `cartoon`, `comic`, `game`, `stylized` or `realistic`. Follows from the fighters, see "Looks" in directing.md |
+| `style.medium` | `2d`, `3d` or `live_action`. Anime and comic are 2d, game is 3d, cartoon and stylized are either, realistic is live_action |
+| `style.requested` | Optional. `true` only when the user asked for a look that differs from the table |
 | `style.look`, `style.avoid` | See "Looks" in directing.md. Only what a still picture can show |
 | `style.motion` | Optional. How it moves: smear frames, held poses, stepped motion. Left out of the pictures |
 | `fighters` | Exactly two. First is A, on the left. Second is B, on the right |
+| `fighters[].origin` | `anime`, `cartoon`, `comic`, `game`, `film`, `named_person` (a recognizable real person) or `real_world` (an invented fighter of a real kind) |
 | `fighters[].label` | Two or three visual words, printed in capitals |
 | `fighters[].look` | Hair, eyes, face, build, posture |
 | `fighters[].outfit` | Item by item |
@@ -22,7 +24,7 @@ Refer to the fighters as `{A}` and `{B}` in `logline`, `rule`, `start_frame` and
 | `fighters[].voice` | Pitch and manner |
 | `fighters[].power` | What it looks like when used, not its official name |
 | `fighters[].color` | Power color, different for each |
-| `fighters[].original` | `label`, `look`, `outfit` of a new character who can perform the same shots. Required for anime and fiction. Change hair, face, silhouette and costume, not just the color. Add `hidden`, `power` or `color` here only if they should differ too |
+| `fighters[].original` | `label`, `look`, `outfit` of a new character who can perform the same shots. Required for anime, cartoon, comic, game and film characters. Change hair, face, silhouette and costume, not just the color. Add `hidden`, `power` or `color` here only if they should differ too |
 | `arena.place`, `arena.light`, `arena.reactive` | Where, light, how it shows force |
 | `start_frame` | Poses, distance, camera height |
 | `shots` | See below |
@@ -53,6 +55,8 @@ Because the original version uses the same shots, do not mention clothing or hai
 - Each shot is at least 1 second, and the last at least 2 with no impact frame.
 - Every camera names a framing, and no two shots in a row share a camera.
 - At most 4 impact frames, only in 2D. At most 4 spoken lines. Speech stays under 2.6 words, or 7 Japanese characters, per second.
-- No gore words. No names in prompts (history excepted).
-- Real people: no live action, and no lines for the fighters.
+- The look matches the matchup, unless `style.requested` is true.
+- Realistic only when both fighters are `real_world`.
+- No gore words. No names in prompts, except for `real_world` fighters.
+- A named person never has a spoken line.
 - Prompt length within OpenArt's limit. Title and tags within YouTube's.

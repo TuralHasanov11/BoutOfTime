@@ -19,7 +19,7 @@ Two fighters are enough. Do not interview the user. Use these defaults and say w
 | --- | --- | --- |
 | Length | 30 seconds | They ask for longer (45 is the maximum), or the idea needs a full three-turn story |
 | Shape | 16:9 | They say Shorts, Reels or TikTok: 9:16 |
-| Look | Chosen from the matchup, see `references/directing.md` | They name a look |
+| Look | Follows the fighters: anime fights look like anime, cartoon fights like cartoons, real-world fighters look realistic. Mixed matchups and exceptions are in "Looks" in `references/directing.md` | They name a look |
 | Speech | Anime: 2 or 3 short Japanese lines. Others: English, or none | They ask |
 | Winner | You decide, with an ending people will argue about | They name a winner |
 
@@ -29,9 +29,9 @@ If you are not sure what a fighter looks like or does, search the web. A wrong e
 
 ### 2. Check the matchup
 
-- **History, mythology, original characters:** go ahead.
-- **Anime, film, comics, games:** go ahead as unofficial fan work, and fill in an `original` design for each fighter. OpenArt's terms do not allow material the user has no rights to, and the owner can claim the video, so the pack always carries a version with new characters. Say this in one line, once.
-- **Real, famous people:** make it a clean sporting contest in a clearly drawn or sculpted style. Never live action, never a face photo as a reference, no invented quotes (use an announcer), nothing humiliating. End on the bell, a decision or mutual respect. OpenArt bans fakes that show a person doing or saying what they did not.
+- **History, martial arts styles, mythology, original characters:** go ahead. Real-world fighters who are nobody in particular are shown realistically.
+- **Anime, cartoons, film, comics, games:** go ahead as unofficial fan work, and fill in an `original` design for each fighter. OpenArt's terms do not allow material the user has no rights to, and the owner can claim the video, so the pack always carries a version with new characters. Say this in one line, once.
+- **Real, named people:** this is the one exception to "real world means realistic". Make it a clean sporting contest in a clearly drawn or sculpted style. Never live action, never a face photo as a reference, no invented quotes (use an announcer), nothing humiliating. End on the bell, a decision or mutual respect. OpenArt bans fakes that show a person doing or saying what they did not.
 - **Decline** private people, children as real people, and fights built on hatred of a group. Offer another matchup.
 
 Fighters are described by how they look, not by name. A description controls the picture better and stops the model from mixing in its own idea of the character. It is not a way around a filter: if OpenArt refuses a prompt, do not reword it to slip through. Move to the original designs or another matchup.

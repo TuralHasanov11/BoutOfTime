@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-fight.json has category real and a style.medium of 2d or 3d
+Both fighters have origin named_person and style.medium is 2d or 3d

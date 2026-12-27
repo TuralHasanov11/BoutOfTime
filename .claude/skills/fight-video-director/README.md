@@ -47,7 +47,22 @@ If two takes each have a good half, upgrade both and cut them together. It is ch
 - The prompt asks for no music, so add your own track quietly under the sound effects.
 - Copy the title, description and tags from the pack, and follow the [upload checklist](../../../branding/upload-defaults.md).
 
-## Which model for what
+## How the look is chosen
+
+| Your matchup | The video looks like |
+| --- | --- |
+| Anime vs anime | Anime |
+| Cartoon vs cartoon | A cartoon |
+| Comic or game characters | A printed comic, or a 3D game cinematic |
+| Real-world fighters, such as samurai vs janissary or karate vs Muay Thai | Realistic film |
+| Named real people, such as Tyson vs Ali | Clearly stylized: comic art or clay. Never realistic |
+| Mixed | One shared style. Anime wins over comic, then cartoon, then game. Anime vs cartoon is drawn as anime, and the cartoon fighter keeps its shape |
+
+Want something else? Say so, for example "in claymation".
+
+Named people are the exception because a realistic fake of someone in a fight they never had breaks OpenArt's terms, and they can ask YouTube to remove it.
+
+
 
 | Job | Model | Why |
 | --- | --- | --- |
@@ -74,7 +89,7 @@ I could not confirm the price of upgrading a draft to 1080p, because it only sho
 
 | You type | You get |
 | --- | --- |
-| `Samurai vs Janissary` | 30 seconds, widescreen, Claude picks the look and the winner |
+| `Samurai vs Janissary` | 30 seconds, widescreen, realistic, Claude picks the winner |
 | `Goku vs Superman, 45 seconds` | A longer, five-act fight |
 | `Zeus vs Odin for Shorts` | Vertical 9:16 |
 | `Bruce Lee vs a kangaroo, funny, claymation` | Your tone and look |
@@ -87,7 +102,7 @@ I could not confirm the price of upgrading a draft to 1080p, because it only sho
 | --- | --- |
 | `fight-pack.html` | The page you use. Everything below is on it |
 | `prompts/1-start-frame.txt`, `prompts/2-video.txt` | The two main prompts |
-| `prompts/original-...` | Anime and film fights only: the same fight with newly invented characters |
+| `prompts/original-...` | Fights with characters someone owns: the same fight with newly invented characters |
 | `prompts/backup-model-...` | The Kling 4.0 version, for fights up to 30 seconds |
 | `youtube.txt` | Title, description, tags, thumbnail idea, pinned comment |
 | `fight.json` | Claude's working file. Keep it: fixes are made from it |
@@ -95,7 +110,7 @@ I could not confirm the price of upgrading a draft to 1080p, because it only sho
 ## Know before you post
 
 - **Anime, film and game characters** belong to their owners. OpenArt's terms ask you to have the rights to what you use, and a video can be claimed or removed. The original designs are there for that reason.
-- **Real people** are always drawn or sculpted, never realistic, and never given invented quotes.
+- **Named real people** are always drawn or sculpted, never realistic, and never given invented quotes.
 - **If OpenArt refuses a prompt,** use the original designs or another matchup. Do not try to trick the filter; that breaks its terms.
 - **Every generation costs credits, including bad ones.** Always draft at 480p first.
 
