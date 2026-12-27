@@ -15,6 +15,7 @@ Everything is in [`branding/`](branding/).
 | `video-watermark.png` | Video watermark |
 | `bout-of-time-logo.svg` | Scalable logo |
 | `channel-text.md` | Description, keywords and handle |
+| `upload-defaults.md` | YouTube Studio upload defaults and per-video checklist |
 | `channel-preview.png` | Mock-up of the channel page |
 
 To change the artwork, edit the files in `branding/source/`, then run:
