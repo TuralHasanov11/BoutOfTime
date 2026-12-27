@@ -40,7 +40,7 @@ Fighters are described by how they look, not by name. A description controls the
 
 ### 3. Find the story
 
-Read `references/directing.md` now. It holds the craft from the tutorials: the one-rule idea, act structure, rhythm, camera, impact frames, sound.
+Read `references/directing.md` now. It holds the craft: the one-rule idea, act structure, how much action, rhythm, camera, impact frames, sound.
 
 Before any shots, write:
 
@@ -51,7 +51,7 @@ Before any shots, write:
 
 ### 4. Write fight.json
 
-Read `references/fight-schema.md` for the fields and limits, and look at `references/example-fight.json` for the level of detail. Save to `fights/<fighter-a>-vs-<fighter-b>/fight.json` in the working folder.
+Read `references/fight-schema.md` for the fields and limits, and look at `references/example-fight.json` for the level of detail. Viewers come for the fighting, so write the exchanges first and fit the pauses between them. Save to `fights/<fighter-a>-vs-<fighter-b>/fight.json` in the working folder.
 
 ### 5. Build
 
@@ -59,7 +59,7 @@ Read `references/fight-schema.md` for the fields and limits, and look at `refere
 python <skill folder>/scripts/build_pack.py fights/<slug>/fight.json
 ```
 
-Fix every ERROR. Treat a WARN as a question: change it, or have a reason. Then read `prompts/2-video.txt` once as a director. Can you see each shot? Does each one hand something to the next? Is it always clear who is where?
+Fix every ERROR. Treat a WARN as a question: change it, or have a reason. Then read `prompts/2-video.txt` once as a director. Can you see each shot? Does each one hand something to the next? Is it always clear who is where? Are both fighters busy in every shot not marked HOLD, and does each `strikes` number match the attacks you named?
 
 If you cannot run Python, follow the same section order as the example's output and check the limits in the schema yourself. Say that the automatic check did not run.
 
@@ -75,7 +75,9 @@ If OpenArt tools are connected, offer to make the start frame for them, with its
 
 ## When a take comes back wrong
 
-The user reports a problem, usually with a time. Find the shot in `fight.json`, look the problem up in the table at the end of `references/directing.md`, change only what is needed, and rebuild. Tell them which shot changed and whether the start frame must be remade (only if the problem is already visible in it).
+The user reports a problem, usually with a time, and may send the video. If `ffmpeg` is installed, take two stills a second and find the cuts, then compare them with the shot list: a quiet stretch that is in the plan needs a new plan, not another take. Say that you worked from stills.
+
+Find the shot in `fight.json`, look the problem up in the table at the end of `references/directing.md`, change only what is needed, and rebuild. Tell them which shot changed and whether the start frame must be remade (only if the problem is already visible in it). Otherwise keep it, because it is what holds the look together.
 
 Suggest at most three rounds. If each take has a different good part, tell them to upgrade those takes and cut the best parts together. That costs less than chasing one perfect take.
 

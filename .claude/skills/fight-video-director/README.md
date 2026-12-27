@@ -44,6 +44,8 @@ Go through the short checklist in the pack. If you like the draft, upgrade **tha
 
 If something is off, tell Claude what and when, for example: *"At 12 seconds the kick is a blur and the ending is too fast."* You get a corrected pack. Three rounds is normal.
 
+**Want more or less action?** Every pack shows its strike count at the top, normally 25 to 35 in 30 seconds. Ask for "more action" or "slower, more tension" and the shot list changes. Keep the start frame you liked: it is what keeps the fighters looking the same.
+
 If two takes each have a good half, upgrade both and cut them together. It is cheaper than waiting for a perfect one.
 
 ### 4. Finish and post
@@ -67,7 +69,7 @@ Want something else? Say so, for example "in claymation".
 
 Named people are the exception because a realistic fake of someone in a fight they never had breaks OpenArt's terms, and they can ask YouTube to remove it.
 
-
+## The models
 
 | Job | Model | Why |
 | --- | --- | --- |
