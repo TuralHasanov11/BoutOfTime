@@ -148,6 +148,18 @@ class BuildPackTest(unittest.TestCase):
         self.assertIn("a green eye", prompts["2-video.txt"])
         self.assertNotIn("a green eye", prompts["1-start-frame.txt"])
 
+    def test_pictures_only_for_drawn_characters(self):
+        page = lambda: bp.render_page(self.fight, bp.build_prompts(self.fight, OPENART), OPENART)
+        self.assertNotIn("Add visual references", page())
+        for origin in ("named_person", "film"):
+            self.fight["fighters"][0]["origin"] = origin
+            self.assertEqual(bp.pictured(self.fight), [])
+        self.fight["fighters"][1]["origin"] = "anime"
+        text = bp.build_prompts(self.fight, OPENART)["1-start-frame-with-pictures.txt"]
+        self.assertIn("Image 1 is the design reference for JANISSARY, the fighter on the RIGHT", text)
+        self.assertNotIn("Image 2", text)
+        self.assertIn("Add visual references", page())
+
     def test_backup_only_when_the_model_is_long_enough(self):
         self.assertIn("backup-model-3-video.txt", bp.build_prompts(self.fight, OPENART))
         self.fight["duration"] = 45
