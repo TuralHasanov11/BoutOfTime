@@ -2,6 +2,14 @@
 
 Files for the Bout of Time YouTube channel: the fights history never let happen.
 
+## Making a fight video
+
+Type a matchup, such as "Gojo vs Kakashi", and the [Fight Video Director skill](.claude/skills/fight-video-director/) writes everything you paste into OpenArt.
+
+- [How to use it](.claude/skills/fight-video-director/README.md): steps, models, settings and costs
+- [What the tutorials teach](.claude/skills/fight-video-director/references/tutorial-notes.md): timestamped notes and decisions
+- [`fights/`](fights/): finished packs
+
 ## Branding
 
 Everything is in [`branding/`](branding/).
