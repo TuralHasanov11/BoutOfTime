@@ -126,6 +126,7 @@ Slower and heavier. Fewer cuts (2 to 3.5 seconds), more footwork and breathing, 
 
 | What the user sees | Change |
 | --- | --- |
+| A famous character looks wrong from the first moment | Remake the start frame with a clearer reference picture |
 | A face or outfit drifts | Add the missing detail to `look` or `outfit`. If it still drifts, use the backup model with character pictures |
 | Slow and floaty | Shorten the middle shots, put a still shot before each big hit |
 | Middle is a blur or chaos | One action per shot, closer to 2 seconds, add a wide shot, use locked or tracking cameras |

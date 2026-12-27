@@ -12,7 +12,8 @@
   "image": {
     "name": "Nano Banana 3",
     "url": "https://openart.ai/suite/create-image/nano-banana-3",
-    "credits": 35
+    "credits": 35,
+    "credits_with_pictures": 38
   },
   "backup": {
     "name": "Kling 4.0",

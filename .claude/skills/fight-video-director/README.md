@@ -19,14 +19,19 @@ Your hands-on time is about two minutes. OpenArt's own rendering comes on top of
 This picture is the first moment of the video. It decides how both fighters look.
 
 1. Open the first link in the pack. Check that the model says **Nano Banana 3**.
-2. Copy the start frame prompt and paste it.
-3. Set Output to **16:9** and **2K**, quantity **2**. Leave Auto Polish and Transparent Background off.
-4. Press Generate. Keep the picture with clean hands, both full bodies and space between the fighters.
+2. **Anime, cartoon, comic and game characters:** under **Add visual references**, upload one picture per character, left fighter first. **Invented fighters**, such as karate vs Muay Thai: skip this.
+3. Copy the start frame prompt and paste it.
+4. Set Output to **16:9** and **2K**, quantity **2**. Leave Auto Polish and Transparent Background off.
+5. Press Generate. Keep the picture with clean hands, both full bodies and space between the fighters.
+
+**A good reference picture** is official art: full body, from the front, one character, plain background, no text. The prompt already tells the model to copy the design and ignore the pose, the background and the art style. OpenArt's terms ask you to have the rights to what you upload. If it refuses the pictures, the pack has a prompt that works without them.
+
+**To bring the same invented fighters back** in another video, upload the start frame you liked as the reference and tell Claude you are reusing it.
 
 ### 2. Draft video, in Kling 4.5 Preview
 
 1. Open the second link. It opens **Frame to Video** with **Kling 4.5 Preview**. If you go there by hand, check the model, because OpenArt may switch it.
-2. Under **Add a start frame**, press **History** and choose your picture. Leave the end frame empty.
+2. Under **Add a start frame**, press **History** and choose your picture. Leave the end frame empty. Don't add the character pictures here, because this model takes only the start frame.
 3. Clear any sample text, then paste the video prompt.
 4. Open **Output**: set the length from the pack and **480p**. OpenArt starts on 10 seconds and 1080p, so change both.
 5. Read the price on the button, then press Generate.
@@ -66,7 +71,7 @@ Named people are the exception because a realistic fake of someone in a fight th
 
 | Job | Model | Why |
 | --- | --- | --- |
-| Start frame | **Nano Banana 3** | Follows long descriptions of two people; about 35 credits a picture at 2K |
+| Start frame | **Nano Banana 3** | Follows long descriptions of two people; takes up to 14 reference pictures; 35 to 38 credits a picture at 2K |
 | Every fight, by default | **Kling 4.5 Preview** | The model behind most of the tutorials. Up to 45 seconds in one go, long prompts, cheap 480p drafts |
 | Faces keep changing | **Kling 4.0** | On OpenArt, 4.5 takes no character pictures and 4.0 does. Up to 30 seconds. Prompts are in the pack |
 
@@ -78,7 +83,7 @@ Prices from OpenArt on 27 December 2026. The number on the Generate button is th
 
 | Step | 30 seconds | 45 seconds |
 | --- | --- | --- |
-| Two start frames | 70 | 70 |
+| Two start frames | 70, or 76 with reference pictures | the same |
 | One 480p draft | 1,050 | 1,575 |
 | 1080p made directly | 3,900 | 5,850 |
 | Kling 4.0 backup, 720p | 2,250 | not possible |
@@ -109,6 +114,7 @@ The pack puts the next bout in the description and pinned comment, and tells you
 | --- | --- |
 | `fight-pack.html` | The page you use. Everything below is on it |
 | `prompts/1-start-frame.txt`, `prompts/2-video.txt` | The two main prompts |
+| `prompts/1-start-frame-with-pictures.txt` | The start frame prompt to use when you upload character pictures |
 | `prompts/stand-in-...` | Only if you asked for it: the same fight with newly invented characters |
 | `prompts/backup-model-...` | The Kling 4.0 version, for fights up to 30 seconds |
 | `youtube.txt` | Title, description, tags, thumbnail idea, pinned comment |

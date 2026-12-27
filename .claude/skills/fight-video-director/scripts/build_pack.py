@@ -22,6 +22,9 @@ ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
 # Where a fighter comes from decides how the fight looks.
 ORIGINS = {"anime", "cartoon", "comic", "game", "film", "named_person", "real_world"}
+# Fighters with an official drawn design, so a picture of it helps. Film characters and named
+# people are left out, because their pictures show a real person's face.
+PICTURE_ORIGINS = {"anime", "cartoon", "comic", "game"}
 # The first origin found in the matchup sets the family, so a mixed fight has one answer.
 FAMILY_ORDER = (("anime", "anime"), ("comic", "comic"), ("cartoon", "cartoon"), ("game", "game"),
                 ("film", "stylized"), ("named_person", "stylized"), ("real_world", "realistic"))
@@ -359,12 +362,26 @@ def render_video(fight: dict, stand_in: bool = False, references: bool = False) 
     return fill("\n\n".join(blocks), fighters) + "\n"
 
 
-def render_start_frame(fight: dict, stand_in: bool = False) -> str:
+def pictured(fight: dict) -> list[tuple[str, dict]]:
+    """Fighters who get a reference picture, with their side, in upload order."""
+    return [(side, f) for side, f in zip(("left", "right"), fight["fighters"]) if f["origin"] in PICTURE_ORIGINS]
+
+
+def render_picture_rules(fight: dict) -> str:
+    lines = [f"Image {i} is the design reference for {f['label'].upper()}, the fighter on the {side.upper()}."
+             for i, (side, f) in enumerate(pictured(fight), 1)]
+    return ("REFERENCES. " + " ".join(lines) + " Match the face, hair, body and outfit in the reference, even where the text "
+            "below differs. Keep covered whatever the text says is covered. Take only the design: draw it in the STYLE below, "
+            "and ignore the pose, background, framing and any writing in the reference.")
+
+
+def render_start_frame(fight: dict, stand_in: bool = False, pictures: bool = False) -> str:
     fighters = cast(fight, stand_in)
     a, b = fighters["A"], fighters["B"]
     kind = "photorealistic film still" if fight["style"]["medium"] == "live_action" else "illustration"
     return fill("\n\n".join((
         f"One single {fight['aspect']} {kind}: the opening frame of a fight scene. Not a poster, not a collage, no split screen.",
+        *([render_picture_rules(fight)] if pictures else []),
         f"STYLE. {sentence(fight['style']['look'])} Both fighters in this one style. Avoid: {sentence(fight['style']['avoid'])}",
         f"LEFT, facing right: {a['label'].upper()}. {describe(a)}",
         f"RIGHT, facing left: {b['label'].upper()}. {describe(b)}",
@@ -386,6 +403,8 @@ def render_character(fight: dict, key: str, stand_in: bool = False) -> str:
 
 def build_prompts(fight: dict, openart: dict) -> dict[str, str]:
     files = {"1-start-frame.txt": render_start_frame(fight), "2-video.txt": render_video(fight)}
+    if pictured(fight):
+        files["1-start-frame-with-pictures.txt"] = render_start_frame(fight, pictures=True)
     if any(f.get("stand_in") for f in fight["fighters"]):
         files["stand-in-1-start-frame.txt"] = render_start_frame(fight, stand_in=True)
         files["stand-in-2-video.txt"] = render_video(fight, stand_in=True)
@@ -450,6 +469,25 @@ def chips(*values: str) -> str:
     return '<p class="chips">' + "".join(f"<span>{html.escape(v)}</span>" for v in values) + "</p>"
 
 
+def start_frame_step(fight: dict, prompts: dict[str, str], openart: dict) -> str:
+    img = openart["image"]
+    link = f'<a href="{img["url"]}" target="_blank" rel="noopener">Open {img["name"]} on OpenArt</a>'
+    settings = chips("Output: " + fight["aspect"] + ", 2K", "Quantity: 2", "Auto Polish: off", "Transparent Background: off")
+    keep = "<p>Keep the picture where both full bodies and hands are clean and there is space between them. About {} credits for two.</p>"
+    plain = copy_block("Start frame prompt", prompts["1-start-frame.txt"])
+    fighters = pictured(fight)
+    if not fighters:
+        return f"<p>{link}, paste, and set:</p>{settings}{plain}{keep.format(2 * img['credits'])}"
+    order = "".join(f"<li>Image {i}: <b>{html.escape(f['name'])}</b>, in this outfit: {html.escape(sentence(f['outfit']))}</li>" for i, (_, f) in enumerate(fighters, 1))
+    return (f"<p>{link}. Under <i>Add visual references</i>, upload one picture per character, in this order:</p><ul>{order}</ul>"
+            "<p>Choose official art with the full body from the front, one character, a plain background and no text. JPEG, PNG or WEBP, "
+            f"up to 20 MB. Then paste and set:</p>{settings}"
+            + copy_block("Start frame prompt, with pictures", prompts["1-start-frame-with-pictures.txt"])
+            + keep.format(2 * img["credits_with_pictures"])
+            + "<details><summary>Without pictures, or if OpenArt refuses them</summary><p>Remove the pictures and use this prompt. "
+              f"The settings are the same.</p>{plain}</details>")
+
+
 def render_page(fight: dict, prompts: dict[str, str], openart: dict) -> str:
     v, img, bk, d = openart["video"], openart["image"], openart["backup"], fight["duration"]
     draft, final = d * v["draft_credits_per_second"], d * v["final_credits_per_second"]
@@ -490,15 +528,12 @@ def render_page(fight: dict, prompts: dict[str, str], openart: dict) -> str:
                      + copy_block("Subtitles", subs))
     body = f"""
 <header><p class="brand">Bout of Time</p><h1>{html.escape(fight['title'])}</h1><p>{html.escape(logline)}</p>
-{chips(f"{d} seconds", fight['aspect'], f"{len(fight['shots'])} shots", f"Draft about {draft + 2 * img['credits']:,} credits")}</header>
+{chips(f"{d} seconds", fight['aspect'], f"{len(fight['shots'])} shots", f"Draft about {draft + 2 * img['credits_with_pictures' if pictured(fight) else 'credits']:,} credits")}</header>
 <main>
 <section><h2><b>1</b> Make the start frame</h2>
-<p><a href="{img['url']}" target="_blank" rel="noopener">Open {img['name']} on OpenArt</a>, paste, and set:</p>
-{chips("Output: " + fight['aspect'] + ", 2K", "Quantity: 2", "Auto Polish: off", "Transparent Background: off")}
-{copy_block("Start frame prompt", prompts["1-start-frame.txt"])}
-<p>Keep the picture where both full bodies and hands are clean and there is space between them. About {2 * img['credits']} credits for two.</p></section>
+{start_frame_step(fight, prompts, openart)}</section>
 <section><h2><b>2</b> Make the draft video</h2>
-<p><a href="{v['url']}" target="_blank" rel="noopener">Open {v['name']}, Frame to Video</a>. Under <i>Add a start frame</i>, choose History and pick your picture. Leave the end frame empty. Clear any sample text, paste, and set:</p>
+<p><a href="{v['url']}" target="_blank" rel="noopener">Open {v['name']}, Frame to Video</a>. Under <i>Add a start frame</i>, choose History and pick your picture. Leave the end frame empty. Character pictures do not go here: this model takes only the start frame. Clear any sample text, paste, and set:</p>
 {chips(f"Output: {d}s", "Resolution: 480p", "Quantity: 1")}
 {copy_block("Video prompt", prompts["2-video.txt"])}
 <p>The Generate button should read about {draft:,} credits. If it reads about {final:,}, it is still on 1080p.</p></section>

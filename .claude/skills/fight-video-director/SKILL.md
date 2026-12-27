@@ -36,6 +36,8 @@ If you are not sure what a fighter looks like or does, search the web. A wrong e
 
 Fighters are described by how they look, not by name. A description controls the picture better and stops the model from mixing in its own idea of the character. It is not a way around a filter: if OpenArt refuses a prompt, do not reword it to slip through. Offer another matchup, or the same fight with newly invented characters: add a `stand_in` to each fighter and rebuild.
 
+**Reference pictures.** For anime, cartoon, comic and game characters, the pack asks the user to upload one picture per character with the start frame, and the script writes a prompt for that. It keeps the design right better than words alone. The pictures go into Nano Banana 3, never into Kling 4.5, which takes only the start frame. Still describe both fighters fully, because the video prompt relies on it. There is no picture step for invented fighters (the prompt is enough), named real people or film characters (a picture would show a real face). To reuse invented fighters in a later video, the user can upload the start frame they liked.
+
 ### 3. Find the story
 
 Read `references/directing.md` now. It holds the craft from the tutorials: the one-rule idea, act structure, rhythm, camera, impact frames, sound.
