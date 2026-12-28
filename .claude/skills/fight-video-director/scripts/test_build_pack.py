@@ -1,6 +1,7 @@
 """Run with: python -m unittest discover -s scripts"""
 
 import copy
+import html
 import json
 import unittest
 
@@ -16,6 +17,12 @@ class BuildPackTest(unittest.TestCase):
     def setUp(self):
         self.fight = copy.deepcopy(EXAMPLE)
 
+    def shots(self, length="30"):
+        return self.fight["cuts"][length]
+
+    def cut(self):
+        return bp.cuts_of(self.fight)[0]
+
     def errors(self):
         return " | ".join(bp.check(self.fight, OPENART)[0])
 
@@ -28,22 +35,22 @@ class BuildPackTest(unittest.TestCase):
             self.assertNotRegex(text, r"[{}]|None")
 
     def test_rejects_wrong_shapes_without_crashing(self):
-        for bad in ([], {}, {**self.fight, "shots": "x"}, {**self.fight, "fighters": [1, 2]},
-                    {**self.fight, "shots": [3]}, {**self.fight, "duration": True}):
+        for bad in ([], {}, {**self.fight, "cuts": "x"}, {**self.fight, "cuts": {}}, {**self.fight, "cuts": {"30": []}}, {**self.fight, "fighters": [1, 2]},
+                    {**self.fight, "cuts": {"30": [3]}}, {**self.fight, "cuts": {"long": self.shots()}}):
             self.assertTrue(bp.check(bad, OPENART)[0])
 
     def test_timing(self):
         cases = {
-            "gap or overlap": lambda f: f["shots"][2].update(start=4.9),
-            "must start at 0": lambda f: f["shots"][0].update(start=0.5),
-            "but the video is": lambda f: f.update(duration=29),
-            "too short": lambda f: (f["shots"][1].update(end=2.4), f["shots"][2].update(start=2.4)),
-            "outside 3-45s": lambda f: (f.update(duration=46), f["shots"][-1].update(end=46)),
+            "gap or overlap": lambda f: f["30"][2].update(start=4.9),
+            "must start at 0": lambda f: f["30"][0].update(start=0.5),
+            "but the video is": lambda f: f.update({"29": f.pop("30")}),
+            "too short": lambda f: (f["30"][1].update(end=2.4), f["30"][2].update(start=2.4)),
+            "outside 3-45s": lambda f: (f["45"][-1].update(end=46), f.update({"46": f.pop("45")})),
         }
         for message, change in cases.items():
             with self.subTest(message):
                 self.fight = copy.deepcopy(EXAMPLE)
-                change(self.fight)
+                change(self.fight["cuts"])
                 self.assertIn(message, self.errors())
 
     def test_shot_craft(self):
@@ -58,7 +65,7 @@ class BuildPackTest(unittest.TestCase):
         for message, change in cases.items():
             with self.subTest(message):
                 self.fight = copy.deepcopy(EXAMPLE)
-                change(self.fight["shots"])
+                change(self.shots())
                 self.assertIn(message, self.errors())
 
     def test_action_is_enforced(self):
@@ -66,8 +73,8 @@ class BuildPackTest(unittest.TestCase):
             for shot in shots:
                 if shot["beat"] == "exchange":
                     shot["strikes"] = 1
-        exchange = next(i for i, s in enumerate(EXAMPLE["shots"]) if s["beat"] == "exchange")
-        pause = next(i for i, s in enumerate(EXAMPLE["shots"]) if s["beat"] == "hold" and i > 0)
+        exchange = next(i for i, s in enumerate(EXAMPLE["cuts"]["30"]) if s["beat"] == "exchange")
+        pause = next(i for i, s in enumerate(EXAMPLE["cuts"]["30"]) if s["beat"] == "hold" and i > 0)
         cases = {
             "'beat' is missing": lambda s: s[1].pop("beat"),
             "beat must be one of": lambda s: s[1].update(beat="rest"),
@@ -83,7 +90,7 @@ class BuildPackTest(unittest.TestCase):
         for message, change in cases.items():
             with self.subTest(message):
                 self.fight = copy.deepcopy(EXAMPLE)
-                change(self.fight["shots"])
+                change(self.shots())
                 self.assertIn(message, self.errors())
 
     def test_first_real_take_would_now_be_rejected(self):
@@ -99,14 +106,14 @@ class BuildPackTest(unittest.TestCase):
             self.assertIn(message, errors)
 
     def test_motion_rules_reach_the_prompt(self):
-        text = bp.render_video(self.fight)
-        self.assertEqual(text.count(" HOLD ("), sum(s["beat"] == "hold" for s in self.fight["shots"]))
+        text = bp.render_video(self.cut())
+        self.assertEqual(text.count(" HOLD ("), sum(s["beat"] == "hold" for s in self.shots()))
         self.assertIn("Nothing freezes on contact", text)
         self.fight["style"]["medium"] = "2d"
-        self.assertNotIn("Nothing freezes on contact", bp.render_video(self.fight))
+        self.assertNotIn("Nothing freezes on contact", bp.render_video(self.cut()))
 
     def test_dialogue_must_fit(self):
-        shot = self.fight["shots"][1]
+        shot = self.shots()[1]
         shot["line"] = {"speaker": "A", "text": "one two three four five six", "delivery": "low"}
         self.assertIn("will not fit", self.errors())
         shot["line"]["text"] = "「まだだ。」"
@@ -115,7 +122,7 @@ class BuildPackTest(unittest.TestCase):
     def test_real_people_are_stylized_and_not_quoted(self):
         for fighter in self.fight["fighters"]:
             fighter["origin"] = "named_person"
-        self.fight["shots"][1]["line"] = {"speaker": "A", "text": "No.", "delivery": "low"}
+        self.shots()[1]["line"] = {"speaker": "A", "text": "No.", "delivery": "low"}
         self.assertIn("can be realistic", self.errors())
         self.assertIn("real person's mouth", self.errors())
 
@@ -156,9 +163,9 @@ class BuildPackTest(unittest.TestCase):
     def test_mixed_fight_protects_only_the_named_person(self):
         self.fight["fighters"][0]["origin"] = "named_person"
         line = {"text": "No.", "delivery": "low"}
-        self.fight["shots"][1]["line"] = {**line, "speaker": "B"}
+        self.shots()[1]["line"] = {**line, "speaker": "B"}
         self.assertNotIn("real person's mouth", self.errors())
-        self.fight["shots"][1]["line"] = {**line, "speaker": "A"}
+        self.shots()[1]["line"] = {**line, "speaker": "A"}
         self.assertIn("real person's mouth", self.errors())
 
     def test_realistic_start_frame_is_not_an_illustration(self):
@@ -171,7 +178,7 @@ class BuildPackTest(unittest.TestCase):
             self.assertIn("Next bout: Karate vs Muay Thai. Same problem.", fields[box])
         self.assertIn("end screen over", bp.next_bout_help(self.fight))
         self.assertIn("related video", bp.next_bout_help({**self.fight, "aspect": "9:16"}))
-        self.assertIn("too short", bp.next_bout_help({**self.fight, "duration": 20}))
+        self.assertIn("too short", bp.next_bout_help({**self.fight, "cuts": {"20": self.shots()}}))
 
     def test_next_bout_shape(self):
         for bad in ("Karate", {"title": "x"}):
@@ -181,15 +188,18 @@ class BuildPackTest(unittest.TestCase):
     def test_stand_in_version_replaces_both_designs(self):
         for key, fighter in zip("AB", self.fight["fighters"]):
             fighter["stand_in"] = {**STAND_IN, "label": f"New {key}"}
-        text = bp.build_prompts(self.fight, OPENART)["stand-in-2-video.txt"]
-        self.assertNotIn("JANISSARY", text)
-        self.assertNotIn("SAMURAI", text)
-        self.assertIn("NEW A", text)
+        prompts = bp.build_prompts(self.fight, OPENART)
+        for length in ("30s", "45s"):
+            text = prompts[f"stand-in-2-video-{length}.txt"]
+            self.assertNotIn("JANISSARY", text)
+            self.assertNotIn("SAMURAI", text)
+            self.assertIn("NEW A", text)
+            self.assertIn(html.escape(text), bp.render_page(self.fight, prompts, OPENART))
 
     def test_hidden_detail_stays_out_of_pictures(self):
         self.fight["fighters"][0]["hidden"] = "a green eye"
         prompts = bp.build_prompts(self.fight, OPENART)
-        self.assertIn("a green eye", prompts["2-video.txt"])
+        self.assertIn("a green eye", prompts["2-video-30s.txt"])
         self.assertNotIn("a green eye", prompts["1-start-frame.txt"])
 
     def test_pictures_only_for_drawn_characters(self):
@@ -205,9 +215,36 @@ class BuildPackTest(unittest.TestCase):
         self.assertIn("Add visual references", page())
 
     def test_backup_only_when_the_model_is_long_enough(self):
-        self.assertIn("backup-model-3-video.txt", bp.build_prompts(self.fight, OPENART))
-        self.fight["duration"] = 45
-        self.assertNotIn("backup-model-3-video.txt", bp.build_prompts(self.fight, OPENART))
+        prompts = bp.build_prompts(self.fight, OPENART)
+        self.assertIn("backup-model-3-video-30s.txt", prompts)
+        self.assertNotIn("backup-model-3-video-45s.txt", prompts)
+        del self.fight["cuts"]["30"]
+        prompts = bp.build_prompts(self.fight, OPENART)
+        self.assertFalse([name for name in prompts if name.startswith("backup")])
+        self.assertNotIn("If faces keep changing", bp.render_page(self.fight, prompts, OPENART))
+
+    def test_one_file_gives_a_prompt_for_each_length(self):
+        prompts = bp.build_prompts(self.fight, OPENART)
+        page = bp.render_page(self.fight, prompts, OPENART)
+        for length in (30, 45):
+            text = prompts[f"2-video-{length}s.txt"]
+            self.assertTrue(text.startswith(f"{length}-second fight scene, {len(self.shots(str(length)))} shots"))
+            self.assertIn(html.escape(text), page)
+            self.assertIn(f"about {length * 35:,} credits", page)
+        self.assertEqual([name for name in prompts if "start-frame" in name], ["1-start-frame.txt"])
+        self.assertIn("Pick one length", page)
+
+    def test_a_missing_length_is_a_question_not_an_error(self):
+        del self.fight["cuts"]["45"]
+        errors, warnings, prompts = bp.check(self.fight, OPENART)
+        self.assertEqual(errors, [])
+        self.assertIn("no 45s version", " ".join(warnings))
+        self.assertNotIn("Pick one length", bp.render_page(self.fight, prompts, OPENART))
+
+    def test_problems_name_the_length_they_are_in(self):
+        self.shots("45")[1].pop("cut_on")
+        self.assertIn("45s: shot 2: 'cut_on' is missing", self.errors())
+        self.assertNotIn("30s:", self.errors())
 
     def test_page_escapes_text(self):
         self.fight["title"] = "<script>x</script>"

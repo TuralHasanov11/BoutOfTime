@@ -84,7 +84,7 @@ One prompt of 20 numbered shots of about 2 seconds. Each has a framing in capita
 | Higgsfield | OpenArt | It is where the videos are made. Credit numbers do not carry over |
 | Character pictures sent straight to Kling 4.5 (videos 4 and 5) | One start frame (video 6's method) | On OpenArt, Kling 4.5 takes a start frame and no character references. Kling 4.0 does take them, so it is the backup |
 | One picture per character sent to the video model (video 5) | The same kind of picture, sent to the start frame instead | It fixes the design where OpenArt accepts references. Used for anime, cartoon, comic and game characters |
-| 28 shots in 45 seconds as standard | 30 seconds, 13 to 16 shots | A third cheaper per take, and easier to follow. 45 is there when the story needs it |
+| 28 shots in 45 seconds as standard | Two versions: 30 seconds with 13 to 16 shots, 45 seconds with 20 to 26 | 30 is a third cheaper per take and easier to follow. 45 has room for a second twist |
 | "Do not copy the reference as a frame" | "Begin exactly on the start frame" | The opposite input needs the opposite instruction |
 
 **Left out:**

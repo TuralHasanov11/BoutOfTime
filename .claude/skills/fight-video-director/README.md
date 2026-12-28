@@ -1,6 +1,6 @@
 # Fight Video Director: how to use it
 
-You type a matchup. Claude writes the whole fight. You paste twice on OpenArt.
+You type a matchup. Claude writes the whole fight, in a 30 second and a 45 second version. You pick one and paste twice on OpenArt.
 
 > **You:** Gojo vs Kakashi
 
@@ -9,6 +9,15 @@ A few minutes later you get `fight-pack.html`, one page with every prompt, a Cop
 ## Install it once
 
 Upload `fight-video-director.skill` where you manage your skills in Claude's settings. Then type a matchup in any chat, or start with `/fight-video-director`.
+
+## Pick a length
+
+Every new pack has two video prompts, and both use the same start frame:
+
+- **30 seconds:** the whole story, a third cheaper. Start here if you are unsure.
+- **45 seconds:** the same story with a second twist and more fighting.
+
+You can make both. Then you pay for two drafts, but only one start frame step. Want only one length? Say so.
 
 ## Make a video
 
@@ -32,8 +41,8 @@ This picture is the first moment of the video. It decides how both fighters look
 
 1. Open the second link. It opens **Frame to Video** with **Kling 4.5 Preview**. If you go there by hand, check the model, because OpenArt may switch it.
 2. Under **Add a start frame**, press **History** and choose your picture. Leave the end frame empty. Don't add the character pictures here, because this model takes only the start frame.
-3. Clear any sample text, then paste the video prompt.
-4. Open **Output**: set the length from the pack and **480p**. OpenArt starts on 10 seconds and 1080p, so change both.
+3. Clear any sample text, then paste the video prompt for the length you picked.
+4. Open **Output**: set **that same length** and **480p**. OpenArt starts on 10 seconds and 1080p, so change both.
 5. Read the price on the button, then press Generate.
 
 There is no 16:9 setting here. The video takes its shape from the picture.
@@ -42,9 +51,9 @@ There is no 16:9 setting here. The video takes its shape from the picture.
 
 Go through the short checklist in the pack. If you like the draft, upgrade **that draft** to 1080p within 14 days. A fresh 1080p generation would be a different fight.
 
-If something is off, tell Claude what and when, for example: *"At 12 seconds the kick is a blur and the ending is too fast."* You get a corrected pack. Three rounds is normal.
+If something is off, tell Claude which length, what and when, for example: *"In the 30 second one, at 12 seconds the kick is a blur and the ending is too fast."* You get a corrected pack. Three rounds is normal.
 
-**Want more or less action?** Every pack shows its strike count at the top, normally 25 to 35 in 30 seconds. Ask for "more action" or "slower, more tension" and the shot list changes. Keep the start frame you liked: it is what keeps the fighters looking the same.
+**Want more or less action?** Every pack shows its strike count at the top, normally 25 to 35 in 30 seconds and 38 to 55 in 45. Ask for "more action" or "slower, more tension" and the shot list changes. Keep the start frame you liked: it is what keeps the fighters looking the same.
 
 If two takes each have a good half, upgrade both and cut them together. It is cheaper than waiting for a perfect one.
 
@@ -96,8 +105,8 @@ I could not confirm the price of upgrading a draft to 1080p, because it only sho
 
 | You type | You get |
 | --- | --- |
-| `Samurai vs Janissary` | 30 seconds, widescreen, realistic, Claude picks the winner |
-| `Goku vs Superman, 45 seconds` | A longer, five-act fight |
+| `Samurai vs Janissary` | 30 and 45 second versions, widescreen, realistic, Claude picks the winner |
+| `Goku vs Superman, 45 seconds only` | Just the longer version |
 | `Zeus vs Odin for Shorts` | Vertical 9:16 |
 | `Bruce Lee vs a kangaroo, funny, claymation` | Your tone and look |
 | `Naruto vs Luffy, Luffy wins, English lines` | Your winner and language |
@@ -115,10 +124,11 @@ The pack puts the next bout in the description and pinned comment, and tells you
 | File | What it is |
 | --- | --- |
 | `fight-pack.html` | The page you use. Everything below is on it |
-| `prompts/1-start-frame.txt`, `prompts/2-video.txt` | The two main prompts |
+| `prompts/1-start-frame.txt` | The start frame prompt, for both lengths |
+| `prompts/2-video-30s.txt`, `prompts/2-video-45s.txt` | The video prompt for each length. Use one |
 | `prompts/1-start-frame-with-pictures.txt` | The start frame prompt to use when you upload character pictures |
 | `prompts/stand-in-...` | Only if you asked for it: the same fight with newly invented characters |
-| `prompts/backup-model-...` | The Kling 4.0 version, for fights up to 30 seconds |
+| `prompts/backup-model-...` | The Kling 4.0 version. That model stops at 30 seconds, so there is no 45 second backup |
 | `youtube.txt` | Title, description, tags, thumbnail idea, pinned comment |
 | `fight.json` | Claude's working file. Keep it: fixes are made from it |
 
