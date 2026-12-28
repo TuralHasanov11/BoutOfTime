@@ -8,7 +8,7 @@ CHARACTERS, identical in every shot.
 GOLD KNIGHT (starts on the left): Tall, handsome man of about thirty, curling hair the color of beaten gold to the jaw, clean-shaven, cat-green eyes, mocking half-smile. Outfit: Gilded plate armor with a roaring lion embossed on the breastplate, crimson silk between the plates, gold gauntlets, brown belt with an empty scabbard, no cloak, no helmet. Power: blinding quickness: fast right-handed cuts, thrusts, feints and dirty tricks. Power color: gold and crimson. Voice: warm, amused, quick breaths.
 WHITE KNIGHT (starts on the right): Tall, lean man in his early thirties, straight black hair tied at the neck, clean-shaven, calm violet eyes, long serious face, upright. Outfit: Plain white plate armor, long white cloak, brown leather strap across the chest, pale lilac sash, empty lilac scabbard at the hip, white gauntlets, no helmet. Power: perfect economy: long two-handed cuts and half-sword grips, the blade leaving a thin trail of white light. Power color: white and pale violet. Voice: low, courteous, never hurried.
 
-PLACE. A wide flat causeway of old pale stone with ankle-deep turquoise shallows along its side, one broken stone pillar standing in the shallows on the right, green mountains on both sides, a slender pale castle on an island behind. Light: Bright midday sun, one colossal towering white cumulus cloud filling the sky. The place reacts to every hit: water leaps along the line of each cut, stone dust jumps, the cloak snaps.
+PLACE. A wide flat causeway of old pale stone with ankle-deep turquoise shallows along its side, one broken stone pillar standing in the shallows on the right, green mountains on both sides, a slender pale castle on an island behind. Light: Bright midday sun, one colossal white cumulus cloud filling the sky. The place reacts to every hit: water leaps along the line of each cut, stone dust jumps, the cloak snaps.
 
 PROPS. Exactly one of each. Same length, shape and color in every shot.
 GOLD SWORD: straight one-handed longsword as long as his leg, gilded blade, gold crossguard, lion-head pommel.
@@ -40,6 +40,6 @@ SHOT 15 HOLD (26.6-30s) MEDIUM TWO-SHOT, slow pull-back. GOLD KNIGHT kneels on t
 
 TALK. Only the lines written above, each spoken once by the named speaker, one voice at a time. Mouths move only on those lines.
 
-SOUND. Sea wind and small waves, splashing steps, creaking plate, bright ringing steel; the pale greatsword has a clear bell-like note. No music.
+SOUND. Sea wind, splashing steps, creaking plate, ringing steel; the pale greatsword has a clear bell-like note. No music.
 
 NEVER. No on-screen text, subtitles, logos or watermarks. No extra people joining the fight. No change of clothes, hair or side without a visible move. No glowing eyes. No weapon passing through a face or body. No injuries shown. Outside HOLD shots, no idle standing, no posing, no stop-start motion.
