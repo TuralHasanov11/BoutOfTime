@@ -104,7 +104,30 @@ Karate vs Muay Thai, 30 seconds, 480p, checked on 27 December 2026 from stills a
 - The clash planned for two seconds was over in half a second, and the fighters then stood frozen until the cut.
 - Close and medium shots with a moving camera showed far more motion than the extreme wide and top-down ones.
 
-So the skill now counts strikes, limits pauses and ends shots in motion. Two guides point the same way: [a kickboxer's tips](https://higgsfield.ai/@igormg27/blogs/realistic-fights) (name the whole combination in order, and never let one fighter wait for the other) and [a Kling 4.5 anime guide](https://kling45.video/kling-4-5-anime-fight-prompts) (no idle standing poses). The denser plans have not been generated yet.
+So the skill now counts strikes, limits pauses and ends shots in motion. Two guides point the same way: [a kickboxer's tips](https://higgsfield.ai/@igormg27/blogs/realistic-fights) (name the whole combination in order, and never let one fighter wait for the other) and [a Kling 4.5 anime guide](https://kling45.video/kling-4-5-anime-fight-prompts) (no idle standing poses).
+
+## What the second real take taught us
+
+Jaime Lannister vs Arthur Dayne, 45 seconds, vertical, 480p, checked on 28 December 2026 at four stills a second and more around the sword moments. The words in the sound were not checked.
+
+What worked: cuts within about 0.2 seconds of the plan, steady faces, armor and style, a busy fight, and a 13,000 character prompt that was followed shot by shot.
+
+| Time | What went wrong | Cause in the plan |
+| --- | --- | --- |
+| 2, 6 s | They fight in the water while the plan has them on the causeway | No shot said where they stood |
+| 4 to 5 s | They swap sides, then swap back on the impact frame | Orbit camera during a duck |
+| 7.5 s | The whole cloak tears off, then is back | Damage nobody can remember |
+| 8, 8.5, 16 s | A notch appears, is gone, then returns as a web of cracks | The same |
+| 17 to 18.5 s | A whole sword with a hilt flies off, and his hands are empty | "Its front half spins high" followed the piece, not the hand |
+| 20 to 38 s | The broken sword changes between dagger and full length | Its size was never given |
+| 18, 20, 36 s | The greatsword leaves his hand or hangs in the air | Hands were not described |
+| 19.3 s | Eyes glow yellow | "Eyes jerking up", next to a gold fighter |
+| 24 to 32 s | The split in the stone becomes a canal, disappears and returns. The jammed greatsword ends up in open water | A crack is not a fixed object |
+| 34.5 s | An arm from the wrong side draws the sword against bare sky | Close-up without the stone in it |
+| 40.5 to 41.8 s | Both stand still behind a wall of water | The splash was the action |
+| 42 to 45 s | The stump has become a splinter stuck in his chest | "Set in the gap under his arm", with no hand holding it |
+
+So the skill now tracks props, hands and ground in every shot, allows one break, and keeps threats a hand away. Two guides agree: [keep the wording of a prop identical and give each state its own reference](https://hackernoon.com/how-to-keep-ai-generated-props-consistent-shot-to-shot), and [name fixed objects and give each change its own moment](https://www.domoai.app/blog/kling-4-5-prompts). The new prompts have not been generated yet.
 
 ## Not covered
 

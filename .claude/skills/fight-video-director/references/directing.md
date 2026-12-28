@@ -1,6 +1,6 @@
 # Directing a fight
 
-Contents: story, acts, two lengths, action, rhythm, camera, impact, looks, characters, place, sound, live action, fixes.
+Contents: story, acts, two lengths, action, weapons and place, rhythm, camera, impact, looks, characters, place, sound, live action, fixes.
 
 ## Story: the powers write it
 
@@ -68,6 +68,21 @@ Every shot has a `beat`:
 
 What keeps the picture steady is the start frame, the same descriptions in every shot, clear sides, and named moves. Leave those alone when you add action.
 
+## Weapons and place: what the model forgets
+
+Faces and clothes hold, because the start frame shows them. Everything that changes after it does not: the model draws each shot almost fresh. In the second real take a snapped sword flew off whole with its hilt, came back at four different lengths, and ended as a splinter stuck in the other man's chest. So write the state down in every shot.
+
+- **Props.** List each weapon once in `props`, with a size the eye can check: "as long as his leg", "dagger-length". Give each shot `holds`: what is in each fighter's hands when it starts. Use the same name every time.
+- **A weapon that changes is a new prop.** `gold sword` and `broken gold sword` are two entries. The shot where it happens says in `change` who holds what at the end.
+- **One break in a fight.** Set it up in the shot before (a crack in a whole blade), break it with one clean snap on an impact frame, say the hilt stays in the fist, and drop the loose piece out of sight at once. Never follow the piece through the air: the model turns it back into a whole sword. Open the next shot with the broken weapon large in the foreground.
+- **No damage that has to be remembered.** Notches, torn cloaks, lost helmets and split floors heal or move by the next cut. Leave them out, unless the story needs one, and then make it a prop or repeat it in `where`.
+- **Leave a weapon only in something solid that is in the start frame,** such as a pillar or a tree, and name it in `where` until it is picked up again. A crack in the ground moves and changes shape. Show who takes the weapon back, with body, hand and pillar in one picture.
+- **One hand for each job.** If someone holds a broken sword and grabs another, say which hand does what.
+- **Say where they stand in every shot** with `where`: the ground and one landmark, in a few words. Use two or three places in the whole fight and show every move between them.
+- **Threats need air.** "Set in the gap under his arm" becomes a blade stuck in the body. Write the fist, the weapon and the distance: "holds it just under his chin, touching nothing".
+- **Effects are short.** A wall of water that hides the blades becomes the shot, and the fighters stand still behind it. Keep splashes and dust at the feet.
+- **Colors stay on things.** "Eyes jerk up" next to a power color gave a glowing stare. Write what the face does, not that something flashes.
+
 ## Rhythm
 
 The main thing that makes AI fights look cheap is everything moving at one floaty speed. Build contrast:
@@ -89,6 +104,8 @@ Useful moves: push-in, pull-back, tracking, whip pan, crane up, crane down, hand
 - Never the same camera twice in a row.
 - After every two or three tight shots, one wide or high angle shot so viewers can find both fighters.
 - Include one jump in scale: an eye filling the screen, then two tiny figures under a huge sky.
+- A half orbit during a duck or a dodge can swap the fighters' sides without warning. Use it when both are upright, and use tracking or handheld otherwise.
+- In 9:16, side-by-side fighters are pushed to the edges and their weapons leave the picture. Put one nearer the camera, on a diagonal. The script adds this line for vertical fights.
 - Use top-down for a shockwave crossing the ground.
 - Keep A on the left and B on the right. If they swap, show the move that swaps them, say in that shot who is now on which side, and keep it from there.
 
@@ -176,6 +193,12 @@ Just as busy as anime, but heavier: longer exchanges (2 to 3 seconds) with fewer
 | Hits feel weak | Write the reaction and where the body lands. Add sound to the hit |
 | Opening rushes by | Give the first shot 2.5 to 3 seconds |
 | Predictable | Strengthen the turn: a shutdown and an answer |
+| A weapon vanishes, grows back or changes length | List it in `props`, fill in `holds` for every shot, and give the broken one its own entry |
+| A break looks wrong, or the broken piece turns into a whole weapon | One clean snap on an impact frame. The hilt stays in the fist, the piece drops out of sight. Next shot: the broken weapon in the foreground |
+| A weapon looks stuck in a body | Write the fist that holds it and the distance, "touching nothing" |
+| The fighters jump to another place | Fill in `where` for every shot, use fewer places, show the move between them |
+| The fighters swap sides | Replace the orbit with tracking, keep dodges on their own side |
+| Splash or dust fills the shot and they freeze | Make the effect smaller, name an attack to end on |
 | Someone comes from nowhere, or an object appears | Show it in an earlier shot, name who throws it |
 | A detail turns up in the wrong shot | Repeat it in the shot where it belongs |
 | Glossy 3D look | Strengthen `avoid`, remake the start frame if it is already there |

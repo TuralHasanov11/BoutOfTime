@@ -12,7 +12,7 @@ Book canon first. Useful for answering comments.
 
 ## Where it shows in the fight
 
-- **Dawn breaks the sword (shots 5, 9, 10).** Dawn ruined the Smiling Knight's blade too.
+- **Dawn breaks the sword (shots 9 and 10).** Dawn ruined the Smiling Knight's blade too.
 - **"Fetch another." (shot 11)** In the books Dayne let the Smiling Knight get a fresh sword. The line itself is ours.
 - **The blade on the shoulder (last shot).** Dayne knighted Jaime with Dawn, and the light tap cut him.
 - **Pale blade that holds light.** Dawn is described as pale as milkglass, and alive with light.
@@ -28,4 +28,4 @@ Sources: [Jaime](https://awoiaf.westeros.org/index.php/Jaime_Lannister), [Arthur
 
 ## The 45 second cut
 
-It adds a second twist, which is invented: Jaime tricks Dayne into jamming Dawn in the split stone, and Dayne fights barehanded until he can pull it free. Jaime cannot move it, a nod to the rule that only a worthy Dayne may carry Dawn. In that cut the broken sword is shots 5, 9 and 10, "Fetch another." is shot 11 and the ending is shot 24.
+It adds a second twist, which is invented: Jaime tricks Dayne into jamming Dawn in the stone pillar, and Dayne fights barehanded until he can pull it free. Jaime cannot move it, a nod to the rule that only a worthy Dayne may carry Dawn. The first 11 shots are the same in both cuts, and the ending is shot 24.
