@@ -14,7 +14,7 @@ Book canon first. Useful for answering comments.
 
 - **Dawn breaks the sword (shots 5, 9, 10).** Dawn ruined the Smiling Knight's blade too.
 - **"Fetch another." (shot 11)** In the books Dayne let the Smiling Knight get a fresh sword. The line itself is ours.
-- **The blade on the shoulder (shot 15).** Dayne knighted Jaime with Dawn, and the light tap cut him.
+- **The blade on the shoulder (last shot).** Dayne knighted Jaime with Dawn, and the light tap cut him.
 - **Pale blade that holds light.** Dawn is described as pale as milkglass, and alive with light.
 - **The place.** Starfall, the Dayne castle, stands on an island at the mouth of the Torrentine.
 
@@ -25,3 +25,7 @@ Book canon first. Useful for answering comments.
 - Jaime's half-sword plan, the kick of water and Dayne's half-sword grip are invented.
 
 Sources: [Jaime](https://awoiaf.westeros.org/index.php/Jaime_Lannister), [Arthur](https://awoiaf.westeros.org/index.php/Arthur_Dayne), [Tower of Joy](https://awoiaf.westeros.org/index.php/Combat_at_the_Tower_of_Joy), [House Dayne](https://awoiaf.westeros.org/index.php/House_Dayne), [Dawn](https://awoiaf.westeros.org/index.php/Dawn), [Smiling Knight](https://bookanalysis.com/game-of-thrones/the-smiling-knight/), [Martin on Jaime](https://www.westeros.org/Citadel/SSM/Entry/MTV_Worldcon_Interview_Versus)
+
+## The 45 second cut
+
+It adds a second twist, which is invented: Jaime tricks Dayne into jamming Dawn in the split stone, and Dayne fights barehanded until he can pull it free. Jaime cannot move it, a nod to the rule that only a worthy Dayne may carry Dawn. In that cut the broken sword is shots 5, 9 and 10, "Fetch another." is shot 11 and the ending is shot 24.

@@ -1,6 +1,6 @@
 ---
 name: fight-video-director
-description: Turns a versus idea such as "Gojo vs Kakashi", "Samurai vs Janissary" or "Tyson vs Ali" into a complete OpenArt pack for a 30 to 45 second AI fight video - story, start frame prompt, timed shot-by-shot video prompt, settings, credit cost, backups and YouTube text, on one page with Copy buttons. Use it whenever the user names two fighters, asks who would win, wants a fight, battle, versus or crossover video, wants a fight prompt for OpenArt or Kling, or reports what went wrong in a fight take, even if they never say "skill" or "prompt".
+description: Turns a versus idea such as "Gojo vs Kakashi", "Samurai vs Janissary" or "Tyson vs Ali" into a complete OpenArt pack for an AI fight video in two lengths, 30 and 45 seconds - story, start frame prompt, a timed shot-by-shot video prompt for each length, settings, credit cost, backups and YouTube text, on one page with Copy buttons. Use it whenever the user names two fighters, asks who would win, wants a fight, battle, versus or crossover video, wants a fight prompt for OpenArt or Kling, or reports what went wrong in a fight take, even if they never say "skill" or "prompt".
 ---
 
 # Fight Video Director
@@ -17,7 +17,7 @@ Two fighters are enough. Do not interview the user. Use these defaults and say w
 
 | Choice | Default | Change it when |
 | --- | --- | --- |
-| Length | 30 seconds | They ask for longer (45 is the maximum), or the idea needs a full three-turn story |
+| Length | Both: a 30 second and a 45 second cut, each with its own video prompt. The user picks one on OpenArt | They ask for one length only. 45 is the maximum |
 | Shape | 16:9 | They say Shorts, Reels or TikTok: 9:16 |
 | Look | Follows the fighters: anime fights look like anime, cartoon fights like cartoons, real-world fighters look realistic. Mixed matchups and exceptions are in "Looks" in `references/directing.md` | They name a look |
 | Speech | Anime: 2 or 3 short Japanese lines. Others: English, or none | They ask |
@@ -51,7 +51,11 @@ Before any shots, write:
 
 ### 4. Write fight.json
 
-Read `references/fight-schema.md` for the fields and limits, and look at `references/example-fight.json` for the level of detail. Viewers come for the fighting, so write the exchanges first and fit the pauses between them. Save to `fights/<fighter-a>-vs-<fighter-b>/fight.json` in the working folder.
+Read `references/fight-schema.md` for the fields and limits, and look at `references/example-fight.json` for the level of detail. Viewers come for the fighting, so write the exchanges first and fit the pauses between them.
+
+Write two shot lists under `cuts`: `"30"` first, then `"45"`. They share the fighters, the place, the start frame, the rule and the ending, so one picture serves both. The 45 second cut is not a stretched 30: it adds a second twist. See "Two lengths" in `references/directing.md`.
+
+Save to `fights/<fighter-a>-vs-<fighter-b>/fight.json` in the working folder.
 
 ### 5. Build
 
@@ -59,17 +63,17 @@ Read `references/fight-schema.md` for the fields and limits, and look at `refere
 python <skill folder>/scripts/build_pack.py fights/<slug>/fight.json
 ```
 
-Fix every ERROR. Treat a WARN as a question: change it, or have a reason. Then read `prompts/2-video.txt` once as a director. Can you see each shot? Does each one hand something to the next? Is it always clear who is where? Are both fighters busy in every shot not marked HOLD, and does each `strikes` number match the attacks you named?
+Fix every ERROR. Treat a WARN as a question: change it, or have a reason. Then read `prompts/2-video-30s.txt` and `prompts/2-video-45s.txt` once as a director. Can you see each shot? Does each one hand something to the next? Is it always clear who is where? Are both fighters busy in every shot not marked HOLD, and does each `strikes` number match the attacks you named?
 
 If you cannot run Python, follow the same section order as the example's output and check the limits in the schema yourself. Say that the automatic check did not run.
 
 ### 6. Refresh the OpenArt facts, if you can
 
-If OpenArt tools are connected, confirm the model is still listed and check the draft price for this length (`openart_model_list`, `openart_model_cost`). If something changed, edit `assets/openart.json` and rebuild. If the tools are missing, use the file as it is; the page shows the date it was checked.
+If OpenArt tools are connected, confirm the model is still listed and check the draft price for each length (`openart_model_list`, `openart_model_cost`). If something changed, edit `assets/openart.json` and rebuild. If the tools are missing, use the file as it is; the page shows the date it was checked.
 
 ### 7. Hand it over
 
-Give the user `fight-pack.html`, which has every prompt, setting and link in order. Keep the message short: the rule of the fight in one line, the length, the draft cost, the next bout, and anything they must decide. If the next bout has no pack yet, offer to make it.
+Give the user `fight-pack.html`, which has every prompt, setting and link in order. Keep the message short: the rule of the fight in one line, what the 45 second cut adds, the draft cost of each length, the next bout, and anything they must decide. If the next bout has no pack yet, offer to make it.
 
 If OpenArt tools are connected, offer to make the start frame for them, with its price. Then they only have to pick it from History. Generate nothing, image or video, until they say yes, because every generation spends their credits.
 
@@ -77,7 +81,7 @@ If OpenArt tools are connected, offer to make the start frame for them, with its
 
 The user reports a problem, usually with a time, and may send the video. If `ffmpeg` is installed, take two stills a second and find the cuts, then compare them with the shot list: a quiet stretch that is in the plan needs a new plan, not another take. Say that you worked from stills.
 
-Find the shot in `fight.json`, look the problem up in the table at the end of `references/directing.md`, change only what is needed, and rebuild. Tell them which shot changed and whether the start frame must be remade (only if the problem is already visible in it). Otherwise keep it, because it is what holds the look together.
+Ask which length it was if you cannot tell from the time or the video. Find the shot in that cut in `fight.json`, look the problem up in the table at the end of `references/directing.md`, change only what is needed, and rebuild. If the other cut has the same shot, fix it there too. Tell them which shot changed and whether the start frame must be remade (only if the problem is already visible in it). Otherwise keep it, because it is what holds the look together.
 
 Suggest at most three rounds. If each take has a different good part, tell them to upgrade those takes and cut the best parts together. That costs less than chasing one perfect take.
 

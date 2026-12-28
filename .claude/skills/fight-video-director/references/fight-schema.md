@@ -5,7 +5,6 @@ Refer to the fighters as `{A}` and `{B}` in `logline`, `rule`, `start_frame` and
 | Field | What to write |
 | --- | --- |
 | `title` | `Gojo vs Kakashi` |
-| `duration` | Whole seconds, 3 to 45 |
 | `aspect` | `16:9` or `9:16` |
 | `logline` | The fight in one sentence |
 | `rule` | How the two abilities clash, in one or two sentences |
@@ -27,7 +26,7 @@ Refer to the fighters as `{A}` and `{B}` in `logline`, `rule`, `start_frame` and
 | `fighters[].stand_in` | Optional, and left out by default. Only when OpenArt refused the fight or the user asks for new characters. `label`, `look`, `outfit` of a new character who can perform the same shots. Change hair, face, silhouette and costume, not just the color. Add `hidden`, `power` or `color` here only if they should differ too |
 | `arena.place`, `arena.light`, `arena.reactive` | Where, light, how it shows force |
 | `start_frame` | Poses, distance, camera height |
-| `shots` | See below |
+| `cuts` | One shot list per length: `{"30": [shots], "45": [shots]}`. The key is the length in whole seconds, 3 to 45. Write both unless the user asked for one length. Everything outside `cuts` is shared, so it must be true for both |
 | `sound` | The sound bed and key effects. "No music" is added for you |
 | `next_bout` | `title` of an original fight, and a one-line `bridge` to it. Required unless both fighters are `real_world`. See audience.md |
 | `youtube` | `title` (up to 100 characters), `hook` (one sentence), `tags` (list), `thumbnail`, `pinned_comment` |
@@ -53,7 +52,8 @@ If there are stand-ins, they use the same shots, so do not mention clothing or h
 
 ## What the checker enforces
 
-- Shots start at 0, touch each other, and end exactly at `duration`.
+- A warning if the 30 or the 45 second cut is missing. Every rule below applies to each cut by itself, and messages start with its length.
+- Shots start at 0, touch each other, and end exactly at the length of the cut.
 - Each shot is at least 1 second, and the last at least 2 with no impact frame.
 - At least 55% of the time is exchanges, at most 30% is holds, and no two holds touch. The first hold is at most 2 seconds, the last 4, any other 1.5.
 - At least 0.7 strikes a second over the whole video, at most 2.5 a second in one shot.

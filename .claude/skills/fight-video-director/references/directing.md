@@ -1,6 +1,6 @@
 # Directing a fight
 
-Contents: story, acts, action, rhythm, camera, impact, looks, characters, place, sound, live action, fixes.
+Contents: story, acts, two lengths, action, rhythm, camera, impact, looks, characters, place, sound, live action, fixes.
 
 ## Story: the powers write it
 
@@ -27,6 +27,25 @@ Plant the winning move early. If a clock, puddle or loose strap decides the figh
 | The turn and the peak | 35% | The shutdown, the answer, the longest exchange, the biggest hit |
 | Quiet ending | 10% | Slow, almost silent, one image worth arguing about |
 
+## Two lengths
+
+Every fight is written twice, at 30 and at 45 seconds. Write the 30 first. It must be a complete story by itself.
+
+The 45 second cut has the same start frame, rule and ending. The extra 15 seconds go between the turn and the peak, on **a second twist**:
+
+- Let the first turn work, then take it away. The winner of the moment loses their weapon, footing or sight, or the place changes.
+- Build it from something already planted: the stone that cracked earlier, the rising water, the thrown weapon.
+- Move to a new spot or a new kind of fighting, such as blades to grappling, so the middle does not repeat itself.
+- Keep the first shots the same if they work. Pick the story up again before the final exchange.
+
+Do not stretch shots, add stares or repeat an exchange to fill the time. If the long cut feels like the short one played slowly, the second twist is missing.
+
+| | 30 seconds | 45 seconds |
+| --- | --- | --- |
+| Shots | 13 to 16 | 20 to 26 |
+| Strikes | 25 to 35 | 38 to 55 |
+| Turns | One | Two |
+
 ## Action: keep them fighting
 
 The model films the plan it gets. The first real take from this skill matched its shot list almost cut for cut and looked good, but it felt slow, because half of the planned shots were stares, nods and pauses and the others held one attack each. So plan the action first, then place the pauses.
@@ -39,7 +58,7 @@ Every shot has a `beat`:
 | `move` | Whole bodies travelling: a sprint, a leap, a crash, a chase | Fill between exchanges |
 | `hold` | A stare, a breath, a line, the ending | At most 30%, better 25%. One second is enough in mid-fight |
 
-- **Count the strikes.** 25 to 35 in 30 seconds. The checker wants at least 0.7 a second overall and no more than 2.5 a second inside a shot.
+- **Count the strikes.** 25 to 35 in 30 seconds, 38 to 55 in 45. The checker wants at least 0.7 a second overall and no more than 2.5 a second inside a shot.
 - **Write a chain, not a blow.** Name two to five attacks in the order a trained body would throw them: jab, cross, shin kick. "They fight" or "a flurry" gives you waving arms.
 - **Both fighters act in every exchange.** One throws, the other blocks, slips, gives ground, answers. Nobody stands and receives.
 - **Cover ground.** Drive someone across the floor, around a post, into a wall. Change the place in the room with every exchange.
@@ -163,5 +182,5 @@ Just as busy as anime, but heavier: longer exchanges (2 to 3 seconds) with fewer
 | Extra fingers, bad hands | Remake the start frame with clear hands, keep hands off close-ups |
 | Text or logos appear | Remake the start frame without writing on clothes |
 | Wrong person speaks | Put the line on a close-up with only the speaker in view |
-| Everything good except the end | Rebuild a short fight.json with only the last shots and cut it on |
+| Everything good except the end | Rebuild a copy of fight.json whose only cut is the last shots, such as `"8"`, and cut it on |
 | Refused by OpenArt | Offer another matchup, or add a `stand_in` for each fighter and rebuild. Do not disguise it |
