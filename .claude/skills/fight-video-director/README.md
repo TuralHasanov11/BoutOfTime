@@ -53,6 +53,8 @@ Go through the short checklist in the pack. If you like the draft, upgrade **tha
 
 If something is off, tell Claude which length, what and when, for example: *"In the 30 second one, at 12 seconds the kick is a blur and the ending is too fast."* You get a corrected pack. Three rounds is normal.
 
+**Swords and other weapons are the weak spot.** AI video forgets who holds what. The skill now repeats it in every shot, but still watch each weapon once from start to finish before you upgrade: is it in the right hand, is it the same length, does what broke stay broken?
+
 **Want more or less action?** Every pack shows its strike count at the top, normally 25 to 35 in 30 seconds and 38 to 55 in 45. Ask for "more action" or "slower, more tension" and the shot list changes. Keep the start frame you liked: it is what keeps the fighters looking the same.
 
 If two takes each have a good half, upgrade both and cut them together. It is cheaper than waiting for a perfect one.

@@ -112,6 +112,48 @@ class BuildPackTest(unittest.TestCase):
         self.fight["style"]["medium"] = "2d"
         self.assertNotIn("Nothing freezes on contact", bp.render_video(self.cut()))
 
+    def test_hands_cannot_change_without_showing_how(self):
+        shots = self.shots()
+        change = next(i for i, s in enumerate(shots) if s.get("change") and s["holds"] != shots[i + 1]["holds"])
+        cases = {
+            "holds something else": lambda s: s[change].pop("change"),
+            "'holds' is missing": lambda s: s[2].pop("holds"),
+            "is not in props": lambda s: s[2]["holds"].update(A="laser"),
+            "in two hands": lambda s: s[2]["holds"].update(A="musket", B="musket"),
+            "'holds' needs A and B": lambda s: s[2].update(holds={"A": "katana"}),
+            "'where' has the wrong type": lambda s: s[2].update(where=3),
+        }
+        for message, edit in cases.items():
+            with self.subTest(message):
+                self.fight = copy.deepcopy(EXAMPLE)
+                edit(self.shots())
+                self.assertIn(message, self.errors())
+
+    def test_missing_props_or_place_is_a_warning(self):
+        del self.fight["props"]
+        for shot in self.shots():
+            shot.pop("holds")
+            shot.pop("where")
+        errors, warnings, _ = bp.check(self.fight, OPENART)
+        self.assertEqual(errors, [])
+        self.assertIn("'props' is empty", " ".join(warnings))
+        self.assertIn("no 'where' in any shot", " ".join(warnings))
+
+    def test_every_shot_repeats_hands_and_place(self):
+        shots = self.shots()
+        full, brief = bp.render_video(self.cut()), bp.render_video(self.cut(), references=True)
+        self.assertEqual(full.count("In hand: "), len(shots))
+        self.assertEqual(full.count("Where: "), len(shots))
+        self.assertLess(brief.count("In hand: "), len(shots))
+        self.assertIn("JANISSARY curved sabre and dagger", full)
+        self.assertIn("DAGGER (first appears at the end of shot 13)", full)
+        self.assertIn("Weapon: katana", bp.render_start_frame(self.fight))
+        self.assertNotIn("Weapon: dagger", bp.render_start_frame(self.fight))
+
+    def test_vertical_fights_keep_weapons_in_frame(self):
+        self.assertNotIn("Tall 9:16", bp.render_video(self.cut()))
+        self.assertIn("Tall 9:16", bp.render_video({**self.cut(), "aspect": "9:16"}))
+
     def test_dialogue_must_fit(self):
         shot = self.shots()[1]
         shot["line"] = {"speaker": "A", "text": "one two three four five six", "delivery": "low"}

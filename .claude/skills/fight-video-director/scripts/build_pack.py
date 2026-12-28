@@ -45,9 +45,14 @@ MIN_EXCHANGE_SHARE, MAX_HOLD_SHARE = 0.55, 0.30
 MIN_STRIKES_PER_SECOND = 0.7   # over the whole video
 MAX_STRIKES_PER_SECOND = 2.5   # inside one shot; more than this turns into a blur
 MAX_OPENING_HOLD, MAX_HOLD, MAX_ENDING_HOLD = 2.0, 1.5, 4.0
+MAX_HOLDING_CHANGES = 3        # times a fighter gains, loses or breaks something in one cut
+MAX_WHERE = 110                # characters; it is repeated in every shot
+EMPTY = "empty hands"
 END_SCREEN_MIN = 25  # seconds; YouTube's minimum length
 MAX_LINES = 4
-LONG_PROMPT = 10000  # characters for up to 30 seconds; a longer cut may use more in proportion
+# Characters for up to 30 seconds; a longer cut may use more in proportion. A 13,000 character prompt for
+# 45 seconds was followed cut for cut.
+LONG_PROMPT = 12000
 EPS = 1e-6
 
 FRAMINGS = (
@@ -57,6 +62,7 @@ FRAMINGS = (
 GORE = re.compile(
     r"\b(blood\w*|gor[ey]\w*|decapitat\w*|behead\w*|dismember\w*|entrails|"
     r"sever(?:s|ed|ing)?|impal\w*|corpse\w*)\b", re.I)
+WEAPON = re.compile(r"\b(\w*swords?|sabres?|sabers?|katana|blades?|spear|axe|daggers?|knife|knives|shield|musket|staff|mace)\b", re.I)
 SLOT = re.compile(r"\{([^{}]*)\}")
 CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
 NAME_STOPWORDS = {"the", "and", "von", "van", "der", "del", "king", "queen",
@@ -102,6 +108,9 @@ def check_shape(fight: dict) -> list[str]:
     errors += required(fight["arena"], {"place": str, "light": str, "reactive": str}, "arena")
     errors += required(fight["youtube"], {
         "title": str, "hook": str, "tags": list, "thumbnail": str, "pinned_comment": str}, "youtube")
+    props = fight.get("props", {})
+    if not isinstance(props, dict) or not all(isinstance(v, str) and v for v in props.values()):
+        errors.append("props: must map each name to a description")
     if fight.get("next_bout") is not None:
         if not isinstance(fight["next_bout"], dict):
             errors.append("next_bout: must be an object with 'title' and 'bridge'")
@@ -136,10 +145,23 @@ def check_shot_shapes(shots: list, cut: str) -> list[str]:
         errors += required(shot, {"start": NUM, "end": NUM, "camera": str, "action": str, "beat": str}, f"{cut}shot {i}")
         if shot.get("beat") == "exchange":
             errors += required(shot, {"strikes": int}, f"{cut}shot {i}")
+        for field in ("where", "change"):
+            if not isinstance(shot.get(field, ""), str):
+                errors.append(f"{cut}shot {i}: '{field}' has the wrong type")
+        holds = shot.get("holds")
+        if holds is not None and not (isinstance(holds, dict) and set(holds) == {"A", "B"}
+                                      and all(isinstance(name, str) for key in "AB" for name in held(shot, key))):
+            errors.append(f"{cut}shot {i}: 'holds' needs A and B, each a prop name, a list of them, or '{EMPTY}'")
         if shot.get("line") is not None:
             errors += required(shot["line"], {"speaker": str, "text": str, "delivery": str},
                                f"{cut}shot {i} line")
     return errors
+
+
+def held(shot: dict, key: str) -> list:
+    """What fighter `key` holds when the shot starts. Empty hands give an empty list."""
+    value = (shot.get("holds") or {}).get(key, EMPTY)
+    return [name for name in (value if isinstance(value, list) else [value]) if name != EMPTY]
 
 
 def cuts_of(fight: dict) -> list[dict]:
@@ -196,7 +218,8 @@ def check_shots(fight: dict) -> tuple[list[str], list[str]]:
             warnings.append(f"shot {i}: over 60 words of action; one shot carries one exchange")
         if i < len(shots) and not shot.get("cut_on"):
             errors.append(f"shot {i}: 'cut_on' is missing; name the movement that triggers the cut")
-        for slot in SLOT.findall(shot["camera"] + shot["action"] + shot.get("cut_on", "") + shot.get("sound", "")):
+        for slot in SLOT.findall(shot["camera"] + shot["action"] + shot.get("cut_on", "") + shot.get("sound", "")
+                                 + shot.get("where", "") + shot.get("change", "")):
             if slot not in ("A", "B"):
                 errors.append(f"shot {i}: unknown placeholder {{{slot}}}; only {{A}} and {{B}} exist")
     everything = " ".join(s["action"] for s in shots)
@@ -210,6 +233,44 @@ def check_shots(fight: dict) -> tuple[list[str], list[str]]:
         errors.append("impact frames: a drawn effect; use them only when style.medium is 2d")
     if any(b - a == 1 for a, b in zip(impacts, impacts[1:])):
         warnings.append("impact frames: two in a row; space them out")
+    return errors, warnings
+
+
+def check_continuity(fight: dict) -> tuple[list[str], list[str]]:
+    """The model forgets between shots what a fighter holds and where they stand. In the second real take a
+    snapped sword flew off whole, came back at four different lengths and ended up stuck in the other fighter."""
+    errors, warnings = [], []
+    shots, props = fight["shots"], fight.get("props", {})
+    lost = [str(i) for i, s in enumerate(shots, 1) if not s.get("where")]
+    if lost:
+        which = "any shot" if len(lost) == len(shots) else f"shot {', '.join(lost)}"
+        warnings.append(f"place: no 'where' in {which}; the fighters may jump to another spot between cuts")
+    for i, shot in enumerate(shots, 1):
+        if len(shot.get("where", "")) > MAX_WHERE:
+            warnings.append(f"shot {i}: 'where' is over {MAX_WHERE} characters; name the spot and one landmark")
+    if not props:
+        if any(WEAPON.search(s["action"]) for s in shots):
+            warnings.append("props: the shots use weapons but 'props' is empty; list them, and what each fighter holds in every shot")
+        return errors, warnings
+    for i, shot in enumerate(shots, 1):
+        if shot.get("holds") is None:
+            errors.append(f"shot {i}: 'holds' is missing; say what each fighter has in hand when the shot starts")
+            continue
+        hands = [name for key in "AB" for name in held(shot, key)]
+        errors += [f"shot {i}: '{name}' is not in props" for name in hands if name not in props]
+        if len(hands) != len(set(hands)):
+            errors.append(f"shot {i}: the same prop is in two hands; there is only one of each")
+    if errors:
+        return errors, warnings
+    changes = 0
+    for i, (now, after) in enumerate(zip(shots, shots[1:]), 1):
+        for key in "AB":
+            if held(now, key) != held(after, key):
+                changes += 1
+                if not now.get("change"):
+                    errors.append(f"shot {i}: {{{key}}} holds something else in shot {i + 1}; show how, and describe the result in 'change'")
+    if changes > MAX_HOLDING_CHANGES:
+        warnings.append(f"props: hands change {changes} times (aim for {MAX_HOLDING_CHANGES} or fewer); each change is a chance to go wrong")
     return errors, warnings
 
 
@@ -302,7 +363,7 @@ def check_style(fight: dict) -> tuple[list[str], list[str]]:
 def check_gore(fight: dict) -> tuple[list[str], list[str]]:
     errors = []
     for i, shot in enumerate(fight["shots"], 1):
-        found = GORE.search(" ".join((shot["action"], shot.get("sound", ""))))
+        found = GORE.search(" ".join((shot["action"], shot.get("sound", ""), shot.get("change", ""))))
         if found:
             errors.append(f"shot {i}: '{found.group()}' risks a refusal and ad limits; show dust, sparks or cracked armor")
     return errors, []
@@ -386,39 +447,61 @@ def has_impacts(fight: dict) -> bool:
     return any(s.get("impact") for s in fight["shots"])
 
 
-def render_shot(number: int, shot: dict, fighters: dict) -> str:
+def render_shot(number: int, shot: dict, fighters: dict, before: dict | None = None) -> str:
+    """`before`, the previous shot, gives the brief form for the backup model's shorter limit: no sound or cut cues,
+    and place and weapons only when they change. The full form repeats both every time, because the model forgets."""
+    brief = before is not None
+    before = before or {}
     tag = " HOLD" if shot["beat"] == "hold" else ""
-    parts = [f"SHOT {number}{tag} ({clock(shot['start'])}-{clock(shot['end'])}s) {shot['camera'].strip().rstrip('.')}:",
-             sentence(shot["action"])]
+    parts = [f"SHOT {number}{tag} ({clock(shot['start'])}-{clock(shot['end'])}s) {shot['camera'].strip().rstrip('.')}."]
+    if shot.get("where") and shot["where"] != before.get("where"):
+        parts.append("Where: " + sentence(shot["where"]))
+    if shot.get("holds") and shot["holds"] != before.get("holds"):
+        parts.append("In hand: " + "; ".join(f"{{{key}}} {' and '.join(held(shot, key)) or EMPTY}" for key in "AB") + ".")
+    parts.append(sentence(shot["action"]))
     if shot.get("impact"):
         parts.append("IMPACT FRAME at the moment of contact, then a short camera shake.")
+    if shot.get("change"):
+        parts.append("By the end: " + sentence(shot["change"]))
     if shot.get("line"):
         line = shot["line"]
         who = "ANNOUNCER (off screen)" if line["speaker"] == "announcer" else fighters[line["speaker"]]["label"].upper()
         quote = f"「{line['text'].strip('「」')}」" if CJK.search(line["text"]) else f"\"{line['text']}\""
         parts.append(f"{who} ({line['delivery']}): {quote}")
-    if shot.get("sound"):
+    if shot.get("sound") and not brief:
         parts.append("Sound: " + sentence(shot["sound"]))
-    if shot.get("cut_on"):
+    if shot.get("cut_on") and not brief:
         parts.append("Cut on " + sentence(shot["cut_on"]))
     return fill(" ".join(parts), fighters)
+
+
+def render_props(cut: dict) -> str:
+    """Each prop once, in fixed words. One that appears later says so, or the model shows it too early."""
+    lines = []
+    for name, look in cut["props"].items():
+        seen = [i for i, s in enumerate(cut["shots"], 1) if name in held(s, "A") + held(s, "B")]
+        if seen:
+            when = f" (first appears at the end of shot {seen[0] - 1})" if seen[0] > 1 else ""
+            lines.append(f"{name.upper()}{when}: {sentence(look)}")
+    return ("PROPS. Exactly one of each. Same length, shape and color in every shot.\n" + "\n".join(lines) +
+            "\n'In hand' is what each fighter holds as a shot starts. It stays in that hand until the shot says otherwise: it never "
+            "vanishes, doubles, changes length or floats. What is broken stays broken, and loose pieces are never seen again.")
 
 
 def render_motion(fight: dict) -> str:
     contact = ("A big hit may freeze for two frames, then the bodies fly on. " if fight["style"]["medium"] == "2d" else
                "Nothing freezes on contact: the blow lands, the body gives way, and both keep moving. ")
-    return ("MOTION. Relentless fighting at full speed. Only shots marked HOLD are calm; in every other shot both fighters "
-            "move from the first frame to the last. Perform every attack a shot names, in order, each flowing out of the "
-            "one before. While one attacks, the other blocks, slips or counters; nobody waits for a turn. Feet keep "
-            "travelling. Every hit has a short "
-            f"wind-up and a visible reaction. {contact}If the listed moves end early, they keep fighting until the cut. "
-            "Real weight and momentum, never floaty, no slow motion unless a shot asks for it. Faces and bodies stay "
-            "clear; only fast hands, feet and weapons blur.")
+    return ("MOTION. Relentless fighting at full speed. Only HOLD shots are calm; in every other shot both fighters move from "
+            "the first frame to the last. Perform every attack a shot names, in order, each flowing out of the one before. While "
+            "one attacks, the other blocks, slips or counters. Every hit has a short wind-up and a visible reaction. "
+            f"{contact}If the moves end early, they keep fighting until the cut. Real weight, never floaty, no slow motion unless "
+            "a shot asks for it. Only fast hands, feet and weapons blur. The camera stays on one side of the fight, so {A} is "
+            "always left of {B} unless a shot says they swap.")
 
 
 def render_video(fight: dict, stand_in: bool = False, references: bool = False) -> str:
-    """The one prompt that makes the fight. `references` writes it for a model that takes
-    character pictures instead of a start frame."""
+    """The one prompt that makes the fight. `references` writes it for the backup model, which takes
+    character pictures instead of a start frame and has a shorter limit, so it carries only what is seen."""
     fighters = cast(fight, stand_in)
     a, b = fighters["A"], fighters["B"]
     n = len(fight["shots"])
@@ -440,13 +523,18 @@ def render_video(fight: dict, stand_in: bool = False, references: bool = False) 
             for f, side in ((a, "left"), (b, "right"))),
         f"PLACE. {sentence(fight['arena']['place'])} Light: {sentence(fight['arena']['light'])} "
         f"The place reacts to every hit: {sentence(fight['arena']['reactive'])}",
-        "RULE OF THE FIGHT. " + sentence(fill(fight["rule"], fighters)),
+        *([render_props(fight)] if fight.get("props") else []),
+        *(["FRAMING. Tall 9:16. Stage the fighters on a diagonal, one nearer the camera, so both bodies and whole weapons "
+           "stay in frame."] if fight["aspect"] == "9:16" else []),
+        *([] if references else ["RULE OF THE FIGHT. " + sentence(fill(fight["rule"], fighters))]),
         render_motion(fight),
     ]
     if has_impacts(fight):
         blocks.append("IMPACT FRAME means one or two frames of stark black and white ink drawing with radial lines, "
                       "then straight back to full color. Use it only where a shot asks for it.")
-    blocks.append("\n".join(render_shot(i, s, fighters) for i, s in enumerate(fight["shots"], 1)))
+    blocks.append("\n".join(
+        render_shot(i, s, fighters, before if references else None)
+        for i, (before, s) in enumerate(zip([{}, *fight["shots"]], fight["shots"]), 1)))
     if any(s.get("line") for s in fight["shots"]):
         blocks.append("TALK. Only the lines written above, each spoken once by the named speaker, one voice at a time. "
                       "Mouths move only on those lines.")
@@ -454,7 +542,7 @@ def render_video(fight: dict, stand_in: bool = False, references: bool = False) 
         blocks.append("TALK. No speech. Only breaths and effort sounds.")
     blocks.append("SOUND. " + sentence(fight["sound"]) + " No music.")
     blocks.append("NEVER. No on-screen text, subtitles, logos or watermarks. No extra people joining the fight. "
-                  "No change of clothes, hair or side without a visible move. No injuries shown. Outside HOLD shots, no idle "
+                  "No change of clothes, hair or side without a visible move. No glowing eyes. No weapon passing through a face or body. No injuries shown. Outside HOLD shots, no idle "
                   "standing, no posing, no stop-start motion.")
     return fill("\n\n".join(blocks), fighters) + "\n"
 
@@ -472,6 +560,13 @@ def render_picture_rules(fight: dict) -> str:
             "and ignore the pose, background, framing and any writing in the reference.")
 
 
+def first_weapon(fight: dict, key: str) -> str:
+    first = cuts_of(fight)[0]["shots"][0]
+    if not (fight.get("props") and first.get("holds")):
+        return ""
+    return "".join(f" Weapon: {name}, {sentence(fight['props'][name])}" for name in held(first, key) if name in fight["props"])
+
+
 def render_start_frame(fight: dict, stand_in: bool = False, pictures: bool = False) -> str:
     fighters = cast(fight, stand_in)
     a, b = fighters["A"], fighters["B"]
@@ -480,8 +575,8 @@ def render_start_frame(fight: dict, stand_in: bool = False, pictures: bool = Fal
         f"One single {fight['aspect']} {kind}: the opening frame of a fight scene. Not a poster, not a collage, no split screen.",
         *([render_picture_rules(fight)] if pictures else []),
         f"STYLE. {sentence(fight['style']['look'])} Both fighters in this one style. Avoid: {sentence(fight['style']['avoid'])}",
-        f"LEFT, facing right: {a['label'].upper()}. {describe(a)}",
-        f"RIGHT, facing left: {b['label'].upper()}. {describe(b)}",
+        f"LEFT, facing right: {a['label'].upper()}. {describe(a)}{first_weapon(fight, 'A')}",
+        f"RIGHT, facing left: {b['label'].upper()}. {describe(b)}{first_weapon(fight, 'B')}",
         f"PLACE. {sentence(fight['arena']['place'])} Light: {sentence(fight['arena']['light'])}",
         "FRAMING. " + sentence(fight["start_frame"]) + " Both full bodies and both pairs of feet visible, hands clearly "
         "drawn, a wide empty gap between the fighters.",
@@ -636,6 +731,7 @@ def review_list(fight: dict, cuts: list[dict]) -> list[str]:
         "You can follow who hits whom, and each hit gets a reaction.",
         f"One {fight['style']['family']} look throughout, with no drift to glossy 3D." if drawn
         else "One look throughout, from the first shot to the last.",
+        *(["Weapons stay in the right hand, keep their length, and what breaks stays broken."] if fight.get("props") else []),
         "Hands are clean, nobody extra walks in, and no writing appears.",
         "The ending is quiet and the last beat lands.",
         *(["Each line is said once, by the correct speaker."] if any(s.get("line") for c in cuts for s in c["shots"]) else []),
@@ -714,7 +810,7 @@ def check(fight: dict, openart: dict) -> tuple[list[str], list[str], dict[str, s
     results = [check_lengths(fight), check_style(fight), check_cast(fight), check_youtube(fight),
                check_prompts(fight, picture_prompts(fight, openart), openart)]
     for cut in cuts_of(fight):
-        found = [check_timing(cut, openart), check_shots(cut), check_action(cut), check_dialogue(cut), check_gore(cut),
+        found = [check_timing(cut, openart), check_shots(cut), check_action(cut), check_continuity(cut), check_dialogue(cut), check_gore(cut),
                  check_prompts(cut, video_prompts(cut, openart), openart)]
         results += [tuple([f"{cut['duration']}s: {message}" for message in kind] for kind in result) for result in found]
     return [e for r in results for e in r[0]], [w for r in results for w in r[1]], build_prompts(fight, openart)

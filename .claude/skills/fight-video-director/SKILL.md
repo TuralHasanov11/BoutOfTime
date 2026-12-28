@@ -57,6 +57,8 @@ Write two shot lists under `cuts`: `"30"` first, then `"45"`. They share the fig
 
 Save to `fights/<fighter-a>-vs-<fighter-b>/fight.json` in the working folder.
 
+Then walk through each cut once, following only the weapons and the ground: who holds what, how long it is, where they stand. Fill in `props`, `holds`, `where` and `change` from that walk. This is where takes go wrong most often. See "Weapons and place" in `references/directing.md`.
+
 ### 5. Build
 
 ```sh
@@ -79,9 +81,9 @@ If OpenArt tools are connected, offer to make the start frame for them, with its
 
 ## When a take comes back wrong
 
-The user reports a problem, usually with a time, and may send the video. If `ffmpeg` is installed, take two stills a second and find the cuts, then compare them with the shot list: a quiet stretch that is in the plan needs a new plan, not another take. Say that you worked from stills.
+The user reports a problem, usually with a time, and may send the video. If `ffmpeg` is installed, take four stills a second with the time on them, more around weapons and hits, and find the cuts. Compare them with the shot list, then go through them again following one thing at a time: each weapon, each hand, the ground, the sides, the faces. Report everything you find, not only what the user named. A quiet stretch that is in the plan needs a new plan, not another take. Say that you worked from stills.
 
-Ask which length it was if you cannot tell from the time or the video. Find the shot in that cut in `fight.json`, look the problem up in the table at the end of `references/directing.md`, change only what is needed, and rebuild. If the other cut has the same shot, fix it there too. Tell them which shot changed and whether the start frame must be remade (only if the problem is already visible in it). Otherwise keep it, because it is what holds the look together.
+Ask which length it was if you cannot tell from the time or the video. If it is a new kind of mistake, add the lesson to `references/directing.md` too, when the skill is yours to edit. Find the shot in that cut in `fight.json`, look the problem up in the table at the end of `references/directing.md`, change only what is needed, and rebuild. If the other cut has the same shot, fix it there too. Tell them which shot changed and whether the start frame must be remade (only if the problem is already visible in it). Otherwise keep it, because it is what holds the look together.
 
 Suggest at most three rounds. If each take has a different good part, tell them to upgrade those takes and cut the best parts together. That costs less than chasing one perfect take.
 
