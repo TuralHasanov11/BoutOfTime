@@ -4,6 +4,6 @@ LAYOUT. One wide 16:9 sheet. Left two thirds: the same person three times at the
 
 Every view shows the same face, hair, body, clothes and colors. Even, flat light.
 
-STYLE. Hand-drawn 2D action animation for television, raw ink lines of uneven weight, sharp two-tone cel shading, flat color, painted backgrounds with visible brushwork. Avoid: 3D rendering, plastic gloss, smooth gradients, photorealism, resemblance to existing characters.
+STYLE. Hand-drawn 2D action animation for television, raw ink lines of uneven weight, sharp two-tone cel shading, flat color, painted backgrounds. Avoid: 3D rendering, plastic gloss, smooth gradients, photorealism, resemblance to existing characters.
 
 No scenery, no weapons, no text, no labels, no logos.

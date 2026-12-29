@@ -9,7 +9,7 @@
     "family": "anime",
     "medium": "2d",
     "requested": true,
-    "look": "Hand-drawn 2D action animation for television, raw ink lines of uneven weight, sharp two-tone cel shading, flat color, painted backgrounds with visible brushwork",
+    "look": "Hand-drawn 2D action animation for television, raw ink lines of uneven weight, sharp two-tone cel shading, flat color, painted backgrounds",
     "avoid": "3D rendering, plastic gloss, smooth gradients, photorealism, resemblance to existing characters",
     "motion": "Smear frames on fast swings, sharp poses at the end of each swing, no floaty motion"
   },
@@ -18,7 +18,7 @@
       "name": "Vesna Orrow",
       "origin": "real_world",
       "label": "Jade Illusionist",
-      "look": "Very tall, broad-shouldered woman of about fifty, warm olive skin, shaved head with one thin gold line painted from forehead to nape, heavy eyebrows, grey eyes, long nose, calm and upright like a stage performer",
+      "look": "Very tall, broad-shouldered woman of about fifty, warm olive skin, shaved head with one thin gold line painted from forehead to nape, heavy eyebrows, grey eyes, long nose, upright like a stage performer",
       "outfit": "Floor-length quilted jade-green coat, its left sleeve tight and its right sleeve huge and bell-shaped with a white checkered lining, wide black sash, loose cream trousers, black wooden clogs, two gold hoops in the left ear",
       "voice": "low, warm alto, amused and unhurried",
       "power": "false bells and false images of herself that look real until touched, then burst into flat teal glass",
@@ -40,11 +40,11 @@
     "bronze hammer": "one short bell hammer, as long as his forearm, dark wood handle and a round bronze head the size of a fist"
   },
   "arena": {
-    "place": "The stone yard of an abandoned bell foundry, covered by a thin sheet of clear still water. Bronze bells as tall as a person hang close to the ground from heavy timber frames, and one great cracked bell stands out at the back right",
-    "light": "Late dusk, violet sky, low orange sun behind the frames, long reflections in the water",
-    "reactive": "circles spread on the water, bells sway and hum, dust falls"
+    "place": "The flooded yard of an abandoned bell foundry, under a thin sheet of clear still water. Bronze bells as tall as a person hang low from heavy timber frames; one great cracked bell stands at the back right. Behind, a bell-makers' town climbs both sides of a drowned valley: stepped slate houses, green copper roofs, slim bell towers joined by long ropes of amber runners' flags. Far left, a shuttered round theatre with unlit teal lanterns. Cold furnace chimneys on the ridge. No people",
+    "light": "Late dusk, violet sky, low orange sun between the towers, long reflections in the water",
+    "reactive": "circles spread on the water, bells sway, flags on the far ropes jump"
   },
-  "start_frame": "Eye-level wide shot. {A} stands side-on with the closed fan held low in her right hand. {B} crouches beside a hanging bell with the hammer drawn back in his right hand. Ten metres of still water between them, mirroring both",
+  "start_frame": "Eye-level wide shot, the town and its towers visible above and between the bells. {A} stands side-on with the closed fan held low in her right hand. {B} crouches beside a hanging bell with the hammer drawn back in his right hand. Ten metres of still water between them, mirroring both",
   "cuts": {
     "30": [
       {
@@ -52,7 +52,7 @@
         "end": 1.6,
         "beat": "hold",
         "camera": "EYE-LEVEL WIDE, fast push-in",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -67,7 +67,7 @@
         "beat": "exchange",
         "strikes": 3,
         "camera": "MEDIUM TWO-SHOT, fast tracking left",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -82,7 +82,7 @@
         "beat": "exchange",
         "strikes": 4,
         "camera": "LOW ANGLE MEDIUM, handheld push-in",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -96,12 +96,12 @@
         "end": 7,
         "beat": "move",
         "camera": "WIDE, fast crane up",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
         },
-        "action": "{B} springs backward, rings the bell behind him with his heel and drops into its amber ring. He bursts out of a bell high on the timber frame and falls toward {A}, hammer over his head.",
+        "action": "{B} springs backward, rings the bell behind him with his heel and drops into its amber ring. He bursts out of a bell high on the timber frame and falls toward {A}, hammer over his head, the towers and flag ropes behind him.",
         "sound": "two bell notes, the second one high above",
         "cut_on": "{B} dropping out of the sky"
       },
@@ -111,7 +111,7 @@
         "beat": "exchange",
         "strikes": 2,
         "camera": "HIGH ANGLE MEDIUM, whip pan left",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -126,12 +126,12 @@
         "end": 10.2,
         "beat": "hold",
         "camera": "CLOSE-UP on {A}, slow push-in",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
         },
-        "action": "{A} tilts the open fan beside her face, a small smile behind it. Behind her, bells begin to swing on every side.",
+        "action": "{A} tilts the open fan beside her face, a small smile behind it. Behind her, bells begin to swing.",
         "line": {
           "speaker": "A",
           "text": "「よく見て。」",
@@ -147,7 +147,7 @@
         "beat": "exchange",
         "strikes": 4,
         "camera": "WIDE-MEDIUM, fast half orbit",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -162,12 +162,12 @@
         "beat": "exchange",
         "strikes": 3,
         "camera": "LOW WIDE, fast tracking right",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
         },
-        "action": "{B} rolls up swinging, two wild blows of the hammer that burst two more false bells into teal glass. {A} glides through the falling pieces and slams the open fan flat into his guard, pushing him to his hands and knees.",
+        "action": "{B} rolls up swinging, two wild blows that burst two more false bells into teal glass. {A} glides through the falling pieces and slams the open fan flat into his guard, pushing him to his hands and knees.",
         "sound": "glass, glass, a flat iron slap",
         "cut_on": "{B}'s face close to the water"
       },
@@ -176,7 +176,7 @@
         "end": 15.8,
         "beat": "hold",
         "camera": "CLOSE-UP on the water, fast tilt up",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -190,7 +190,7 @@
         "end": 17.2,
         "beat": "move",
         "camera": "MEDIUM on {B}, fast tracking left",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -205,7 +205,7 @@
         "beat": "exchange",
         "strikes": 4,
         "camera": "LOW ANGLE MEDIUM TWO-SHOT, fast push-in",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -221,7 +221,7 @@
         "beat": "exchange",
         "strikes": 4,
         "camera": "OVER-THE-SHOULDER past {A}, handheld",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -236,12 +236,12 @@
         "beat": "exchange",
         "strikes": 4,
         "camera": "WIDE side view, fast tracking in",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
         },
-        "action": "They charge and meet at full speed between the bells. Fan against hammer, twice; {B}'s kick against {A}'s shin; {A}'s elbow against his forearm. Neither gives a step, and every bell in the yard shakes.",
+        "action": "They charge and meet at full speed between the bells. Fan against hammer, twice; {B}'s kick against {A}'s shin; {A}'s elbow against his forearm. Neither gives a step, and every bell shakes.",
         "sound": "four quick blows, bells humming",
         "cut_on": "the fan and hammer locking"
       },
@@ -251,7 +251,7 @@
         "beat": "exchange",
         "strikes": 3,
         "camera": "CLOSE TWO-SHOT, fast tracking right",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -265,12 +265,12 @@
         "end": 30,
         "beat": "hold",
         "camera": "MEDIUM LOW ANGLE, slow push-in on {B}'s left wrist",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
         },
-        "action": "{A} lowers her eyes and smiles. {B} breathes hard, hammer still raised in his right hand. The small brass bell on his left wrist swings and chimes. Below it, the water around his feet lies perfectly flat, like a mirror. His grin fades.",
+        "action": "{A} lowers her eyes and smiles. {B} breathes hard, hammer still raised. The small brass bell on his left wrist swings and chimes. Below it, the water around his feet lies perfectly flat, like a mirror. His grin fades.",
         "line": {
           "speaker": "B",
           "text": "「……鳴ったか？」",
@@ -286,7 +286,7 @@
         "end": 1.6,
         "beat": "hold",
         "camera": "EYE-LEVEL WIDE, fast push-in",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -301,7 +301,7 @@
         "beat": "exchange",
         "strikes": 3,
         "camera": "MEDIUM TWO-SHOT, fast tracking left",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -316,7 +316,7 @@
         "beat": "exchange",
         "strikes": 4,
         "camera": "LOW ANGLE MEDIUM, handheld push-in",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -330,12 +330,12 @@
         "end": 7,
         "beat": "move",
         "camera": "WIDE, fast crane up",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
         },
-        "action": "{B} springs backward, rings the bell behind him with his heel and drops into its amber ring. He bursts out of a bell high on the timber frame and falls toward {A}, hammer over his head.",
+        "action": "{B} springs backward, rings the bell behind him with his heel and drops into its amber ring. He bursts out of a bell high on the timber frame and falls toward {A}, hammer over his head, the towers and flag ropes behind him.",
         "sound": "two bell notes, the second one high above",
         "cut_on": "{B} dropping out of the sky"
       },
@@ -345,7 +345,7 @@
         "beat": "exchange",
         "strikes": 2,
         "camera": "HIGH ANGLE MEDIUM, whip pan left",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -360,12 +360,12 @@
         "end": 10.2,
         "beat": "hold",
         "camera": "CLOSE-UP on {A}, slow push-in",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
         },
-        "action": "{A} tilts the open fan beside her face, a small smile behind it. Behind her, bells begin to swing on every side.",
+        "action": "{A} tilts the open fan beside her face, a small smile behind it. Behind her, bells begin to swing.",
         "line": {
           "speaker": "A",
           "text": "「よく見て。」",
@@ -381,7 +381,7 @@
         "beat": "exchange",
         "strikes": 4,
         "camera": "WIDE-MEDIUM, fast half orbit",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -396,12 +396,12 @@
         "beat": "exchange",
         "strikes": 3,
         "camera": "LOW WIDE, fast tracking right",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
         },
-        "action": "{B} rolls up swinging, two wild blows of the hammer that burst two more false bells into teal glass. {A} glides through the falling pieces and slams the open fan flat into his guard, pushing him to his hands and knees.",
+        "action": "{B} rolls up swinging, two wild blows that burst two more false bells into teal glass. {A} glides through the falling pieces and slams the open fan flat into his guard, pushing him to his hands and knees.",
         "sound": "glass, glass, a flat iron slap",
         "cut_on": "{B}'s face close to the water"
       },
@@ -410,7 +410,7 @@
         "end": 15.8,
         "beat": "hold",
         "camera": "CLOSE-UP on the water, fast tilt up",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -424,7 +424,7 @@
         "end": 17.2,
         "beat": "move",
         "camera": "MEDIUM on {B}, fast tracking left",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -439,7 +439,7 @@
         "beat": "exchange",
         "strikes": 4,
         "camera": "LOW ANGLE MEDIUM TWO-SHOT, fast push-in",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -455,7 +455,7 @@
         "beat": "exchange",
         "strikes": 4,
         "camera": "OVER-THE-SHOULDER past {A}, handheld",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -469,7 +469,7 @@
         "end": 22.8,
         "beat": "move",
         "camera": "TOP-DOWN WIDE, fast crane up",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -548,7 +548,7 @@
           "A": "iron fan",
           "B": "bronze hammer"
         },
-        "action": "The amber ring spits them both out high on the timber frame. They land hard on the broad beam, {B} still gripping her sleeve, the whole yard of bells far below.",
+        "action": "The amber ring spits them both out high on the timber frame. They land hard on the broad beam, {B} still gripping her sleeve, the yard far below, the whole drowned valley and its towers around them.",
         "sound": "wood booming, wind",
         "cut_on": "their feet hitting the beam"
       },
@@ -573,7 +573,7 @@
         "beat": "exchange",
         "strikes": 3,
         "camera": "LOW ANGLE WIDE, fast crane down",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -588,12 +588,12 @@
         "beat": "exchange",
         "strikes": 4,
         "camera": "WIDE side view, fast tracking in",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
         },
-        "action": "They charge and meet at full speed between the bells. Fan against hammer, twice; {B}'s kick against {A}'s shin; {A}'s elbow against his forearm. Neither gives a step, and every bell in the yard shakes.",
+        "action": "They charge and meet at full speed between the bells. Fan against hammer, twice; {B}'s kick against {A}'s shin; {A}'s elbow against his forearm. Neither gives a step, and every bell shakes.",
         "sound": "four quick blows, bells humming",
         "cut_on": "the fan and hammer locking"
       },
@@ -603,7 +603,7 @@
         "beat": "exchange",
         "strikes": 3,
         "camera": "CLOSE TWO-SHOT, fast tracking right",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -617,12 +617,12 @@
         "end": 45,
         "beat": "hold",
         "camera": "MEDIUM LOW ANGLE, slow push-in on {B}'s left wrist",
-        "where": "thin still water, hanging bells",
+        "where": "still water, hanging bells",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
         },
-        "action": "{A} lowers her eyes and smiles. {B} breathes hard, hammer still raised in his right hand. The small brass bell on his left wrist swings and chimes. Below it, the water around his feet lies perfectly flat, like a mirror. His grin fades.",
+        "action": "{A} lowers her eyes and smiles. {B} breathes hard, hammer still raised. The small brass bell on his left wrist swings and chimes. Below it, the water around his feet lies perfectly flat, like a mirror. His grin fades.",
         "line": {
           "speaker": "B",
           "text": "「……鳴ったか？」",
@@ -633,14 +633,14 @@
       }
     ]
   },
-  "sound": "Bell notes that ring on under everything, wet footsteps, iron clacks, bursting glass. Near silence at the end",
+  "sound": "Bell notes that ring on, answered faintly by far towers, wet footsteps, iron clacks, bursting glass. Near silence at the end",
   "next_bout": {
     "title": "Karate vs Muay Thai",
     "bridge": "No tricks this time. Same problem: how do you hit someone who will not stay in front of you?"
   },
   "youtube": {
     "title": "Illusionist vs Teleporter: Who Would Win?",
-    "hook": "He can step out of any bell that rings. She can make him hear bells that are not there.",
+    "hook": "He can step out of any bell that rings. She can make him hear bells that are not there. In a drowned valley where bells are roads, only one of them is telling the truth.",
     "tags": [
       "bout of time",
       "who would win",
