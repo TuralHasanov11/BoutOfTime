@@ -288,6 +288,21 @@ class BuildPackTest(unittest.TestCase):
         self.assertIn("45s: shot 2: 'cut_on' is missing", self.errors())
         self.assertNotIn("30s:", self.errors())
 
+    def test_character_sheets_become_the_start_frame_references(self):
+        self.fight["character_sheets"] = True
+        errors, _, prompts = bp.check(self.fight, OPENART)
+        self.assertEqual(errors, [])
+        for side, fighter in zip(("left", "right"), self.fight["fighters"]):
+            self.assertIn(fighter["outfit"], prompts[f"0-character-sheet-{side}.txt"])
+        self.assertIn("Image 2 is the design reference", prompts["1-start-frame-with-pictures.txt"])
+        page = bp.render_page(self.fight, prompts, OPENART)
+        self.assertLess(page.index("First, one character sheet each"), page.index("Then the start frame"))
+
+    def test_character_sheets_are_only_for_invented_fighters(self):
+        self.fight["character_sheets"] = True
+        self.fight["fighters"][0]["origin"] = "anime"
+        self.assertIn("character_sheets: only for two invented fighters", self.errors())
+
     def test_page_escapes_text(self):
         self.fight["title"] = "<script>x</script>"
         page = bp.render_page(self.fight, bp.build_prompts(self.fight, OPENART), OPENART)

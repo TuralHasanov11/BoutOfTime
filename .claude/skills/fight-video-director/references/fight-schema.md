@@ -24,6 +24,7 @@ Refer to the fighters as `{A}` and `{B}` in `logline`, `rule`, `start_frame` and
 | `fighters[].power` | What it looks like when used, not its official name |
 | `fighters[].color` | Power color, different for each |
 | `fighters[].stand_in` | Optional, and left out by default. Only when OpenArt refused the fight or the user asks for new characters. `label`, `look`, `outfit` of a new character who can perform the same shots. Change hair, face, silhouette and costume, not just the color. Add `hidden`, `power` or `color` here only if they should differ too |
+| `character_sheets` | Optional. `true` adds a multi-angle character sheet for each fighter, made first and used as the reference for the start frame. Only when both fighters are invented (`real_world`) |
 | `props` | Every weapon or object in a hand: `{"gold sword": "description with a size"}`. A broken or changed one is a separate entry. The start frame shows what shot 1 `holds`, so leave weapons out of `outfit`. Not needed for unarmed fights |
 | `arena.place`, `arena.light`, `arena.reactive` | Where, light, how it shows force |
 | `start_frame` | Poses, distance, camera height |

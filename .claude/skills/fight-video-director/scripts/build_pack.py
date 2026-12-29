@@ -371,6 +371,8 @@ def check_gore(fight: dict) -> tuple[list[str], list[str]]:
 
 def check_cast(fight: dict) -> tuple[list[str], list[str]]:
     errors = []
+    if has_sheets(fight) and any(f["origin"] != "real_world" for f in fight["fighters"]):
+        errors.append("character_sheets: only for two invented fighters (origin real_world)")
     if fight["aspect"] not in ASPECTS:
         errors.append(f"aspect: must be one of {', '.join(sorted(ASPECTS))}")
     a, b = fight["fighters"]
@@ -547,9 +549,15 @@ def render_video(fight: dict, stand_in: bool = False, references: bool = False) 
     return fill("\n\n".join(blocks), fighters) + "\n"
 
 
+def has_sheets(fight: dict) -> bool:
+    """Invented fighters have no official art, so the pack can make a character sheet for each instead."""
+    return fight.get("character_sheets") is True
+
+
 def pictured(fight: dict) -> list[tuple[str, dict]]:
     """Fighters who get a reference picture, with their side, in upload order."""
-    return [(side, f) for side, f in zip(("left", "right"), fight["fighters"]) if f["origin"] in PICTURE_ORIGINS]
+    return [(side, f) for side, f in zip(("left", "right"), fight["fighters"])
+            if has_sheets(fight) or f["origin"] in PICTURE_ORIGINS]
 
 
 def render_picture_rules(fight: dict) -> str:
@@ -593,6 +601,20 @@ def render_character(fight: dict, key: str, stand_in: bool = False) -> str:
             "One figure only. No text, no logos.\n")
 
 
+def render_sheet(fight: dict, key: str) -> str:
+    """Several angles of one invented fighter in one picture, used as the reference for the start frame."""
+    f = fight["fighters"]["AB".index(key)]
+    return (f"Character sheet of one invented character, {f['label'].upper()}, on a plain light grey background. "
+            f"{describe(f)}\n\n"
+            "LAYOUT. One wide 16:9 sheet. Left two thirds: the same person three times at the same height, full body from head "
+            "to feet, standing relaxed: front view, side view, back view. Right third: two large head close-ups, a front view "
+            "with a calm face and a three-quarter view with a fierce face. Hands empty, open and clearly drawn. Clear space "
+            "between the views.\n\n"
+            "Every view shows the same face, hair, body, clothes and colors. Even, flat light.\n\n"
+            f"STYLE. {sentence(fight['style']['look'])} Avoid: {sentence(fight['style']['avoid'])}\n\n"
+            "No scenery, no weapons, no text, no labels, no logos.\n")
+
+
 def backup_fits(cut: dict, openart: dict) -> bool:
     return cut["duration"] <= openart["backup"]["max_seconds"]
 
@@ -606,6 +628,9 @@ def picture_prompts(fight: dict, openart: dict) -> dict[str, str]:
     files = {"1-start-frame.txt": render_start_frame(fight)}
     if pictured(fight):
         files["1-start-frame-with-pictures.txt"] = render_start_frame(fight, pictures=True)
+    if has_sheets(fight):
+        files["0-character-sheet-left.txt"] = render_sheet(fight, "A")
+        files["0-character-sheet-right.txt"] = render_sheet(fight, "B")
     if has_stand_in(fight):
         files["stand-in-1-start-frame.txt"] = render_start_frame(fight, stand_in=True)
     if any(backup_fits(cut, openart) for cut in cuts_of(fight)):
@@ -687,6 +712,22 @@ def chips(*values: str) -> str:
     return '<p class="chips">' + "".join(f"<span>{html.escape(v)}</span>" for v in values) + "</p>"
 
 
+def sheet_steps(fight: dict, prompts: dict[str, str], openart: dict, link: str, settings: str, plain: str, keep: str) -> str:
+    img = openart["image"]
+    sheets = "".join(copy_block(f"Character sheet: {f['name']}", prompts[f"0-character-sheet-{side}.txt"])
+                     for side, f in pictured(fight))
+    order = "".join(f"<li>Image {i}: the sheet of <b>{html.escape(f['name'])}</b></li>" for i, (_, f) in enumerate(pictured(fight), 1))
+    return (f"<h3>First, one character sheet each</h3><p>{link}, paste, and set the same for both:</p>"
+            + chips("Output: 16:9, 2K", "Quantity: 1", "Auto Polish: off", "Transparent Background: off") + sheets
+            + f"<p>About {2 * img['credits']} credits for the two. Check that face and clothes match in every view. "
+              "Keep both sheets: you can use them again in every later video with these characters.</p>"
+            f"<h3>Then the start frame</h3><p>{link}. Under <i>Add visual references</i>, choose History and add the sheets in this order:</p>"
+            f"<ul>{order}</ul><p>Then paste and set:</p>{settings}"
+            + copy_block("Start frame prompt, with character sheets", prompts["1-start-frame-with-pictures.txt"])
+            + keep.format(2 * img["credits_with_pictures"])
+            + f"<details><summary>Without character sheets</summary><p>The settings are the same.</p>{plain}</details>")
+
+
 def start_frame_step(fight: dict, prompts: dict[str, str], openart: dict) -> str:
     img = openart["image"]
     link = f'<a href="{img["url"]}" target="_blank" rel="noopener">Open {img["name"]} on OpenArt</a>'
@@ -696,6 +737,8 @@ def start_frame_step(fight: dict, prompts: dict[str, str], openart: dict) -> str
     fighters = pictured(fight)
     if not fighters:
         return f"<p>{link}, paste, and set:</p>{settings}{plain}{keep.format(2 * img['credits'])}"
+    if has_sheets(fight):
+        return sheet_steps(fight, prompts, openart, link, settings, plain, keep)
     order = "".join(f"<li>Image {i}: <b>{html.escape(f['name'])}</b>, in this outfit: {html.escape(sentence(f['outfit']))}</li>" for i, (_, f) in enumerate(fighters, 1))
     return (f"<p>{link}. Under <i>Add visual references</i>, upload one picture per character, in this order:</p><ul>{order}</ul>"
             "<p>Choose official art with the full body from the front, one character, a plain background and no text. JPEG, PNG or WEBP, "
@@ -774,7 +817,7 @@ def subtitles_help(cuts: list[dict]) -> str:
 
 def render_page(fight: dict, prompts: dict[str, str], openart: dict) -> str:
     v, img, cuts = openart["video"], openart["image"], cuts_of(fight)
-    pictures = 2 * img["credits_with_pictures" if pictured(fight) else "credits"]
+    pictures = 2 * img["credits_with_pictures" if pictured(fight) else "credits"] + (2 * img["credits"] if has_sheets(fight) else 0)
     names = {k: f["name"] for k, f in zip("AB", fight["fighters"])}
     logline = SLOT.sub(lambda m: names.get(m[1], m[0]), fight["logline"])
     finals = either([c["duration"] * v["final_credits_per_second"] for c in cuts], "credits")

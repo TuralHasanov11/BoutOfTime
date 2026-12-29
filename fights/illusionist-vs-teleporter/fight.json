@@ -1,0 +1,660 @@
+{
+  "title": "Illusionist vs Teleporter",
+  "aspect": "16:9",
+  "logline": "In a flooded yard of hanging bells, {B} can step out of any bell that rings, so {A} fills the yard with bells that are not there.",
+  "rule": "{B} travels only through a bell that is truly ringing. {A} makes false bells and false images that burst into teal glass when touched. A true bell shakes the water below it; a false one leaves the water still.",
+  "outcome": "The teleporter seems to win, but his own wrist bell rings without moving the water. Either the wind died, or he never left the illusion.",
+  "character_sheets": true,
+  "style": {
+    "family": "anime",
+    "medium": "2d",
+    "requested": true,
+    "look": "Hand-drawn 2D action animation for television, raw ink lines of uneven weight, sharp two-tone cel shading, flat color, painted backgrounds with visible brushwork",
+    "avoid": "3D rendering, plastic gloss, smooth gradients, photorealism, resemblance to existing characters",
+    "motion": "Smear frames on fast swings, sharp poses at the end of each swing, no floaty motion"
+  },
+  "fighters": [
+    {
+      "name": "Vesna Orrow",
+      "origin": "real_world",
+      "label": "Jade Illusionist",
+      "look": "Very tall, broad-shouldered woman of about fifty, warm olive skin, shaved head with one thin gold line painted from forehead to nape, heavy eyebrows, grey eyes, long nose, calm and upright like a stage performer",
+      "outfit": "Floor-length quilted jade-green coat, its left sleeve tight and its right sleeve huge and bell-shaped with a white checkered lining, wide black sash, loose cream trousers, black wooden clogs, three gold hoops in the left ear",
+      "voice": "low, warm alto, amused and unhurried",
+      "power": "false bells and false images of herself that look real until touched, then burst into flat teal glass",
+      "color": "teal"
+    },
+    {
+      "name": "Toma Belwick",
+      "origin": "real_world",
+      "label": "Bell Runner",
+      "look": "Short, stocky man of about twenty-five, dark brown skin, round face, broad flat nose, thick black hair in one high round bun, short beard, brown eyes, gap between the front teeth, bouncing on his toes",
+      "outfit": "Sleeveless mustard-yellow work vest patched with brown leather, thick white rope wound twice around the waist, rust-red knee-length trousers, bare calves, flat rope sandals, one small brass bell on a red cord around the left wrist",
+      "voice": "bright, husky tenor, quick breaths",
+      "power": "a ringing bell throws out an amber ring of sound; he dives into it and steps out of another bell",
+      "color": "amber"
+    }
+  ],
+  "props": {
+    "iron fan": "one black iron folding fan, as long as her forearm when closed, a half circle with a plain jade paper face when open",
+    "bronze hammer": "one short bell hammer, as long as his forearm, dark wood handle and a round bronze head the size of a fist"
+  },
+  "arena": {
+    "place": "The stone yard of an abandoned bell foundry, covered by a thin sheet of clear still water. Bronze bells as tall as a person hang close to the ground from heavy timber frames, and one great cracked bell stands out at the back right",
+    "light": "Late dusk, violet sky, low orange sun behind the frames, long reflections in the water",
+    "reactive": "circles spread on the water, bells sway and hum, dust falls"
+  },
+  "start_frame": "Eye-level wide shot. {A} stands side-on with the closed fan held low in her right hand. {B} crouches beside a hanging bell with the hammer drawn back in his right hand. Ten metres of still water between them, mirroring both",
+  "cuts": {
+    "30": [
+      {
+        "start": 0,
+        "end": 1.6,
+        "beat": "hold",
+        "camera": "EYE-LEVEL WIDE, fast push-in",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{B} is already swinging: the hammer cracks against the bell at his shoulder. The bell sways, an amber ring spreads from it, and circles race across the water below. {A} snaps her fan shut.",
+        "sound": "one deep bell note",
+        "cut_on": "the amber ring filling the frame"
+      },
+      {
+        "start": 1.6,
+        "end": 3.6,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM TWO-SHOT, fast tracking left",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{B} dives into the amber ring, vanishes, and steps out of the bell right beside {A}. He swings the hammer at her head, swings back at her ribs and kicks low. {A} blocks high and low with the closed fan and hops back over the kick.",
+        "sound": "bell note, two hard clacks",
+        "cut_on": "{A}'s feet landing in the water"
+      },
+      {
+        "start": 3.6,
+        "end": 5.8,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW ANGLE MEDIUM, handheld push-in",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{A} jabs the closed fan at his throat, sweeps it at his knees, then whips it open in a wide slash. {B} slaps the jab aside, jumps the sweep, leans back under the slash and answers with an elbow that she catches on her forearm.",
+        "sound": "iron ribs snapping open, a whoosh",
+        "cut_on": "the open fan crossing the lens"
+      },
+      {
+        "start": 5.8,
+        "end": 7,
+        "beat": "move",
+        "camera": "WIDE, fast crane up",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{B} springs backward, rings the bell behind him with his heel and drops into its amber ring. He bursts out of a bell high on the timber frame and falls toward {A}, hammer over his head.",
+        "sound": "two bell notes, the second one high above",
+        "cut_on": "{B} dropping out of the sky"
+      },
+      {
+        "start": 7,
+        "end": 9,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "HIGH ANGLE MEDIUM, whip pan left",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{B}'s hammer smashes into {A}, and she bursts into teal glass: a false image. The real {A} steps from behind the bell on the left and drives the closed fan into his side. He slides away to the right on one knee.",
+        "impact": true,
+        "sound": "glass shattering, then a thud",
+        "cut_on": "{B} skidding through the water"
+      },
+      {
+        "start": 9,
+        "end": 10.2,
+        "beat": "hold",
+        "camera": "CLOSE-UP on {A}, slow push-in",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{A} tilts the open fan beside her face, a small smile behind it. Behind her, bells begin to swing on every side.",
+        "line": {
+          "speaker": "A",
+          "text": "「よく見て。」",
+          "translation": "Look closely.",
+          "delivery": "soft, amused"
+        },
+        "sound": "many bells, near and far",
+        "cut_on": "the bells swinging"
+      },
+      {
+        "start": 10.2,
+        "end": 12.6,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "WIDE-MEDIUM, fast half orbit",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{B} runs at a swinging bell and leaps for its ring, but the bell melts into teal glass around him. {A} is waiting: a palm to the chest, a knee, two chops of the closed fan. He blocks the knee and one chop. The last throws him back to the right.",
+        "sound": "a bell note cut off, glass, three thuds",
+        "cut_on": "{B} rolling through the water"
+      },
+      {
+        "start": 12.6,
+        "end": 14.6,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW WIDE, fast tracking right",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{B} rolls up swinging, two wild blows of the hammer that burst two more false bells into teal glass. {A} glides through the falling pieces and slams the open fan flat into his guard, pushing him to his hands and knees.",
+        "sound": "glass, glass, a flat iron slap",
+        "cut_on": "{B}'s face close to the water"
+      },
+      {
+        "start": 14.6,
+        "end": 15.8,
+        "beat": "hold",
+        "camera": "CLOSE-UP on the water, fast tilt up",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "Under one swinging bell, circles spread across the water. Under the bell beside it, the water lies flat as a mirror. {B}, on his knees, sees it and grins.",
+        "sound": "everything fades but one true bell",
+        "cut_on": "{B}'s grin"
+      },
+      {
+        "start": 15.8,
+        "end": 17.2,
+        "beat": "move",
+        "camera": "MEDIUM on {B}, fast tracking left",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{B} sprints straight through one false bell, teal glass flying off his shoulders, and hurls himself at the bell whose water trembles. The hammer hits real bronze.",
+        "sound": "fast splashes, a huge clear bell note",
+        "cut_on": "the hammer meeting bronze"
+      },
+      {
+        "start": 17.2,
+        "end": 19.4,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW ANGLE MEDIUM TWO-SHOT, fast push-in",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{B} steps out of the amber ring right in front of {A}, her fan still open. He hooks it aside with the hammer, punches her guard, knees her in the body and rams her with his shoulder. She flies back into a bell on the left, which booms.",
+        "impact": true,
+        "sound": "three thuds and a deep boom",
+        "cut_on": "{A} hitting the bell"
+      },
+      {
+        "start": 19.4,
+        "end": 21.4,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "OVER-THE-SHOULDER past {A}, handheld",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{A} pushes off the bell and slashes twice with the open fan. {B} ducks one, parries one, and swings the hammer up at her chin. She turns her cheek past it and kicks him away. Both skid apart, water spraying from their heels.",
+        "sound": "two whooshes, a clack, spray",
+        "cut_on": "both of them skidding apart"
+      },
+      {
+        "start": 21.4,
+        "end": 23.4,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "WIDE side view, fast tracking in",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "They charge and meet at full speed between the bells. Fan against hammer, twice; {B}'s kick against {A}'s shin; {A}'s elbow against his forearm. Neither gives a step, and every bell in the yard shakes.",
+        "sound": "four quick blows, bells humming",
+        "cut_on": "the fan and hammer locking"
+      },
+      {
+        "start": 23.4,
+        "end": 26,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "CLOSE TWO-SHOT, fast tracking right",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{A} breaks the lock and chops at his neck, then thrusts the closed fan at his chest. {B} slips the chop, knocks the thrust wide and swings the hammer in a full circle. It stops a hand's width from her temple, touching nothing. The wind of it flattens the water.",
+        "sound": "two clacks, a rush of air, then silence",
+        "cut_on": "the hammer stopping"
+      },
+      {
+        "start": 26,
+        "end": 30,
+        "beat": "hold",
+        "camera": "MEDIUM LOW ANGLE, slow push-in on {B}'s left wrist",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{A} lowers her eyes and smiles. {B} breathes hard, hammer still raised in his right hand. The small brass bell on his left wrist swings and chimes. Below it, the water around his feet lies perfectly flat, like a mirror. His grin fades.",
+        "line": {
+          "speaker": "B",
+          "text": "「……鳴ったか？」",
+          "translation": "...Did that ring?",
+          "delivery": "a whisper, unsure"
+        },
+        "sound": "one tiny chime, then nothing"
+      }
+    ],
+    "45": [
+      {
+        "start": 0,
+        "end": 1.6,
+        "beat": "hold",
+        "camera": "EYE-LEVEL WIDE, fast push-in",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{B} is already swinging: the hammer cracks against the bell at his shoulder. The bell sways, an amber ring spreads from it, and circles race across the water below. {A} snaps her fan shut.",
+        "sound": "one deep bell note",
+        "cut_on": "the amber ring filling the frame"
+      },
+      {
+        "start": 1.6,
+        "end": 3.6,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM TWO-SHOT, fast tracking left",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{B} dives into the amber ring, vanishes, and steps out of the bell right beside {A}. He swings the hammer at her head, swings back at her ribs and kicks low. {A} blocks high and low with the closed fan and hops back over the kick.",
+        "sound": "bell note, two hard clacks",
+        "cut_on": "{A}'s feet landing in the water"
+      },
+      {
+        "start": 3.6,
+        "end": 5.8,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW ANGLE MEDIUM, handheld push-in",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{A} jabs the closed fan at his throat, sweeps it at his knees, then whips it open in a wide slash. {B} slaps the jab aside, jumps the sweep, leans back under the slash and answers with an elbow that she catches on her forearm.",
+        "sound": "iron ribs snapping open, a whoosh",
+        "cut_on": "the open fan crossing the lens"
+      },
+      {
+        "start": 5.8,
+        "end": 7,
+        "beat": "move",
+        "camera": "WIDE, fast crane up",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{B} springs backward, rings the bell behind him with his heel and drops into its amber ring. He bursts out of a bell high on the timber frame and falls toward {A}, hammer over his head.",
+        "sound": "two bell notes, the second one high above",
+        "cut_on": "{B} dropping out of the sky"
+      },
+      {
+        "start": 7,
+        "end": 9,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "HIGH ANGLE MEDIUM, whip pan left",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{B}'s hammer smashes into {A}, and she bursts into teal glass: a false image. The real {A} steps from behind the bell on the left and drives the closed fan into his side. He slides away to the right on one knee.",
+        "impact": true,
+        "sound": "glass shattering, then a thud",
+        "cut_on": "{B} skidding through the water"
+      },
+      {
+        "start": 9,
+        "end": 10.2,
+        "beat": "hold",
+        "camera": "CLOSE-UP on {A}, slow push-in",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{A} tilts the open fan beside her face, a small smile behind it. Behind her, bells begin to swing on every side.",
+        "line": {
+          "speaker": "A",
+          "text": "「よく見て。」",
+          "translation": "Look closely.",
+          "delivery": "soft, amused"
+        },
+        "sound": "many bells, near and far",
+        "cut_on": "the bells swinging"
+      },
+      {
+        "start": 10.2,
+        "end": 12.6,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "WIDE-MEDIUM, fast half orbit",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{B} runs at a swinging bell and leaps for its ring, but the bell melts into teal glass around him. {A} is waiting: a palm to the chest, a knee, two chops of the closed fan. He blocks the knee and one chop. The last throws him back to the right.",
+        "sound": "a bell note cut off, glass, three thuds",
+        "cut_on": "{B} rolling through the water"
+      },
+      {
+        "start": 12.6,
+        "end": 14.6,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW WIDE, fast tracking right",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{B} rolls up swinging, two wild blows of the hammer that burst two more false bells into teal glass. {A} glides through the falling pieces and slams the open fan flat into his guard, pushing him to his hands and knees.",
+        "sound": "glass, glass, a flat iron slap",
+        "cut_on": "{B}'s face close to the water"
+      },
+      {
+        "start": 14.6,
+        "end": 15.8,
+        "beat": "hold",
+        "camera": "CLOSE-UP on the water, fast tilt up",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "Under one swinging bell, circles spread across the water. Under the bell beside it, the water lies flat as a mirror. {B}, on his knees, sees it and grins.",
+        "sound": "everything fades but one true bell",
+        "cut_on": "{B}'s grin"
+      },
+      {
+        "start": 15.8,
+        "end": 17.2,
+        "beat": "move",
+        "camera": "MEDIUM on {B}, fast tracking left",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{B} sprints straight through one false bell, teal glass flying off his shoulders, and hurls himself at the bell whose water trembles. The hammer hits real bronze.",
+        "sound": "fast splashes, a huge clear bell note",
+        "cut_on": "the hammer meeting bronze"
+      },
+      {
+        "start": 17.2,
+        "end": 19.4,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW ANGLE MEDIUM TWO-SHOT, fast push-in",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{B} steps out of the amber ring right in front of {A}, her fan still open. He hooks it aside with the hammer, punches her guard, knees her in the body and rams her with his shoulder. She flies back into a bell on the left, which booms.",
+        "impact": true,
+        "sound": "three thuds and a deep boom",
+        "cut_on": "{A} hitting the bell"
+      },
+      {
+        "start": 19.4,
+        "end": 21.4,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "OVER-THE-SHOULDER past {A}, handheld",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{A} pushes off the bell and slashes twice with the open fan. {B} ducks one, parries one, and swings the hammer up at her chin. She turns her cheek past it and kicks him away. Both skid apart, water spraying from their heels.",
+        "sound": "two whooshes, a clack, spray",
+        "cut_on": "both of them skidding apart"
+      },
+      {
+        "start": 21.4,
+        "end": 22.8,
+        "beat": "move",
+        "camera": "TOP-DOWN WIDE, fast crane up",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{A} leaps and slams the open fan flat on the water. A wave of ripples rolls across the whole yard, and now the water trembles under every bell, true or false. {B} spins, looking from one to the next.",
+        "sound": "a huge flat slap, dozens of bells",
+        "cut_on": "the ripples reaching {B}"
+      },
+      {
+        "start": 22.8,
+        "end": 25.2,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM, handheld tracking right",
+        "where": "foot of the great cracked bell, thin water",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{B} jumps for the nearest bell and it breaks into teal glass. {A} is behind it: a chop to his shoulder, a thrust, a spinning kick, a slash. He blocks two, stumbles from the others, and is driven back against the great cracked bell on the right.",
+        "sound": "glass, four blows, a low groan of bronze",
+        "cut_on": "{B}'s back hitting the bronze"
+      },
+      {
+        "start": 25.2,
+        "end": 27.2,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW ANGLE WIDE, whip pan right",
+        "where": "foot of the great cracked bell, thin water",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{A} strikes high, low and high with the closed fan. {B} parries the first, takes the second on his thigh and ducks the third, which bangs on the great bell above his head.",
+        "sound": "two clacks and a giant bell note",
+        "cut_on": "the fan striking the great bell"
+      },
+      {
+        "start": 27.2,
+        "end": 28.4,
+        "beat": "hold",
+        "camera": "CLOSE-UP on {B}, locked",
+        "where": "foot of the great cracked bell, thin water",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{B} shuts his eyes and presses his left palm flat on the great bell. The bronze shivers under his fingers. His shoulders drop.",
+        "sound": "the note becomes a hum, like a heartbeat",
+        "cut_on": "his fingers feeling the bronze shiver"
+      },
+      {
+        "start": 28.4,
+        "end": 30.6,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM TWO-SHOT, fast push-in",
+        "where": "foot of the great cracked bell, thin water",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "Eyes still shut, {B} leans away from a slash, grabs {A}'s wide sleeve with his left hand, shoulders her in the chest and swings the hammer back into the great bell. A giant amber ring opens around both of them.",
+        "impact": true,
+        "sound": "a whoosh, a thud, an enormous bell note",
+        "cut_on": "the amber ring closing over them"
+      },
+      {
+        "start": 30.6,
+        "end": 32,
+        "beat": "move",
+        "camera": "EXTREME WIDE, fast crane up",
+        "where": "broad timber beam above the yard",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "The amber ring spits them both out high on the timber frame. They land hard on the broad beam, {B} still gripping her sleeve, the whole yard of bells far below.",
+        "sound": "wood booming, wind",
+        "cut_on": "their feet hitting the beam"
+      },
+      {
+        "start": 32,
+        "end": 34.2,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "CLOSE TWO-SHOT, handheld",
+        "where": "broad timber beam above the yard",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "Too close for tricks. {A} elbows him, {B} answers with a headbutt to her guard, she drives a knee, he hammers the handle into her forearm. They shove along the beam, chest to chest.",
+        "sound": "short heavy thuds, creaking wood",
+        "cut_on": "{A} hooking his leg"
+      },
+      {
+        "start": 34.2,
+        "end": 36.4,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW ANGLE WIDE, fast crane down",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{A} hooks his leg and throws him, and he drags her over the edge. Falling, they trade a punch and a kick, push apart and crash down on their feet, {A} left, {B} right, already running at each other.",
+        "sound": "rushing air, two great splashes",
+        "cut_on": "both of them starting to run"
+      },
+      {
+        "start": 36.4,
+        "end": 38.4,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "WIDE side view, fast tracking in",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "They charge and meet at full speed between the bells. Fan against hammer, twice; {B}'s kick against {A}'s shin; {A}'s elbow against his forearm. Neither gives a step, and every bell in the yard shakes.",
+        "sound": "four quick blows, bells humming",
+        "cut_on": "the fan and hammer locking"
+      },
+      {
+        "start": 38.4,
+        "end": 41,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "CLOSE TWO-SHOT, fast tracking right",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{A} breaks the lock and chops at his neck, then thrusts the closed fan at his chest. {B} slips the chop, knocks the thrust wide and swings the hammer in a full circle. It stops a hand's width from her temple, touching nothing. The wind of it flattens the water.",
+        "sound": "two clacks, a rush of air, then silence",
+        "cut_on": "the hammer stopping"
+      },
+      {
+        "start": 41,
+        "end": 45,
+        "beat": "hold",
+        "camera": "MEDIUM LOW ANGLE, slow push-in on {B}'s left wrist",
+        "where": "thin still water, hanging bells",
+        "holds": {
+          "A": "iron fan",
+          "B": "bronze hammer"
+        },
+        "action": "{A} lowers her eyes and smiles. {B} breathes hard, hammer still raised in his right hand. The small brass bell on his left wrist swings and chimes. Below it, the water around his feet lies perfectly flat, like a mirror. His grin fades.",
+        "line": {
+          "speaker": "B",
+          "text": "「……鳴ったか？」",
+          "translation": "...Did that ring?",
+          "delivery": "a whisper, unsure"
+        },
+        "sound": "one tiny chime, then nothing"
+      }
+    ]
+  },
+  "sound": "Bell notes that ring on under everything, wet footsteps, iron clacks, bursting glass. Near silence at the end",
+  "next_bout": {
+    "title": "Karate vs Muay Thai",
+    "bridge": "No tricks this time. Same problem: how do you hit someone who will not stay in front of you?"
+  },
+  "youtube": {
+    "title": "Illusionist vs Teleporter: Who Would Win?",
+    "hook": "He can step out of any bell that rings. She can make him hear bells that are not there.",
+    "tags": [
+      "bout of time",
+      "who would win",
+      "illusionist vs teleporter",
+      "illusion vs teleportation",
+      "teleporter fight",
+      "illusion powers",
+      "anime fight",
+      "original anime",
+      "original characters",
+      "AI animation",
+      "AI fight"
+    ],
+    "thumbnail": "The two faces in close-up, teal glass on the left and an amber ring on the right, one bell between them with still water below. Text: REAL OR NOT?",
+    "pinned_comment": "Look at the water in the last shot. Did he win, or is he still inside her illusion?"
+  }
+}

@@ -28,7 +28,7 @@ Your hands-on time is about two minutes. OpenArt's own rendering comes on top of
 This picture is the first moment of the video. It decides how both fighters look.
 
 1. Open the first link in the pack. Check that the model says **Nano Banana 3**.
-2. **Anime, cartoon, comic and game characters:** under **Add visual references**, upload one picture per character, left fighter first. **Invented fighters**, such as karate vs Muay Thai: skip this.
+2. **Anime, cartoon, comic and game characters:** under **Add visual references**, upload one picture per character, left fighter first. **Invented fighters**, such as karate vs Muay Thai: skip this. If the pack has **character sheets**, make those two pictures first and add them here from History.
 3. Copy the start frame prompt and paste it.
 4. Set Output to **16:9** and **2K**, quantity **2**. Leave Auto Polish and Transparent Background off.
 5. Press Generate. Keep the picture with clean hands, both full bodies and space between the fighters.
@@ -128,6 +128,7 @@ The pack puts the next bout in the description and pinned comment, and tells you
 | `fight-pack.html` | The page you use. Everything below is on it |
 | `prompts/1-start-frame.txt` | The start frame prompt, for both lengths |
 | `prompts/2-video-30s.txt`, `prompts/2-video-45s.txt` | The video prompt for each length. Use one |
+| `prompts/0-character-sheet-left.txt`, `-right.txt` | Only for invented fighters, when asked for: several angles of each one, used as references for the start frame |
 | `prompts/1-start-frame-with-pictures.txt` | The start frame prompt to use when you upload character pictures |
 | `prompts/stand-in-...` | Only if you asked for it: the same fight with newly invented characters |
 | `prompts/backup-model-...` | The Kling 4.0 version. That model stops at 30 seconds, so there is no 45 second backup |
