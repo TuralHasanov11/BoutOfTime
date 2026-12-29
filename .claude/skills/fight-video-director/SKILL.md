@@ -21,7 +21,7 @@ Two fighters are enough. Do not interview the user. Use these defaults and say w
 | Shape | 16:9 | They say Shorts, Reels or TikTok: 9:16 |
 | Look | Follows the fighters: anime fights look like anime, cartoon fights like cartoons, real-world fighters look realistic. Mixed matchups and exceptions are in "Looks" in `references/directing.md` | They name a look |
 | Speech | Anime: 2 or 3 short Japanese lines. Others: English, or none | They ask |
-| Winner | You decide, with an ending people will argue about | They name a winner |
+| Winner | You pick one clear winner, by one clever moment, close enough to argue about | They name a winner, or ask for a draw, an open ending or a rematch |
 
 Ask one question only when the matchup itself is unclear, for example a name shared by two characters.
 
@@ -47,8 +47,9 @@ Before any shots, write:
 1. **The rule**: the one thing that makes this pairing interesting, built from how the two powers clash.
 2. **The logline**: the whole fight in one sentence. If you cannot, change the rule.
 3. **The turn**: the moment the losing side finds a way to shut the other's power down.
-4. **The ending**: a quiet image that starts an argument in the comments.
-5. **The world**: the exact place and moment. Famous characters fight in a real location from one of their stories, described the way the source describes it (the books first, where there are books). Real fighters get a real place and period. Search for it and open the pages every time, even when you think you know it, because the details and the date are what fans check. See "World" in `references/directing.md`.
+4. **The ending**: a quiet image that shows who won. Viewers came to find out, and a close win still starts an argument in the comments. Record the result in `winner` and `outcome`: the page shows it to the user as a private note, so say plainly who wins and why. Keep the result out of the title, thumbnail, description and pinned comment, so nobody learns it before watching.
+5. **The question**: `ask`, the announcer's closing words asking viewers which matchup they want next. Every video has one, in every length.
+6. **The world**: the exact place and moment. Famous characters fight in a real location from one of their stories, described the way the source describes it (the books first, where there are books). Real fighters get a real place and period. Search for it and open the pages every time, even when you think you know it, because the details and the date are what fans check. See "World" in `references/directing.md`.
 
 ### 4. Write fight.json
 

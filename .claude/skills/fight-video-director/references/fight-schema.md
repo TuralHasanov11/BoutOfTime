@@ -8,7 +8,8 @@ Refer to the fighters as `{A}` and `{B}` in `logline`, `rule`, `start_frame` and
 | `aspect` | `16:9` or `9:16` |
 | `logline` | The fight in one sentence |
 | `rule` | How the two abilities clash, in one or two sentences |
-| `outcome` | Who wins and why it is debatable. For you, not printed |
+| `winner` | `A` or `B`. `draw` and `open` (the last image leaves it undecided) are only for when the user asks for one or plans a rematch, and give a warning. It must match what the last shot shows, in every cut |
+| `outcome` | One to three plain sentences: how the fight ends, why that is the result, and what fans of the loser can argue. `{A}` and `{B}` become names. Printed with `winner` as a private note at the top of the pack, never in the prompts or YouTube text |
 | `style.family` | `anime`, `cartoon`, `comic`, `game`, `stylized` or `realistic`. Follows from the fighters, see "Looks" in directing.md |
 | `style.medium` | `2d`, `3d` or `live_action`. Anime and comic are 2d, game is 3d, cartoon and stylized are either, realistic is live_action |
 | `style.requested` | Optional. `true` only when the user asked for a look that differs from the table |
@@ -36,6 +37,7 @@ Refer to the fighters as `{A}` and `{B}` in `logline`, `rule`, `start_frame` and
 | `world.liberties` | Optional. What you made up or could not confirm. Shown on the page |
 | `world.requested` | Optional. `true` only when the user asked for a place outside the franchise |
 | `cuts` | One shot list per length: `{"30": [shots], "45": [shots]}`. The key is the length in whole seconds, 3 to 45. Write both unless the user asked for one length. Everything outside `cuts` is shared, so it must be true for both |
+| `ask` | The closing question to viewers, spoken by an off-screen announcer over the last shot of every cut: `Which two warriors should meet next?` Up to 9 words, in English unless the user asks. No names |
 | `sound` | The sound bed and key effects. "No music" is added for you |
 | `next_bout` | `title` of an original fight, and a one-line `bridge` to it. Required unless both fighters are `real_world`. See audience.md |
 | `youtube` | `title` (up to 100 characters), `hook` (one sentence), `tags` (list), `thumbnail`, `pinned_comment` |
@@ -74,6 +76,7 @@ If there are stand-ins, they use the same shots, so do not mention clothing or h
 - At least 0.7 strikes a second over the whole video, at most 2.5 a second in one shot.
 - Every camera names a framing, and no two shots in a row share a camera.
 - At most 4 impact frames, only in 2D. At most 4 spoken lines. Speech stays under 2.6 words, or 7 Japanese characters, per second.
+- `ask` is a question and fits in the last shot, after any line spoken there.
 - The look matches the matchup, unless `style.requested` is true.
 - Realistic only when both fighters are `real_world`.
 - A famous matchup names its next bout.

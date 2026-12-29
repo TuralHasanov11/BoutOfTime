@@ -3,7 +3,8 @@
   "aspect": "9:16",
   "logline": "On a sea causeway under a giant cloud, {A} loses half his sword to {B}'s unbreakable pale blade, and finds the broken half is short enough to win with.",
   "rule": "{B}'s pale greatsword owns the distance and in the end breaks any steel, so {A} lives by being too quick to meet. When his sword snaps, what is left is short enough to work inside the long blade's reach.",
-  "outcome": "{B} by a hair, and arguable. Dawn rests on Jaime's shoulder exactly as it did when Dayne knighted him, but Jaime's broken blade is already under Dayne's chin. Jaime is the quicker of the two and still in his prime with both hands; Dayne has the better sword, the longer reach and the cooler head.",
+  "winner": "B",
+  "outcome": "By a hair, and arguable. Dawn rests on Jaime's shoulder exactly as it did when Dayne knighted him, but Jaime's broken blade is already under Dayne's chin. Jaime is the quicker of the two and still in his prime with both hands; Dayne has the better sword, the longer reach and the cooler head.",
   "style": {
     "family": "anime",
     "medium": "2d",
@@ -125,6 +126,7 @@
       {"start": 41.8, "end": 45, "beat": "hold", "camera": "MEDIUM TWO-SHOT, slow pull-back", "where": "open shallows, cloud and pale castle behind", "holds": {"A": "broken gold sword", "B": "pale greatsword"}, "action": "{A} kneels on the left, {B} leans over him on the right. The flat of the pale greatsword lies on {A}'s right shoulder like a knighting. {A}'s raised right fist holds the broken gold sword just under {B}'s chin, touching nothing. {B} glances down at it. {A} half-smiles. Both grips stay firm and in view.", "line": {"speaker": "B", "text": "Rise, ser.", "delivery": "soft, almost fond"}, "sound": "light drops on water, wind, almost nothing"}
     ]
   },
+  "ask": "Who crosses swords next? Tell us.",
   "sound": "Sea wind, splashing steps, creaking plate, ringing steel; the pale greatsword has a clear bell-like note",
   "next_bout": {
     "title": "Landsknecht vs Rapier Duelist",

@@ -3,7 +3,8 @@
   "aspect": "16:9",
   "logline": "{A} can step in, strike and be gone before anyone answers, and {B} only needs him to be late once.",
   "rule": "{A} owns the long step: one straight strike in, one step out. {B} owns everything closer than an arm's length. Whoever chooses the distance wins the exchange.",
-  "outcome": "Even. The chalk tally on the post is level before the fight, and the winner gives a point back.",
+  "winner": "draw",
+  "outcome": "Both last strikes stop a finger away at the same instant. The {B} chalks a point for himself, then gives the {A} one too, so the tally stays level. Fans can argue whether he was being polite or really lost that one.",
   "style": {
     "family": "realistic",
     "medium": "live_action",
@@ -83,6 +84,7 @@
       {"start": 26.4, "end": 30, "beat": "hold", "camera": "MEDIUM WIDE on the wooden post, slow pull-back", "where": "beside the wooden post, river temple across the water in the rain", "action": "{B} chalks one stroke on his own row, looks at it, then chalks one on {A}'s row too. {A}, an arm's length away, bows. The right half of the frame is open rain.", "sound": "chalk on wood, twice, then rain"}
     ]
   },
+  "ask": "Whose style should step in next? Tell us.",
   "sound": "Monsoon rain on a tin roof, bare feet on hollow boards, breath, dull heavy contact. True silence when the strikes stop",
   "next_bout": {
     "title": "Samurai vs Janissary",

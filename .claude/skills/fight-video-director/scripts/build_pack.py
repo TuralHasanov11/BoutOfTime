@@ -56,6 +56,9 @@ MAX_WHERE = 110                # characters; it is repeated in every shot
 EMPTY = "empty hands"
 END_SCREEN_MIN = 25  # seconds; YouTube's minimum length
 MAX_LINES = 4
+WORDS_PER_SECOND, CJK_PER_SECOND = 2.6, 7
+MAX_ASK_WORDS = 9
+WINNERS = ("A", "B", "draw", "open")
 # Characters for up to 30 seconds; a longer cut may use more in proportion. A 13,000 character prompt for
 # 45 seconds was followed cut for cut.
 LONG_PROMPT = 13000
@@ -73,6 +76,8 @@ SLOT = re.compile(r"\{([^{}]*)\}")
 CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
 NAME_STOPWORDS = {"the", "and", "von", "van", "der", "del", "king", "queen",
                   "lord", "sir", "god", "captain", "man", "woman", "boy", "girl"}
+
+NEXT_VOTE = "Which matchup should we make next? Name two fighters below and like the ones you want to see."
 
 DISCLOSURE = (
     "Bout of Time uses AI to stage the fights fans argue about: real legends, anime heroes, "
@@ -105,11 +110,13 @@ def check_shape(fight: dict) -> list[str]:
         return ["fight.json must hold one object"]
     errors = required(fight, {
         "title": str, "aspect": str, "logline": str, "rule": str,
-        "outcome": str, "style": dict, "fighters": list, "world": dict, "arena": dict, "start_frame": str,
+        "winner": str, "outcome": str, "style": dict, "fighters": list, "world": dict, "ask": str, "arena": dict, "start_frame": str,
         "cuts": dict, "sound": str, "youtube": dict,
     }, "fight")
     if errors:
         return errors
+    if fight["winner"] not in WINNERS:
+        errors.append(f"winner: must be one of {', '.join(WINNERS)}")
     errors += required(fight["style"], {"family": str, "medium": str, "look": str, "avoid": str}, "style")
     errors += check_world_shape(fight["world"])
     errors += required(fight["arena"], {"place": str, "light": str, "reactive": str}, "arena")
@@ -338,6 +345,24 @@ def check_action(fight: dict) -> tuple[list[str], list[str]]:
     return errors, []
 
 
+def speech_seconds(text: str) -> float:
+    cjk = len(CJK.findall(text))
+    return cjk / CJK_PER_SECOND if cjk else len(text.split()) / WORDS_PER_SECOND
+
+
+def check_ask(fight: dict) -> tuple[list[str], list[str]]:
+    """Every video ends by asking viewers for the next matchup. The words must fit after any last line."""
+    errors, last = [], fight["shots"][-1]
+    if "?" not in fight["ask"]:
+        errors.append("ask: must be a question that invites viewers to name the next matchup")
+    if len(fight["ask"].split()) > MAX_ASK_WORDS:
+        errors.append(f"ask: over {MAX_ASK_WORDS} words; keep it short enough to land")
+    needed = speech_seconds(fight["ask"]) + (speech_seconds(last["line"]["text"]) if last.get("line") else 0)
+    if needed > last["end"] - last["start"] + EPS:
+        errors.append(f"ask: the last shot needs {needed:.1f}s for its speech; make it longer or the words fewer")
+    return errors, []
+
+
 def check_dialogue(fight: dict) -> tuple[list[str], list[str]]:
     errors, warnings = [], []
     spoken = [(i, s) for i, s in enumerate(fight["shots"], 1) if s.get("line")]
@@ -461,6 +486,13 @@ def check_prompts(fight: dict, prompts: dict[str, str], openart: dict) -> tuple[
     return errors, warnings
 
 
+def check_winner(fight: dict) -> tuple[list[str], list[str]]:
+    """People click a versus video to see who wins, so a fight without a winner has to be a deliberate choice."""
+    if fight["winner"] in "AB":
+        return [], []
+    return [], [f"winner: '{fight['winner']}' gives viewers no result; keep it only if the user asked for it or plans a rematch"]
+
+
 def check_youtube(fight: dict) -> tuple[list[str], list[str]]:
     errors = []
     famous = any(f["origin"] != "real_world" for f in fight["fighters"])
@@ -553,6 +585,10 @@ def render_world(fight: dict, video: bool = False, brief: bool = False) -> str:
     return " ".join(parts)
 
 
+def render_ask(fight: dict) -> str:
+    return (f" Last, over the same picture, ANNOUNCER (off screen, warm, clear): \"{fight['ask']}\" No mouth moves.")
+
+
 def render_props(cut: dict) -> str:
     """Each prop once, in fixed words. One that appears later says so, or the model shows it too early."""
     lines = []
@@ -613,12 +649,13 @@ def render_video(fight: dict, stand_in: bool = False, references: bool = False) 
                       "then straight back to full color. Use it only where a shot asks for it.")
     blocks.append("\n".join(
         render_shot(i, s, fighters, before if references else None)
-        for i, (before, s) in enumerate(zip([{}, *fight["shots"]], fight["shots"]), 1)))
+        for i, (before, s) in enumerate(zip([{}, *fight["shots"]], fight["shots"]), 1)) + render_ask(fight))
     if any(s.get("line") for s in fight["shots"]):
         blocks.append("TALK. Only the lines written above, each spoken once by the named speaker, one voice at a time. "
                       "Mouths move only on those lines.")
     else:
-        blocks.append("TALK. No speech. Only breaths and effort sounds.")
+        blocks.append("TALK. The fighters never speak, only breaths and effort sounds. The announcer's closing question is the only "
+                      "speech, said once.")
     blocks.append("SOUND. " + sentence(fight["sound"]) + " No music.")
     blocks.append("NEVER. No on-screen text, subtitles, logos or watermarks. No extra people joining the fight. "
                   "No change of clothes, hair or side without a visible move. No glowing eyes. No weapon passing through a face or body. No injuries shown. Outside HOLD shots, no idle "
@@ -725,7 +762,7 @@ def youtube_fields(fight: dict) -> dict[str, str]:
         "#WhoWouldWin #Versus #BoutOfTime",
     ))
     return {"Title": yt["title"], "Description": description, "Tags": ", ".join(yt["tags"]),
-            "Thumbnail idea": yt["thumbnail"], "Pinned comment": "\n\n".join((yt["pinned_comment"], *next_line))}
+            "Thumbnail idea": yt["thumbnail"], "Pinned comment": "\n\n".join((yt["pinned_comment"], *next_line, NEXT_VOTE))}
 
 
 def render_youtube(fight: dict) -> str:
@@ -735,7 +772,8 @@ def render_youtube(fight: dict) -> str:
 def render_subtitles(fight: dict) -> str:
     rows = [f"{clock(s['start'])}s  {s['line'].get('translation') or s['line']['text']}"
             for s in fight["shots"] if s.get("line")]
-    return "\n".join(rows) + "\n" if rows else ""
+    rows.append(f"{clock(round(fight['shots'][-1]['end'] - speech_seconds(fight['ask']), 1))}s  {fight['ask']}")
+    return "\n".join(rows) + "\n"
 
 
 # -------------------------------------------------------------------- page
@@ -802,6 +840,7 @@ def video_block(cut: dict, prompts: dict[str, str], openart: dict) -> str:
 
 def review_list(fight: dict, cuts: list[dict]) -> list[str]:
     drawn = fight["style"]["medium"] == "2d"
+    names = {k: f["name"] for k, f in zip("AB", fight["fighters"])}
     impacts = [f"{', '.join(str(i) for i, s in enumerate(cut['shots'], 1) if s.get('impact'))} at {cut['duration']} seconds"
                for cut in cuts if has_impacts(cut)]
     return [
@@ -814,7 +853,8 @@ def review_list(fight: dict, cuts: list[dict]) -> list[str]:
         *(["Weapons stay in the right hand, keep their length, and what breaks stays broken."] if fight.get("props") else []),
         f"The world is right and stays put: {', '.join(fight['world']['landmarks'])}.",
         "Hands are clean, nobody extra walks in, and no writing appears.",
-        "The ending is quiet and the last beat lands.",
+        *([f"The last shot makes it clear that {names[fight['winner']]} won."] if fight["winner"] in names else []),
+        "The ending is quiet, then the announcer asks for the next matchup, clearly and once.",
         *(["Each line is said once, by the correct speaker."] if any(s.get("line") for c in cuts for s in c["shots"]) else []),
     ]
 
@@ -853,6 +893,15 @@ def subtitles_help(cuts: list[dict]) -> str:
             + blocks)
 
 
+def winner_note(fight: dict) -> str:
+    """For the person making the video. Never goes into the prompts or the YouTube text."""
+    names = {k: f["name"] for k, f in zip("AB", fight["fighters"])}
+    result = {**names, "draw": "Nobody, it is a draw", "open": "Left open on purpose"}[fight["winner"]]
+    why = SLOT.sub(lambda m: names.get(m[1], m[0]), fight["outcome"])
+    return (f'<aside><h2>Who wins at the end: {html.escape(result)}</h2><p>{html.escape(why)}</p>'
+            "<p><small>This note is only for you. It is not in the video prompts or the YouTube text.</small></p></aside>")
+
+
 def world_help(fight: dict) -> str:
     """What is true to the source and what is ours, so comments can be answered."""
     world = fight["world"]
@@ -875,6 +924,7 @@ def render_page(fight: dict, prompts: dict[str, str], openart: dict) -> str:
 <header><p class="brand">Bout of Time</p><h1>{html.escape(fight['title'])}</h1><p>{html.escape(logline)}</p>
 {chips(either([c['duration'] for c in cuts], 'seconds'), fight['aspect'], either([len(c['shots']) for c in cuts], 'shots'), either([count_strikes(c) for c in cuts], 'strikes'), 'Draft about ' + either([c['duration'] * v['draft_credits_per_second'] + pictures for c in cuts], 'credits'))}</header>
 <main>
+{winner_note(fight)}
 <section><h2><b>1</b> Make the start frame</h2>
 {start_frame_step(fight, prompts, openart)}</section>
 <section><h2><b>2</b> Make the draft video</h2>
@@ -898,10 +948,10 @@ def check(fight: dict, openart: dict) -> tuple[list[str], list[str], dict[str, s
     shape = check_shape(fight)
     if shape:
         return shape, [], {}
-    results = [check_lengths(fight), check_style(fight), check_cast(fight), check_world(fight), check_youtube(fight),
+    results = [check_lengths(fight), check_style(fight), check_cast(fight), check_world(fight), check_winner(fight), check_youtube(fight),
                check_prompts(fight, picture_prompts(fight, openart), openart)]
     for cut in cuts_of(fight):
-        found = [check_timing(cut, openart), check_shots(cut), check_action(cut), check_continuity(cut), check_world_use(cut), check_dialogue(cut), check_gore(cut),
+        found = [check_timing(cut, openart), check_shots(cut), check_action(cut), check_continuity(cut), check_world_use(cut), check_dialogue(cut), check_ask(cut), check_gore(cut),
                  check_prompts(cut, video_prompts(cut, openart), openart)]
         results += [tuple([f"{cut['duration']}s: {message}" for message in kind] for kind in result) for result in found]
     return [e for r in results for e in r[0]], [w for r in results for w in r[1]], build_prompts(fight, openart)
