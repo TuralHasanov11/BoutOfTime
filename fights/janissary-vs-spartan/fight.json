@@ -1,0 +1,786 @@
+{
+  "title": "Janissary vs Spartan",
+  "aspect": "16:9",
+  "logline": "{A} charges a gun he has never seen, and {B} loses it unfired and fights to get back to it.",
+  "rule": "{A} is deadlier with every step closer. {B} needs distance, for his long sabre and for the one loaded shot waiting on the boulder.",
+  "outcome": "Unresolved on purpose. Sword at the throat, musket at the chest, and the match cord may have just gone out in the steam. If it still burns, the Janissary wins; if not, the Spartan does.",
+  "style": {
+    "family": "realistic",
+    "medium": "live_action",
+    "look": "Photorealistic period war film on 35mm, cold dawn light, real wool, scratched bronze, wet skin",
+    "avoid": "video game look, plastic skin, weightless weapons, extra soldiers",
+    "motion": "Fast and heavy, real weapon weight, blows flowing into each other, cloak and coat flying"
+  },
+  "fighters": [
+    {
+      "name": "Spartan",
+      "origin": "real_world",
+      "label": "Spartan",
+      "look": "Greek man of about thirty-five, lean and hard, long dark braids below the helmet, full beard with a shaved upper lip, upright",
+      "outfit": "Closed bronze Corinthian helmet with narrow eye slits and a crimson horsehair crest, bronze breastplate over a short crimson tunic, short crimson cloak, bronze shin guards, bare feet, small scabbard high under the left arm",
+      "voice": "low, short, hollow inside the helmet",
+      "power": "walks forward behind the shield, short stabs, shield punches",
+      "color": "crimson"
+    },
+    {
+      "name": "Janissary",
+      "origin": "real_world",
+      "label": "Janissary",
+      "look": "Ottoman man of about thirty, long dark moustache, clean-shaven chin, strong nose, tall, loose shoulders",
+      "outfit": "Tall white felt cap folding back behind the neck, brass plume holder in front, long deep blue wool coat with the front hems tucked into a wide yellow sash, loose white trousers, yellow leather boots, long curved scabbard at the left hip",
+      "voice": "warm baritone, breath like a runner",
+      "power": "fast one-handed sabre cuts, always seeking distance",
+      "color": "deep blue"
+    }
+  ],
+  "props": {
+    "round shield": "domed plain bronze shield, covers him from chin to knee, strapped to the left forearm",
+    "long spear": "wooden shaft a head taller than he is, leaf-shaped iron point",
+    "short sword": "straight iron blade no longer than his forearm, plain grip",
+    "musket": "matchlock, chest-high when stood on the ground, walnut stock, glowing orange match cord",
+    "curved sabre": "one-handed kilij as long as his leg, deep curve, flared tip"
+  },
+  "world": {
+    "name": "Thermopylae, Greece",
+    "when": "480 BC, dawn",
+    "basis": "historical",
+    "landmarks": {
+      "stone wall": "far left behind the Spartan, a rough chest-high wall of stacked grey limestone across the whole pass, one gap for the road",
+      "steaming spring": "in the middle at the foot of the cliff, a shallow vivid blue pool with a chalk-white edge, thick steam rising",
+      "flat boulder": "near right at the edge of the spring, one waist-high flat-topped grey boulder",
+      "narrow sea": "far right, dark blue sea and reeds coming right up to the road"
+    },
+    "details": "white crust on the pebbles, dry thyme, a small rough stone altar with cold ash",
+    "avoid": "modern road, statues, temples, ships, tents",
+    "facts": [
+      {
+        "shows": "A steep, impassable mountain on one side, sea and swampy pools on the other, hot springs in the pass with an altar of Heracles beside them",
+        "source": "https://lexundria.com/hdt/7.176/mcly"
+      },
+      {
+        "shows": "An old Phocian wall with a gate crossed the pass. It lay mostly in ruins, and the Greeks rebuilt it to stop the Persians",
+        "source": "https://lexundria.com/hdt/7.176/mcly"
+      },
+      {
+        "shows": "The bluest water Pausanias had ever seen was at Thermopylae, in the hot baths. That is where the vivid blue pool comes from",
+        "source": "https://cts.perseids.org/read/greekLit/tlg0525/tlg001/perseus-eng2/4.35.8-4.36.7"
+      },
+      {
+        "shows": "The spring runs at about 40°C today, so men can fight in it, and it steams on cold mornings",
+        "source": "https://www.hotspringsguides.com/hot-springs/thermopylae-hot-springs-greece"
+      },
+      {
+        "shows": "The spoken line is the answer Plutarch gives to Leonidas when Xerxes demanded the Greeks' weapons",
+        "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Moralia/Sayings_of_Spartans*/main.html"
+      },
+      {
+        "shows": "Asked why Spartan blades were so short, one Spartan answered that they fight close to the enemy",
+        "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Moralia/Sayings_of_Spartans*/main.html"
+      },
+      {
+        "shows": "Spartan magistrates told every man to shave his moustache",
+        "source": "https://cts.perseids.org/read/greekLit/tlg0007/tlg051/perseus-eng1/Cleomenes.9.1-Cleomenes.9.2"
+      },
+      {
+        "shows": "Janissaries were the opposite: a moustache, but no beard. Their cap had a holder at the front",
+        "source": "https://en.wikipedia.org/wiki/Janissary"
+      },
+      {
+        "shows": "Janissary matchlocks were about 115 to 140 cm long",
+        "source": "https://en.wikipedia.org/wiki/Ottoman_matchlock_musket"
+      }
+    ],
+    "liberties": "The meeting is invented: about 2,000 years separate them. The boulder, the height of the wall and the white crust are ours. The Janissary's blue coat was chosen so he stands apart from Spartan red. Spartans may not have worn the cloak in battle. The shield is plain bronze because the famous Greek letter is only recorded later. The Spartan is a nameless soldier, not Leonidas"
+  },
+  "arena": {
+    "place": "A narrow gravel road squeezed between a towering grey limestone cliff in the background and the sea, no other people",
+    "light": "Cold blue dawn, pale gold light on the cliff top",
+    "reactive": "gravel sprays, steam curls around blades, water jumps at their ankles"
+  },
+  "start_frame": "Eye-level wide shot. {A} stands side-on in front of the stone wall with the round shield on his left arm and the long spear level in his right hand. {B} stands beside the flat boulder with the musket raised to his shoulder, its match cord glowing orange. Fifteen metres of open gravel between them, the steaming spring and the cliff visible in that gap",
+  "ask": "Which two warriors should we summon next?",
+  "cuts": {
+    "30": [
+      {
+        "start": 0,
+        "end": 1.6,
+        "beat": "hold",
+        "camera": "EYE-LEVEL WIDE, fast push-in",
+        "where": "gravel road, stone wall far left, steaming spring behind",
+        "holds": {
+          "A": [
+            "round shield",
+            "long spear"
+          ],
+          "B": "musket"
+        },
+        "action": "{A} drops his shield to chin height and is already leaning into his first step. {B} settles the musket into his shoulder, the match cord glowing orange.",
+        "sound": "wind, a hiss from the cord",
+        "cut_on": "{A}'s bare foot digging into the gravel"
+      },
+      {
+        "start": 1.6,
+        "end": 2.8,
+        "beat": "move",
+        "camera": "OVER-THE-SHOULDER past {B}, handheld",
+        "where": "gravel road, stone wall behind",
+        "holds": {
+          "A": [
+            "round shield",
+            "long spear"
+          ],
+          "B": "musket"
+        },
+        "action": "{A} sprints straight at the muzzle, low behind the shield, only his eyes above the rim. {B} swings the barrel to follow him and steps back.",
+        "sound": "bare feet pounding gravel, bronze rattling",
+        "cut_on": "the shield filling the lens"
+      },
+      {
+        "start": 2.8,
+        "end": 5,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "MEDIUM WIDE side view, fast tracking right",
+        "where": "beside the flat boulder, narrow sea far right",
+        "holds": {
+          "A": [
+            "round shield",
+            "long spear"
+          ],
+          "B": "musket"
+        },
+        "action": "{A} thrusts at the chest and {B} knocks the point aside with the barrel. The second thrust hooks under the musket and flips it out of both hands, unfired, onto the flat boulder beside them. {B} springs back and draws the curved sabre.",
+        "change": "the musket lies unfired across the flat boulder, cord still smoking; {B}'s right hand holds the curved sabre",
+        "sound": "wood cracking on wood, a clatter on stone, steel sliding free",
+        "cut_on": "the sabre clearing the scabbard"
+      },
+      {
+        "start": 5,
+        "end": 7.2,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW ANGLE MEDIUM, handheld push-in",
+        "where": "beside the flat boulder, steaming spring behind",
+        "holds": {
+          "A": [
+            "round shield",
+            "long spear"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "{B} whirls in with a rising cut and a backhand cut, both ringing off the round shield. {A} gives no ground, punches the shield into {B}'s shoulder and sends him stumbling right.",
+        "sound": "two bell-like rings of bronze, a heavy thump",
+        "cut_on": "{B} catching his balance"
+      },
+      {
+        "start": 7.2,
+        "end": 9.6,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "HIGH ANGLE WIDE, fast tracking right",
+        "where": "gravel road, narrow sea far right",
+        "holds": {
+          "A": [
+            "round shield",
+            "long spear"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "{A} marches forward behind the shield and stabs overhand three times, face, chest, face. {B} parries, ducks, parries again and chops once at the shaft, still two steps out of reach.",
+        "sound": "bare feet stamping, three sharp knocks of wood on steel",
+        "cut_on": "the spear point passing {B}'s cap"
+      },
+      {
+        "start": 9.6,
+        "end": 10.8,
+        "beat": "hold",
+        "camera": "CLOSE-UP on the flat boulder, fast push-in",
+        "where": "flat boulder, steaming spring behind",
+        "holds": {
+          "A": [
+            "round shield",
+            "long spear"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "The musket lies across the boulder with its match cord still burning, a thread of smoke rising. Steam slides over it and the ember dims, then glows again. Blurred behind, {B} glances at it.",
+        "sound": "one soft hiss, fighting muffled",
+        "cut_on": "{B}'s eyes turning to the steam"
+      },
+      {
+        "start": 10.8,
+        "end": 13,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM on {A}, handheld tracking right",
+        "where": "ankle-deep in the steaming spring",
+        "holds": {
+          "A": [
+            "round shield",
+            "long spear"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "{B} backs into the steaming spring and {A} follows him into the white. {B}'s sabre flashes out of the steam at the spear side, then at the helmet, then low at the shield. {A} swings the shield round to meet each one, each a little later.",
+        "sound": "ankles splashing, steel out of nowhere, three rings",
+        "cut_on": "the third cut sliding off the rim"
+      },
+      {
+        "start": 13,
+        "end": 15.4,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM TWO-SHOT, whip pan right",
+        "where": "ankle-deep in the steaming spring",
+        "holds": {
+          "A": [
+            "round shield",
+            "long spear"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "{B} slips past the spear point, clamps the shaft under his left arm, kicks the shield and chops at the spear hand. {A} lets go just in time and the long spear drops into the water out of sight. Shield up, he draws the short sword from under his arm.",
+        "change": "the long spear has sunk out of sight; {A} holds the round shield on his left arm and the short sword in his right hand",
+        "sound": "a boot on bronze, a splash",
+        "cut_on": "the short sword coming free"
+      },
+      {
+        "start": 15.4,
+        "end": 16.8,
+        "beat": "hold",
+        "camera": "LOW ANGLE CLOSE-UP on {A}, fast push-in",
+        "where": "ankle-deep in the steaming spring, stone wall in the haze",
+        "holds": {
+          "A": [
+            "round shield",
+            "short sword"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "{A} raises the short sword beside the rim of the shield and is already walking forward, steam curling around the helmet.",
+        "line": {
+          "speaker": "A",
+          "text": "Μολὼν λαβέ.",
+          "translation": "Come and take them.",
+          "delivery": "low and flat, muffled by bronze, in ancient Greek"
+        },
+        "sound": "near silence",
+        "cut_on": "{A} stepping past the lens"
+      },
+      {
+        "start": 16.8,
+        "end": 19.1,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM WIDE side view, fast tracking right",
+        "where": "ankle-deep in the steaming spring",
+        "holds": {
+          "A": [
+            "round shield",
+            "short sword"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "{B} pours in four flowing wrist cuts, high, low, high, side. {A} walks straight through them, turning each one on the shield, a step closer each time, until there is no room to swing.",
+        "sound": "four bright rings, quickening",
+        "cut_on": "the shield pressing into the sabre arm"
+      },
+      {
+        "start": 19.1,
+        "end": 21.2,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "CLOSE TWO-SHOT, handheld push-in",
+        "where": "ankle-deep in the steaming spring",
+        "holds": {
+          "A": [
+            "round shield",
+            "short sword"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "Chest to chest, {A} punches with the shield rim and stabs twice, short and straight. {B} jams the first stab with his forearm, twists off the second and cracks the sabre's hilt against the helmet.",
+        "sound": "a thump, two quick breaths, a dull bell note",
+        "cut_on": "the helmet snapping sideways"
+      },
+      {
+        "start": 21.2,
+        "end": 23,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "WIDE side view, fast tracking in",
+        "where": "edge of the spring, stone wall far left",
+        "holds": {
+          "A": [
+            "round shield",
+            "short sword"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "They break apart and charge again: {B} cuts high and cuts low, {A} blocks both on the shield and answers with a stab and a shield punch. {B} gives ground.",
+        "sound": "four hard impacts almost on top of each other",
+        "cut_on": "{B}'s heel hitting the boulder"
+      },
+      {
+        "start": 23,
+        "end": 25,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW ANGLE MEDIUM, fast tracking right",
+        "where": "beside the flat boulder, narrow sea far right",
+        "holds": {
+          "A": [
+            "round shield",
+            "short sword"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "{B} swings with everything he has. {A} drives the shield up into the blow and knocks the sabre out of his hand into the spring, stabs past his ear, then rams him backward over the flat boulder. {B} rolls off the far side with the musket in both hands.",
+        "change": "the curved sabre has sunk out of sight; {B} holds the musket in both hands",
+        "sound": "a huge clang, a splash, wood scraping on stone",
+        "cut_on": "{B}'s hands closing on the musket"
+      },
+      {
+        "start": 25,
+        "end": 26,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "CLOSE TWO-SHOT in profile, fast push-in",
+        "where": "beside the flat boulder, narrow sea far right",
+        "holds": {
+          "A": [
+            "round shield",
+            "short sword"
+          ],
+          "B": "musket"
+        },
+        "action": "{A} lunges and {B} whips the barrel up past the shield at the same instant. The short sword and the muzzle both stop dead, a hand's width from throat and chest.",
+        "sound": "one shared gasp, then nothing",
+        "cut_on": "the sword point stopping"
+      },
+      {
+        "start": 26,
+        "end": 30,
+        "beat": "hold",
+        "camera": "MEDIUM side view, slow push-in toward the match cord",
+        "where": "beside the flat boulder, steaming spring behind",
+        "holds": {
+          "A": [
+            "round shield",
+            "short sword"
+          ],
+          "B": "musket"
+        },
+        "action": "{A}'s fist holds the short sword a hand's width from {B}'s throat, touching nothing. {B} holds the muzzle a hand's width from {A}'s chest, finger on the firing lever. Steam rolls over the match cord and the ember fades to almost nothing. Both look down at it.",
+        "sound": "bubbling water, breathing, one faint hiss"
+      }
+    ],
+    "45": [
+      {
+        "start": 0,
+        "end": 1.6,
+        "beat": "hold",
+        "camera": "EYE-LEVEL WIDE, fast push-in",
+        "where": "gravel road, stone wall far left, steaming spring behind",
+        "holds": {
+          "A": [
+            "round shield",
+            "long spear"
+          ],
+          "B": "musket"
+        },
+        "action": "{A} drops his shield to chin height and is already leaning into his first step. {B} settles the musket into his shoulder, the match cord glowing orange.",
+        "sound": "wind, a hiss from the cord",
+        "cut_on": "{A}'s bare foot digging into the gravel"
+      },
+      {
+        "start": 1.6,
+        "end": 2.8,
+        "beat": "move",
+        "camera": "OVER-THE-SHOULDER past {B}, handheld",
+        "where": "gravel road, stone wall behind",
+        "holds": {
+          "A": [
+            "round shield",
+            "long spear"
+          ],
+          "B": "musket"
+        },
+        "action": "{A} sprints straight at the muzzle, low behind the shield, only his eyes above the rim. {B} swings the barrel to follow him and steps back.",
+        "sound": "bare feet pounding gravel, bronze rattling",
+        "cut_on": "the shield filling the lens"
+      },
+      {
+        "start": 2.8,
+        "end": 5,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "MEDIUM WIDE side view, fast tracking right",
+        "where": "beside the flat boulder, narrow sea far right",
+        "holds": {
+          "A": [
+            "round shield",
+            "long spear"
+          ],
+          "B": "musket"
+        },
+        "action": "{A} thrusts at the chest and {B} knocks the point aside with the barrel. The second thrust hooks under the musket and flips it out of both hands, unfired, onto the flat boulder beside them. {B} springs back and draws the curved sabre.",
+        "change": "the musket lies unfired across the flat boulder, cord still smoking; {B}'s right hand holds the curved sabre",
+        "sound": "wood cracking on wood, a clatter on stone, steel sliding free",
+        "cut_on": "the sabre clearing the scabbard"
+      },
+      {
+        "start": 5,
+        "end": 7.2,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW ANGLE MEDIUM, handheld push-in",
+        "where": "beside the flat boulder, steaming spring behind",
+        "holds": {
+          "A": [
+            "round shield",
+            "long spear"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "{B} whirls in with a rising cut and a backhand cut, both ringing off the round shield. {A} gives no ground, punches the shield into {B}'s shoulder and sends him stumbling right.",
+        "sound": "two bell-like rings of bronze, a heavy thump",
+        "cut_on": "{B} catching his balance"
+      },
+      {
+        "start": 7.2,
+        "end": 9.6,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "HIGH ANGLE WIDE, fast tracking right",
+        "where": "gravel road, narrow sea far right",
+        "holds": {
+          "A": [
+            "round shield",
+            "long spear"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "{A} marches forward behind the shield and stabs overhand three times, face, chest, face. {B} parries, ducks, parries again and chops once at the shaft, still two steps out of reach.",
+        "sound": "bare feet stamping, three sharp knocks of wood on steel",
+        "cut_on": "the spear point passing {B}'s cap"
+      },
+      {
+        "start": 9.6,
+        "end": 10.8,
+        "beat": "hold",
+        "camera": "CLOSE-UP on the flat boulder, fast push-in",
+        "where": "flat boulder, steaming spring behind",
+        "holds": {
+          "A": [
+            "round shield",
+            "long spear"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "The musket lies across the boulder with its match cord still burning, a thread of smoke rising. Steam slides over it and the ember dims, then glows again. Blurred behind, {B} glances at it.",
+        "sound": "one soft hiss, fighting muffled",
+        "cut_on": "{B}'s eyes turning to the steam"
+      },
+      {
+        "start": 10.8,
+        "end": 13,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM on {A}, handheld tracking right",
+        "where": "ankle-deep in the steaming spring",
+        "holds": {
+          "A": [
+            "round shield",
+            "long spear"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "{B} backs into the steaming spring and {A} follows him into the white. {B}'s sabre flashes out of the steam at the spear side, then at the helmet, then low at the shield. {A} swings the shield round to meet each one, each a little later.",
+        "sound": "ankles splashing, steel out of nowhere, three rings",
+        "cut_on": "the third cut sliding off the rim"
+      },
+      {
+        "start": 13,
+        "end": 15.4,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM TWO-SHOT, whip pan right",
+        "where": "ankle-deep in the steaming spring",
+        "holds": {
+          "A": [
+            "round shield",
+            "long spear"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "{B} slips past the spear point, clamps the shaft under his left arm, kicks the shield and chops at the spear hand. {A} lets go just in time and the long spear drops into the water out of sight. Shield up, he draws the short sword from under his arm.",
+        "change": "the long spear has sunk out of sight; {A} holds the round shield on his left arm and the short sword in his right hand",
+        "sound": "a boot on bronze, a splash",
+        "cut_on": "the short sword coming free"
+      },
+      {
+        "start": 15.4,
+        "end": 16.8,
+        "beat": "hold",
+        "camera": "LOW ANGLE CLOSE-UP on {A}, fast push-in",
+        "where": "ankle-deep in the steaming spring, stone wall in the haze",
+        "holds": {
+          "A": [
+            "round shield",
+            "short sword"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "{A} raises the short sword beside the rim of the shield and is already walking forward, steam curling around the helmet.",
+        "line": {
+          "speaker": "A",
+          "text": "Μολὼν λαβέ.",
+          "translation": "Come and take them.",
+          "delivery": "low and flat, muffled by bronze, in ancient Greek"
+        },
+        "sound": "near silence",
+        "cut_on": "{A} stepping past the lens"
+      },
+      {
+        "start": 16.8,
+        "end": 19.1,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM WIDE side view, fast tracking right",
+        "where": "ankle-deep in the steaming spring",
+        "holds": {
+          "A": [
+            "round shield",
+            "short sword"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "{B} pours in four flowing wrist cuts, high, low, high, side. {A} walks straight through them, turning each one on the shield, a step closer each time, until there is no room to swing.",
+        "sound": "four bright rings, quickening",
+        "cut_on": "the shield pressing into the sabre arm"
+      },
+      {
+        "start": 19.1,
+        "end": 21.2,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "CLOSE TWO-SHOT, handheld push-in",
+        "where": "ankle-deep in the steaming spring",
+        "holds": {
+          "A": [
+            "round shield",
+            "short sword"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "Chest to chest, {A} punches with the shield rim and stabs twice, short and straight. {B} jams the first stab with his forearm, twists off the second and cracks the sabre's hilt against the helmet.",
+        "sound": "a thump, two quick breaths, a dull bell note",
+        "cut_on": "the helmet snapping sideways"
+      },
+      {
+        "start": 21.2,
+        "end": 23.4,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM WIDE side view, fast tracking right",
+        "where": "ankle-deep in the steaming spring",
+        "holds": {
+          "A": [
+            "round shield",
+            "short sword"
+          ],
+          "B": "curved sabre"
+        },
+        "action": "{B} leaps back, hooks the curve of the sabre over the shield's rim and heaves it down, kicks {A} in the hip and kicks again at the shield. The strap slips off {A}'s arm and the round shield drops flat into the spring, gone under the steam.",
+        "change": "the round shield has sunk out of sight; {A} holds only the short sword in his right hand, left hand empty",
+        "sound": "steel scraping bronze, two thuds, one deep splash",
+        "cut_on": "the shield hitting the water"
+      },
+      {
+        "start": 23.4,
+        "end": 24.4,
+        "beat": "hold",
+        "camera": "LOW ANGLE CLOSE-UP on {A}'s bare feet, locked",
+        "where": "edge of the steaming spring",
+        "holds": {
+          "A": "short sword",
+          "B": "curved sabre"
+        },
+        "action": "For the first time in the fight, {A}'s heel slides back a step.",
+        "sound": "gravel grinding, one breath",
+        "cut_on": "the heel sliding"
+      },
+      {
+        "start": 24.4,
+        "end": 26.6,
+        "beat": "exchange",
+        "strikes": 5,
+        "camera": "HIGH ANGLE WIDE, fast tracking left",
+        "where": "gravel road, stone wall close behind {A}",
+        "holds": {
+          "A": "short sword",
+          "B": "curved sabre"
+        },
+        "action": "{B} drives {A} back along the road with five long flowing cuts, high, side, low, high, side. {A} knocks two away with the short sword, leans out of two and ducks the last, his cloak whipping round him.",
+        "sound": "steel ringing, whooshes, quick feet on gravel",
+        "cut_on": "{A}'s back reaching the wall"
+      },
+      {
+        "start": 26.6,
+        "end": 27.8,
+        "beat": "move",
+        "camera": "MEDIUM on {A}, fast tracking left",
+        "where": "foot of the stone wall",
+        "holds": {
+          "A": "short sword",
+          "B": "curved sabre"
+        },
+        "action": "{A} turns, runs two steps up the rough stones of the wall and throws himself back off it at {B}, who is charging in at full speed.",
+        "sound": "bare feet slapping stone, small stones falling",
+        "cut_on": "{A} in the air"
+      },
+      {
+        "start": 27.8,
+        "end": 30,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW ANGLE WIDE, handheld",
+        "where": "foot of the stone wall",
+        "holds": {
+          "A": "short sword",
+          "B": "curved sabre"
+        },
+        "action": "{A} crashes shoulder first into {B} and both hit the road and roll up fighting. {B} cuts at the head, and the sabre strikes sparks from the wall as {A} ducks. {A} slashes back and makes him jump.",
+        "sound": "a heavy crash, steel on stone, grit raining down",
+        "cut_on": "the sabre bouncing off the wall"
+      },
+      {
+        "start": 30,
+        "end": 32.2,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "CLOSE TWO-SHOT, handheld tracking right",
+        "where": "foot of the stone wall",
+        "holds": {
+          "A": "short sword",
+          "B": "curved sabre"
+        },
+        "action": "{A}'s empty left hand clamps on {B}'s sabre wrist. He knees him in the ribs, butts him with the bronze helmet and stabs. {B} catches the stabbing arm and drives an elbow into the helmet, the two of them wrenching each other along the wall.",
+        "sound": "a slap of skin, a thud, a bell note, grunts",
+        "cut_on": "the sabre arm forced down"
+      },
+      {
+        "start": 32.2,
+        "end": 34.2,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM LOW ANGLE, whip pan right",
+        "where": "gravel road, stone wall far left",
+        "holds": {
+          "A": "short sword",
+          "B": "curved sabre"
+        },
+        "action": "Still gripping the wrist, {A} throws {B} over his hip onto the road and stabs down once, hitting gravel. {B} kicks him off balance, springs to his feet and runs for the boulder.",
+        "sound": "a body slamming down, gravel spraying",
+        "cut_on": "{B} looking toward the boulder"
+      },
+      {
+        "start": 34.2,
+        "end": 36,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "WIDE, fast tracking right",
+        "where": "along the gravel road, narrow sea far right",
+        "holds": {
+          "A": "short sword",
+          "B": "curved sabre"
+        },
+        "action": "{A} chases him down the road. {B} slashes backward on the run, {A} beats it aside, stabs at the coat and shoves him on, neither slowing down.",
+        "sound": "running feet, one clang, hard breathing",
+        "cut_on": "{B} splashing into the spring's edge"
+      },
+      {
+        "start": 36,
+        "end": 38,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM WIDE side view, fast push-in",
+        "where": "edge of the steaming spring, beside the flat boulder",
+        "holds": {
+          "A": "short sword",
+          "B": "curved sabre"
+        },
+        "action": "{B} plants his feet and turns with a high cut and a low cut. {A} slips inside both, left hand grabbing for the wrist, and answers with a stab and a forearm to the chest, water flying off their feet.",
+        "sound": "two whooshes, two thumps, splashing",
+        "cut_on": "{B}'s heel hitting the boulder"
+      },
+      {
+        "start": 38,
+        "end": 40,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW ANGLE MEDIUM, fast tracking right",
+        "where": "beside the flat boulder, narrow sea far right",
+        "holds": {
+          "A": "short sword",
+          "B": "curved sabre"
+        },
+        "action": "{B} swings with everything he has. {A} catches the wrist in his left hand, knocks the sabre into the spring with the hilt of his sword, stabs past his ear and rams him backward over the flat boulder. {B} rolls off the far side with the musket in both hands.",
+        "change": "the curved sabre has sunk out of sight; {B} holds the musket in both hands",
+        "sound": "a crack, a splash, wood scraping on stone",
+        "cut_on": "{B}'s hands closing on the musket"
+      },
+      {
+        "start": 40,
+        "end": 41,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "CLOSE TWO-SHOT in profile, fast push-in",
+        "where": "beside the flat boulder, narrow sea far right",
+        "holds": {
+          "A": "short sword",
+          "B": "musket"
+        },
+        "action": "{A} lunges and {B} whips the barrel up at the same instant. The short sword and the muzzle both stop dead, a hand's width from throat and chest.",
+        "sound": "one shared gasp, then nothing",
+        "cut_on": "the sword point stopping"
+      },
+      {
+        "start": 41,
+        "end": 45,
+        "beat": "hold",
+        "camera": "MEDIUM side view, slow push-in toward the match cord",
+        "where": "beside the flat boulder, steaming spring behind",
+        "holds": {
+          "A": "short sword",
+          "B": "musket"
+        },
+        "action": "{A}'s fist holds the short sword a hand's width from {B}'s throat, touching nothing. {B} holds the muzzle a hand's width from {A}'s chest, finger on the firing lever. Steam rolls over the match cord and the ember fades to almost nothing. Both look down at it.",
+        "sound": "bubbling water, breathing, one faint hiss"
+      }
+    ]
+  },
+  "sound": "Bubbling spring and thin sea wind, feet on gravel, bronze ringing like a bell. Near silence for the last image",
+  "youtube": {
+    "title": "Janissary vs Spartan: Who Would Win?",
+    "hook": "The Spartan has never seen a gun. The Janissary has one shot, and he just dropped it.",
+    "tags": [
+      "bout of time",
+      "who would win",
+      "janissary vs spartan",
+      "spartan vs janissary",
+      "spartan",
+      "janissary",
+      "thermopylae",
+      "molon labe",
+      "ottoman empire",
+      "ancient greece",
+      "historical warriors",
+      "warrior vs warrior",
+      "AI fight"
+    ],
+    "thumbnail": "The Spartan's bronze helmet on the left and the musket's muzzle on the right, the match cord glowing between them, steam behind. Text: ONE SHOT",
+    "pinned_comment": "Look at the match cord in the last second. Did it go out, or does the Janissary still have his shot?"
+  }
+}
