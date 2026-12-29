@@ -120,6 +120,32 @@ class BuildPackTest(unittest.TestCase):
         self.assertIn("of the shots name a landmark", warnings)
         self.assertNotIn("45s: world", warnings)
 
+    def test_every_video_ends_with_the_question(self):
+        ask = self.fight["ask"]
+        prompts = bp.build_prompts(self.fight, OPENART)
+        for file in ("2-video-30s.txt", "2-video-45s.txt", "backup-model-3-video-30s.txt"):
+            self.assertEqual(prompts[file].count(ask), 1)
+            last = [line for line in prompts[file].splitlines() if line.startswith("SHOT ")][-1]
+            self.assertIn(ask, last)
+        self.assertNotIn(ask, prompts["1-start-frame.txt"])
+        for cut in bp.cuts_of(self.fight):
+            self.assertIn(ask, bp.render_subtitles(cut))
+        self.assertIn("Which matchup should we make next?", bp.youtube_fields(self.fight)["Pinned comment"])
+
+    def test_question_is_required_and_fits(self):
+        cases = {
+            "'ask' is missing": lambda f: f.pop("ask"),
+            "must be a question": lambda f: f.update(ask="Tell us who fights next."),
+            "over 9 words": lambda f: f.update(ask="Which two of all the great warriors should we make fight next?"),
+            "30s: ask: the last shot needs": lambda f: f["cuts"]["30"][-1].update(
+                line={"speaker": "A", "text": "I never wanted to win it this way", "delivery": "low"}),
+        }
+        for message, change in cases.items():
+            with self.subTest(message):
+                self.fight = copy.deepcopy(EXAMPLE)
+                change(self.fight)
+                self.assertIn(message, self.errors())
+
     def test_action_is_enforced(self):
         def slow(shots):
             for shot in shots:

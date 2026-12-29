@@ -48,7 +48,8 @@ Before any shots, write:
 2. **The logline**: the whole fight in one sentence. If you cannot, change the rule.
 3. **The turn**: the moment the losing side finds a way to shut the other's power down.
 4. **The ending**: a quiet image that starts an argument in the comments.
-5. **The world**: the exact place and moment. Famous characters fight in a real location from one of their stories, described the way the source describes it (the books first, where there are books). Real fighters get a real place and period. Search for it and open the pages every time, even when you think you know it, because the details and the date are what fans check. See "World" in `references/directing.md`.
+5. **The question**: `ask`, the announcer's closing words asking viewers which matchup they want next. Every video has one, in every length.
+6. **The world**: the exact place and moment. Famous characters fight in a real location from one of their stories, described the way the source describes it (the books first, where there are books). Real fighters get a real place and period. Search for it and open the pages every time, even when you think you know it, because the details and the date are what fans check. See "World" in `references/directing.md`.
 
 ### 4. Write fight.json
 

@@ -83,6 +83,7 @@
       {"start": 26.4, "end": 30, "beat": "hold", "camera": "MEDIUM WIDE on the wooden post, slow pull-back", "where": "beside the wooden post, river temple across the water in the rain", "action": "{B} chalks one stroke on his own row, looks at it, then chalks one on {A}'s row too. {A}, an arm's length away, bows. The right half of the frame is open rain.", "sound": "chalk on wood, twice, then rain"}
     ]
   },
+  "ask": "Whose style should step in next? Tell us.",
   "sound": "Monsoon rain on a tin roof, bare feet on hollow boards, breath, dull heavy contact. True silence when the strikes stop",
   "next_bout": {
     "title": "Samurai vs Janissary",

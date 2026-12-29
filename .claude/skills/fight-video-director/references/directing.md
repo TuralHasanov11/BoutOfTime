@@ -27,6 +27,8 @@ Plant the winning move early. If a clock, puddle or loose strap decides the figh
 | The turn and the peak | 35% | The shutdown, the answer, the longest exchange, the biggest hit |
 | Quiet ending | 10% | Slow, almost silent, one image worth arguing about |
 
+**The last words belong to the viewers.** Every video closes with `ask`: an off-screen announcer asks which matchup they want next. Write it in the flavor of this fight ("Whose style should step in next? Tell us."). Give the ending image a second or two of quiet first, so size the last shot for the image, any final line, and the question. It is spoken because the model cannot write clean text on screen; it also goes in the subtitles for people who watch without sound.
+
 ## Two lengths
 
 Every fight is written twice, at 30 and at 45 seconds. Write the 30 first. It must be a complete story by itself.

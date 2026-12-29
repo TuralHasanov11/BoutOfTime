@@ -109,6 +109,7 @@
       {"start": 41, "end": 45, "beat": "hold", "camera": "MEDIUM LOW ANGLE, slow pull-back", "where": "shin-deep water, sea gate in the fog", "holds": {"A": "katana", "B": ["curved sabre", "dagger"]}, "action": "{B}'s left fist holds the dagger low beside his sash, touching nothing. {A} looks down at it and the corner of his mouth lifts. Neither lowers his blade as the fog closes over them.", "sound": "surf, then almost nothing"}
     ]
   },
+  "ask": "Which two warriors should meet next?",
   "sound": "Slow surf and wind under everything, wet footsteps, creaking lacquer, ringing steel. Near silence before the final rush",
   "youtube": {
     "title": "Samurai vs Janissary: Who Would Win?",

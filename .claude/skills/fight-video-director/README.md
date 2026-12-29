@@ -61,7 +61,7 @@ If two takes each have a good half, upgrade both and cut them together. It is ch
 
 ### 4. Finish and post
 
-- Add subtitles by ear. The voice can start a second or two away from the plan.
+- Add subtitles by ear, including the closing question: many people watch without sound. The voice can start a second or two away from the plan.
 - The prompt asks for no music, so add your own track quietly under the sound effects.
 - Copy the title, description and tags from the pack, and follow the [upload checklist](../../../branding/upload-defaults.md).
 
@@ -127,6 +127,12 @@ I could not confirm the price of upgrading a draft to 1080p, because it only sho
 | `Naruto vs Luffy, Luffy wins, English lines` | Your winner and language |
 | `Same fight, but with new characters` | A version with invented fighters, for when OpenArt refuses a character |
 | `What should I make next?` | Ideas that lead viewers from famous fights to your own |
+
+## Asking viewers what to make next
+
+Every video ends with an announcer asking which matchup people want next, in words that suit the fight. You don't have to add anything. The pack also puts the question in the subtitles, the description and the pinned comment.
+
+Paste the top suggestions from your comments to Claude when you want the next fight.
 
 ## Growing your original fights
 

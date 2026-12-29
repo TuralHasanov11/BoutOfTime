@@ -125,6 +125,7 @@
       {"start": 41.8, "end": 45, "beat": "hold", "camera": "MEDIUM TWO-SHOT, slow pull-back", "where": "open shallows, cloud and pale castle behind", "holds": {"A": "broken gold sword", "B": "pale greatsword"}, "action": "{A} kneels on the left, {B} leans over him on the right. The flat of the pale greatsword lies on {A}'s right shoulder like a knighting. {A}'s raised right fist holds the broken gold sword just under {B}'s chin, touching nothing. {B} glances down at it. {A} half-smiles. Both grips stay firm and in view.", "line": {"speaker": "B", "text": "Rise, ser.", "delivery": "soft, almost fond"}, "sound": "light drops on water, wind, almost nothing"}
     ]
   },
+  "ask": "Who crosses swords next? Tell us.",
   "sound": "Sea wind, splashing steps, creaking plate, ringing steel; the pale greatsword has a clear bell-like note",
   "next_bout": {
     "title": "Landsknecht vs Rapier Duelist",
