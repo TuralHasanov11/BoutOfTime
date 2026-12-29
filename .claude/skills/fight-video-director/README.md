@@ -19,6 +19,8 @@ Every new pack has two video prompts, and both use the same start frame:
 
 You can make both. Then you pay for two drafts, but only one start frame step. Want only one length? Say so.
 
+At the top of the pack, a private note tells you **who wins at the end** and why, or says that the ending is left open. It is not in the video prompts or the YouTube text.
+
 ## Make a video
 
 Your hands-on time is about two minutes. OpenArt's own rendering comes on top of that; a 45 second Kling draft took one reviewer 4 to 6 minutes.

@@ -3,7 +3,8 @@
   "aspect": "16:9",
   "logline": "On a fogbound shore, {A} must get past one volley and a wall of short, fast cuts before the tide takes the ground between him and {B}.",
   "rule": "{B} owns the distance with one shot and the close range with a curved blade; {A} owns only the single step in between, and the rising tide keeps moving where that step is.",
-  "outcome": "Debatable. Both blades stop at the throat at the same moment, but the janissary's second hand holds a dagger the samurai has not seen.",
+  "winner": "open",
+  "outcome": "Both blades stop at the throat at the same moment, but the janissary's second hand holds a dagger the samurai has not seen.",
   "style": {
     "family": "realistic",
     "medium": "live_action",

@@ -58,6 +58,7 @@ END_SCREEN_MIN = 25  # seconds; YouTube's minimum length
 MAX_LINES = 4
 WORDS_PER_SECOND, CJK_PER_SECOND = 2.6, 7
 MAX_ASK_WORDS = 9
+WINNERS = ("A", "B", "draw", "open")
 # Characters for up to 30 seconds; a longer cut may use more in proportion. A 13,000 character prompt for
 # 45 seconds was followed cut for cut.
 LONG_PROMPT = 13000
@@ -109,11 +110,13 @@ def check_shape(fight: dict) -> list[str]:
         return ["fight.json must hold one object"]
     errors = required(fight, {
         "title": str, "aspect": str, "logline": str, "rule": str,
-        "outcome": str, "style": dict, "fighters": list, "world": dict, "ask": str, "arena": dict, "start_frame": str,
+        "winner": str, "outcome": str, "style": dict, "fighters": list, "world": dict, "ask": str, "arena": dict, "start_frame": str,
         "cuts": dict, "sound": str, "youtube": dict,
     }, "fight")
     if errors:
         return errors
+    if fight["winner"] not in WINNERS:
+        errors.append(f"winner: must be one of {', '.join(WINNERS)}")
     errors += required(fight["style"], {"family": str, "medium": str, "look": str, "avoid": str}, "style")
     errors += check_world_shape(fight["world"])
     errors += required(fight["arena"], {"place": str, "light": str, "reactive": str}, "arena")
@@ -881,6 +884,15 @@ def subtitles_help(cuts: list[dict]) -> str:
             + blocks)
 
 
+def winner_note(fight: dict) -> str:
+    """For the person making the video. Never goes into the prompts or the YouTube text."""
+    names = {k: f["name"] for k, f in zip("AB", fight["fighters"])}
+    result = {**names, "draw": "Nobody, it is a draw", "open": "Left open on purpose"}[fight["winner"]]
+    why = SLOT.sub(lambda m: names.get(m[1], m[0]), fight["outcome"])
+    return (f'<aside><h2>Who wins at the end: {html.escape(result)}</h2><p>{html.escape(why)}</p>'
+            "<p><small>This note is only for you. It is not in the video prompts or the YouTube text.</small></p></aside>")
+
+
 def world_help(fight: dict) -> str:
     """What is true to the source and what is ours, so comments can be answered."""
     world = fight["world"]
@@ -903,6 +915,7 @@ def render_page(fight: dict, prompts: dict[str, str], openart: dict) -> str:
 <header><p class="brand">Bout of Time</p><h1>{html.escape(fight['title'])}</h1><p>{html.escape(logline)}</p>
 {chips(either([c['duration'] for c in cuts], 'seconds'), fight['aspect'], either([len(c['shots']) for c in cuts], 'shots'), either([count_strikes(c) for c in cuts], 'strikes'), 'Draft about ' + either([c['duration'] * v['draft_credits_per_second'] + pictures for c in cuts], 'credits'))}</header>
 <main>
+{winner_note(fight)}
 <section><h2><b>1</b> Make the start frame</h2>
 {start_frame_step(fight, prompts, openart)}</section>
 <section><h2><b>2</b> Make the draft video</h2>

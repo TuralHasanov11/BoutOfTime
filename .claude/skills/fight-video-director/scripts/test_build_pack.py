@@ -132,6 +132,27 @@ class BuildPackTest(unittest.TestCase):
             self.assertIn(ask, bp.render_subtitles(cut))
         self.assertIn("Which matchup should we make next?", bp.youtube_fields(self.fight)["Pinned comment"])
 
+    def test_page_tells_the_maker_who_wins(self):
+        a, b = (f["name"] for f in self.fight["fighters"])
+        self.fight["outcome"] = "{B} slips & {A} sees it."
+        for winner, text in {"A": a, "B": b, "draw": "it is a draw", "open": "Left open on purpose"}.items():
+            with self.subTest(winner):
+                self.fight["winner"] = winner
+                errors, _, prompts = bp.check(self.fight, OPENART)
+                self.assertEqual(errors, [])
+                page = bp.render_page(self.fight, prompts, OPENART)
+                self.assertRegex(page, f"Who wins at the end: [^<]*{text}<")
+                self.assertIn(f"{b} slips &amp; {a} sees it.", page)
+                for public in (*prompts.values(), bp.render_youtube(self.fight)):
+                    self.assertNotIn("Who wins at the end", public)
+                    self.assertNotIn("sees it.", public)
+
+    def test_winner_is_required(self):
+        self.fight["winner"] = "maybe"
+        self.assertIn("winner: must be one of A, B, draw, open", self.errors())
+        del self.fight["winner"]
+        self.assertIn("'winner' is missing", self.errors())
+
     def test_question_is_required_and_fits(self):
         cases = {
             "'ask' is missing": lambda f: f.pop("ask"),

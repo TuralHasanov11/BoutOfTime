@@ -3,7 +3,8 @@
   "aspect": "16:9",
   "logline": "{A} can step in, strike and be gone before anyone answers, and {B} only needs him to be late once.",
   "rule": "{A} owns the long step: one straight strike in, one step out. {B} owns everything closer than an arm's length. Whoever chooses the distance wins the exchange.",
-  "outcome": "Even. The chalk tally on the post is level before the fight, and the winner gives a point back.",
+  "winner": "draw",
+  "outcome": "Both last strikes stop a finger away at the same instant. The {B} chalks a point for himself, then gives the {A} one too, so the tally stays level. Fans can argue whether he was being polite or really lost that one.",
   "style": {
     "family": "realistic",
     "medium": "live_action",
