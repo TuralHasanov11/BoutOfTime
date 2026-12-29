@@ -80,6 +80,19 @@ Want something else? Say so, for example "in claymation".
 
 Named people are the exception because a realistic fake of someone in a fight they never had breaks OpenArt's terms, and they can ask YouTube to remove it.
 
+## Where they fight
+
+Every fight is set in a researched place, not a generic background. You don't need to ask for it.
+
+| Your matchup | The world |
+| --- | --- |
+| Characters from one franchise | A place from that story, at the right moment in it. For Game of Thrones, the books come first |
+| Characters from two franchises | One of the two worlds, with the other fighter as the visitor |
+| Real-world fighters | A real place and period that fits them, such as a shore in Greece or Anatolia for janissary vs Spartan |
+| Your own characters | An invented world made with the same care |
+
+Step 4 of the pack lists what is true to the source, with links, and what was made up, so you can answer comments. To choose the place yourself, just say it: `Gojo vs Kakashi, in Shibuya`.
+
 ## The models
 
 | Job | Model | Why |

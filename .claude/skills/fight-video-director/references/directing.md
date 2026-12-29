@@ -1,6 +1,6 @@
 # Directing a fight
 
-Contents: story, acts, two lengths, action, weapons and place, rhythm, camera, impact, looks, characters, place, sound, live action, fixes.
+Contents: story, acts, two lengths, action, weapons and place, rhythm, camera, impact, looks, characters, world, start frame, sound, live action, fixes.
 
 ## Story: the powers write it
 
@@ -162,9 +162,40 @@ Describe a look by its craft, not by a studio, artist or show title.
 - Each gets a power color. Viewers follow the fight by color.
 - Give each a voice, even when silent: it colors breaths and effort sounds.
 
-## Place
+## World: put them somewhere real
 
-Choose a place that takes part: rain that becomes glass, sand that shows footwork, lanterns that swing with every blow. `reactive` says how it shows the force. Avoid crowds close to the action, because they turn into extra fighters.
+Fans know the places as well as the faces. A fight in "a stone square at dusk" could be anyone's video. The same fight under the right cliff, castle or temple belongs to its story. So the setting is researched like the fighters are, for every fight.
+
+**Choose the place**
+
+| Matchup | World |
+| --- | --- |
+| Same franchise | A place that matters to one or both of them, at a time when they could stand there |
+| Two franchises | One of the two worlds, whole. The other fighter is the visitor. Pick the place that helps the rule. Never blend two worlds into one street |
+| Book first, then screen (such as Game of Thrones) | The book's description. Use the show only for what the books leave open, and say so in `liberties` |
+| Real fighters, same time | A real place where one of them lived, trained or fought |
+| Real fighters, different centuries | A real place that touches both histories. Janissary vs Spartan: a pass or shore in Greece or western Anatolia, with ruins that were already ancient to one of them |
+| Named real people | A venue or city from their career, drawn in the fight's style |
+| Original characters | An invented world with the same care: who built it, what it is for, what the weather does |
+
+**Research it.** Search for the place and open the pages. Look for shape, material, color, plants, weather, and what stands next to what. Look for the date too: canon changes. The Hidden Leaf's cliff has four faces when Naruto's story starts, a fifth after the time skip, and the village is later flattened. A castle may be burned, a gate rebuilt. Put at least two findings in `facts`, each with the page you read, in your own words. Do not copy sentences from a book. What you could not find or made up goes in `liberties`; never present it as canon.
+
+**Turn it into things the eye can check**
+
+- **Two to four landmarks**, large and simple enough to recognize when blurred. Say the shape, material, color and where it stands: "on the far right, an enormous wall with huge wooden doors standing open".
+- **Describe a franchise place, do not name it**, as with the fighters. Name a real place: it helps the picture.
+- **`details`** are what close shots see: roof tiles, headbands on a wall, a carving on a pillar. Everyday things make a world feel lived in.
+- **`avoid`** lists what would break it: the wrong century, the wrong country's roofs, a landmark that did not exist yet.
+- No writing on buildings, flags or signs. The model turns it into nonsense.
+
+**Keep it alive in the shots**
+
+- Name a landmark in the `where` of at least four shots in ten, mostly the wide and medium ones: "middle of the square, great gate behind". Every landmark appears at least once. If no shot names it, it is gone after the first cut.
+- Mind the direction. What is behind a fighter seen from the left is not behind them seen from the right. Two landmarks on different sides make this easy.
+- Let the fight touch the world at least once: thrown against the gate, running along the lantern posts, a blow that shakes dust from the temple beams.
+- The world stays behind the fight. If a landmark needs its own shot, make it the opening or the ending.
+
+**The ground they fight on** is `arena`. Choose one that takes part: rain that becomes glass, sand that shows footwork, lanterns that swing with every blow. `reactive` says how it shows the force. Avoid crowds close to the action, because they turn into extra fighters. Distant life is fine: smoke, boats, banners, birds.
 
 ## Start frame
 
@@ -197,6 +228,8 @@ Just as busy as anime, but heavier: longer exchanges (2 to 3 seconds) with fewer
 | A break looks wrong, or the broken piece turns into a whole weapon | One clean snap on an impact frame. The hilt stays in the fist, the piece drops out of sight. Next shot: the broken weapon in the foreground |
 | A weapon looks stuck in a body | Write the fist that holds it and the distance, "touching nothing" |
 | The fighters jump to another place | Fill in `where` for every shot, use fewer places, show the move between them |
+| The background is generic, empty or from the wrong place | Make the landmarks bigger and simpler, name them in more `where` fields, remake the start frame so they are clearly in it |
+| A landmark moves or changes between shots | Say its side in the description, and name it only in shots that look that way |
 | The fighters swap sides | Replace the orbit with tracking, keep dodges on their own side |
 | Splash or dust fills the shot and they freeze | Make the effect smaller, name an attack to end on |
 | Someone comes from nowhere, or an object appears | Show it in an earlier shot, name who throws it |

@@ -68,6 +68,58 @@ class BuildPackTest(unittest.TestCase):
                 change(self.shots())
                 self.assertIn(message, self.errors())
 
+    def test_world_is_required_and_sourced(self):
+        cases = {
+            "'world' is missing": lambda f: f.pop("world"),
+            "give 2 to 4": lambda f: f["world"].update(landmarks={"gate": "a red gate"}),
+            "needs a description": lambda f: f["world"]["landmarks"].update({"gate": ""}),
+            "world.basis: must be one of": lambda f: f["world"].update(basis="vibes"),
+            "so the place is not made up": lambda f: f["world"].update(facts=[]),
+            "must be an https link": lambda f: f["world"]["facts"][0].update(source="my memory"),
+            "must be a list of objects": lambda f: f["world"].update(facts=["a gate"]),
+        }
+        for message, change in cases.items():
+            with self.subTest(message):
+                self.fight = copy.deepcopy(EXAMPLE)
+                change(self.fight)
+                self.assertIn(message, self.errors())
+
+    def test_invented_world_needs_no_sources(self):
+        self.fight["world"].update(basis="invented")
+        self.fight["world"].pop("facts")
+        self.assertEqual(self.errors(), "")
+
+    def test_famous_characters_fight_in_a_canon_place(self):
+        self.fight["fighters"][0]["origin"] = "anime"
+        self.assertIn("fight in a canon place", self.errors())
+        self.fight["world"]["requested"] = True
+        self.assertNotIn("fight in a canon place", self.errors())
+
+    def test_canon_place_name_stays_out_of_prompts_and_real_one_goes_in(self):
+        for file in ("1-start-frame.txt", "2-video-45s.txt"):
+            self.assertIn("Itsukushima, Japan", bp.build_prompts(self.fight, OPENART)[file])
+        self.fight["world"].update(basis="canon", name="Fog Hold, the Tale")
+        self.assertNotIn("Fog Hold", bp.build_prompts(self.fight, OPENART)["1-start-frame.txt"])
+        self.fight["arena"]["place"] = "The shore below Fog Hold"
+        self.assertIn("contains the name(s) fog hold", self.errors())
+
+    def test_world_reaches_every_picture_and_the_page(self):
+        prompts = bp.build_prompts(self.fight, OPENART)
+        for file in ("1-start-frame.txt", "2-video-30s.txt", "2-video-45s.txt", "backup-model-3-video-30s.txt"):
+            for look in self.fight["world"]["landmarks"].values():
+                self.assertIn(look, prompts[file])
+        page = bp.render_page(self.fight, prompts, OPENART)
+        self.assertIn(self.fight["world"]["facts"][0]["source"], page)
+        self.assertIn("Our own additions", page)
+
+    def test_warns_when_shots_forget_the_world(self):
+        for shot in self.fight["cuts"]["30"]:
+            shot["where"] = "sand"
+        warnings = " | ".join(bp.check(self.fight, OPENART)[1])
+        self.assertIn("30s: world: no shot names the sea gate", warnings)
+        self.assertIn("of the shots name a landmark", warnings)
+        self.assertNotIn("45s: world", warnings)
+
     def test_action_is_enforced(self):
         def slow(shots):
             for shot in shots:
