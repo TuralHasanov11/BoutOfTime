@@ -160,7 +160,7 @@
         "beat": "exchange",
         "strikes": 3,
         "camera": "LOW ANGLE MEDIUM, handheld push-in",
-        "where": "beside the flat boulder, steaming spring behind",
+        "where": "flat boulder, steaming spring behind",
         "holds": {
           "A": [
             "round shield",
@@ -169,7 +169,7 @@
           "B": "curved sabre"
         },
         "action": "{B} whirls in with a rising cut and a backhand cut, both ringing off the round shield. {A} gives no ground, punches the shield into {B}'s shoulder and sends him stumbling right.",
-        "sound": "two bell-like rings of bronze, a heavy thump",
+        "sound": "two rings of bronze, a heavy thump",
         "cut_on": "{B} catching his balance"
       },
       {
@@ -187,7 +187,7 @@
           "B": "curved sabre"
         },
         "action": "{A} marches forward behind the shield and stabs overhand three times, face, chest, face. {B} parries, ducks, parries again and chops once at the shaft, still two steps out of reach.",
-        "sound": "bare feet stamping, three sharp knocks of wood on steel",
+        "sound": "bare feet stamping, three sharp knocks",
         "cut_on": "the spear point passing {B}'s cap"
       },
       {
@@ -435,7 +435,7 @@
         "beat": "exchange",
         "strikes": 3,
         "camera": "LOW ANGLE MEDIUM, handheld push-in",
-        "where": "beside the flat boulder, steaming spring behind",
+        "where": "flat boulder, steaming spring behind",
         "holds": {
           "A": [
             "round shield",
@@ -444,7 +444,7 @@
           "B": "curved sabre"
         },
         "action": "{B} whirls in with a rising cut and a backhand cut, both ringing off the round shield. {A} gives no ground, punches the shield into {B}'s shoulder and sends him stumbling right.",
-        "sound": "two bell-like rings of bronze, a heavy thump",
+        "sound": "two rings of bronze, a heavy thump",
         "cut_on": "{B} catching his balance"
       },
       {
@@ -462,7 +462,7 @@
           "B": "curved sabre"
         },
         "action": "{A} marches forward behind the shield and stabs overhand three times, face, chest, face. {B} parries, ducks, parries again and chops once at the shaft, still two steps out of reach.",
-        "sound": "bare feet stamping, three sharp knocks of wood on steel",
+        "sound": "bare feet stamping, three sharp knocks",
         "cut_on": "the spear point passing {B}'s cap"
       },
       {
