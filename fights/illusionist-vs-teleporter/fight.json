@@ -39,12 +39,25 @@
     "iron fan": "one black iron folding fan, as long as her forearm when closed, a half circle with a plain jade paper face when open",
     "bronze hammer": "one short bell hammer, as long as his forearm, dark wood handle and a round bronze head the size of a fist"
   },
-  "arena": {
-    "place": "The flooded yard of an abandoned bell foundry, under a thin sheet of clear still water. Bronze bells as tall as a person hang low from heavy timber frames; one great cracked bell stands at the back right. Behind, a bell-makers' town climbs both sides of a drowned valley: stepped slate houses, green copper roofs, slim bell towers joined by long ropes of amber runners' flags. Far left, a shuttered round theatre with unlit teal lanterns. Cold furnace chimneys on the ridge. No people",
-    "light": "Late dusk, violet sky, low orange sun between the towers, long reflections in the water",
-    "reactive": "circles spread on the water, bells sway, flags on the far ropes jump"
+  "world": {
+    "name": "Hollowmere, the bell-makers' valley",
+    "when": "dusk, years after the river rose and the foundry closed",
+    "basis": "invented",
+    "landmarks": {
+      "bell towers": "behind on the right, slim stone towers with green copper caps, climbing the valley side and joined by long ropes of amber flags",
+      "shuttered theatre": "behind on the left, one big round wooden theatre with a domed roof, closed shutters and a row of unlit teal lanterns",
+      "great cracked bell": "at the back right of the yard, a bronze bell as tall as a house, standing on the ground, one long crack down its side"
+    },
+    "details": "stepped slate houses, cold furnace chimneys on the ridge, green stains on the bronze, rope burns on the timber",
+    "avoid": "modern buildings, neon, real-world temples, crowds",
+    "liberties": "the whole valley is our own invention. The flags mark the routes of the runners who travel by bell; the theatre belonged to the illusionists"
   },
-  "start_frame": "Eye-level wide shot, the town and its towers visible above and between the bells. {A} stands side-on with the closed fan held low in her right hand. {B} crouches beside a hanging bell with the hammer drawn back in his right hand. Ten metres of still water between them, mirroring both",
+  "arena": {
+    "place": "The flooded yard of an abandoned bell foundry, a thin sheet of clear still water over flat stone. Bronze bells as tall as a person hang low from heavy timber frames",
+    "light": "Late dusk, violet sky, low orange sun, long reflections in the water",
+    "reactive": "circles spread on the water, bells sway, the far flags jump"
+  },
+  "start_frame": "Eye-level wide shot, the shuttered theatre behind on the left, the bell towers behind on the right. {A} stands side-on with the closed fan held low in her right hand. {B} crouches beside a hanging bell with the hammer drawn back in his right hand. Ten metres of still water between them, mirroring both",
   "cuts": {
     "30": [
       {
@@ -52,7 +65,7 @@
         "end": 1.6,
         "beat": "hold",
         "camera": "EYE-LEVEL WIDE, fast push-in",
-        "where": "still water, hanging bells",
+        "where": "still water, bell towers behind",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -96,7 +109,7 @@
         "end": 7,
         "beat": "move",
         "camera": "WIDE, fast crane up",
-        "where": "still water, hanging bells",
+        "where": "still water, bell towers behind",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -126,7 +139,7 @@
         "end": 10.2,
         "beat": "hold",
         "camera": "CLOSE-UP on {A}, slow push-in",
-        "where": "still water, hanging bells",
+        "where": "still water, shuttered theatre behind",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -147,7 +160,7 @@
         "beat": "exchange",
         "strikes": 4,
         "camera": "WIDE-MEDIUM, fast half orbit",
-        "where": "still water, hanging bells",
+        "where": "still water, bell towers behind",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -162,7 +175,7 @@
         "beat": "exchange",
         "strikes": 3,
         "camera": "LOW WIDE, fast tracking right",
-        "where": "still water, hanging bells",
+        "where": "still water, great cracked bell behind",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -205,7 +218,7 @@
         "beat": "exchange",
         "strikes": 4,
         "camera": "LOW ANGLE MEDIUM TWO-SHOT, fast push-in",
-        "where": "still water, hanging bells",
+        "where": "still water, shuttered theatre behind",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -236,7 +249,7 @@
         "beat": "exchange",
         "strikes": 4,
         "camera": "WIDE side view, fast tracking in",
-        "where": "still water, hanging bells",
+        "where": "still water, bell towers behind",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -286,7 +299,7 @@
         "end": 1.6,
         "beat": "hold",
         "camera": "EYE-LEVEL WIDE, fast push-in",
-        "where": "still water, hanging bells",
+        "where": "still water, bell towers behind",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -330,7 +343,7 @@
         "end": 7,
         "beat": "move",
         "camera": "WIDE, fast crane up",
-        "where": "still water, hanging bells",
+        "where": "still water, bell towers behind",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -360,7 +373,7 @@
         "end": 10.2,
         "beat": "hold",
         "camera": "CLOSE-UP on {A}, slow push-in",
-        "where": "still water, hanging bells",
+        "where": "still water, shuttered theatre behind",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -381,7 +394,7 @@
         "beat": "exchange",
         "strikes": 4,
         "camera": "WIDE-MEDIUM, fast half orbit",
-        "where": "still water, hanging bells",
+        "where": "still water, bell towers behind",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -396,7 +409,7 @@
         "beat": "exchange",
         "strikes": 3,
         "camera": "LOW WIDE, fast tracking right",
-        "where": "still water, hanging bells",
+        "where": "still water, great cracked bell behind",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -439,7 +452,7 @@
         "beat": "exchange",
         "strikes": 4,
         "camera": "LOW ANGLE MEDIUM TWO-SHOT, fast push-in",
-        "where": "still water, hanging bells",
+        "where": "still water, shuttered theatre behind",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -484,7 +497,7 @@
         "beat": "exchange",
         "strikes": 4,
         "camera": "MEDIUM, handheld tracking right",
-        "where": "foot of the great cracked bell, thin water",
+        "where": "foot of great cracked bell, thin water",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -499,7 +512,7 @@
         "beat": "exchange",
         "strikes": 3,
         "camera": "LOW ANGLE WIDE, whip pan right",
-        "where": "foot of the great cracked bell, thin water",
+        "where": "foot of great cracked bell, thin water",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -513,7 +526,7 @@
         "end": 28.4,
         "beat": "hold",
         "camera": "CLOSE-UP on {B}, locked",
-        "where": "foot of the great cracked bell, thin water",
+        "where": "foot of great cracked bell, thin water",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -528,7 +541,7 @@
         "beat": "exchange",
         "strikes": 3,
         "camera": "MEDIUM TWO-SHOT, fast push-in",
-        "where": "foot of the great cracked bell, thin water",
+        "where": "foot of great cracked bell, thin water",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -543,7 +556,7 @@
         "end": 32,
         "beat": "move",
         "camera": "EXTREME WIDE, fast crane up",
-        "where": "broad timber beam above the yard",
+        "where": "broad timber beam, bell towers behind",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -558,7 +571,7 @@
         "beat": "exchange",
         "strikes": 4,
         "camera": "CLOSE TWO-SHOT, handheld",
-        "where": "broad timber beam above the yard",
+        "where": "broad timber beam, bell towers behind",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
@@ -588,7 +601,7 @@
         "beat": "exchange",
         "strikes": 4,
         "camera": "WIDE side view, fast tracking in",
-        "where": "still water, hanging bells",
+        "where": "still water, bell towers behind",
         "holds": {
           "A": "iron fan",
           "B": "bronze hammer"
