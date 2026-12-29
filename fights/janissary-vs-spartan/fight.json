@@ -3,8 +3,8 @@
   "aspect": "16:9",
   "logline": "{A} charges a gun he has never seen, and {B} loses it unfired and fights to get back to it.",
   "rule": "{A} is deadlier with every step closer. {B} needs distance, for his long sabre and for the one loaded shot waiting on the boulder.",
-  "winner": "open",
-  "outcome": "Unresolved on purpose. Sword at the throat, musket at the chest, and the match cord may have just gone out in the steam. If it still burns, the Janissary wins; if not, the Spartan does.",
+  "winner": "B",
+  "outcome": "{B} wins by a hair. He beats the last lunge aside with the musket, the steam almost kills the match, and then it glows again. {A} sees that the shot is still live and lowers his sword; {B} chooses not to fire. Fans of {A} can argue that he won the hand-to-hand fight, and that a little more steam would have saved him.",
   "style": {
     "family": "realistic",
     "medium": "live_action",
@@ -355,15 +355,15 @@
           ],
           "B": "musket"
         },
-        "action": "{A} lunges and {B} whips the barrel up past the shield at the same instant. The short sword and the muzzle both stop dead, a hand's width from throat and chest.",
-        "sound": "one shared gasp, then nothing",
-        "cut_on": "the sword point stopping"
+        "action": "{A} lunges. {B} beats the short sword wide with the barrel and swings the muzzle back past the shield. It stops a hand's width from {A}'s chest.",
+        "sound": "one clang, then nothing",
+        "cut_on": "the muzzle stopping"
       },
       {
         "start": 26,
         "end": 30,
         "beat": "hold",
-        "camera": "MEDIUM side view, slow push-in toward the match cord",
+        "camera": "MEDIUM side view, slow push-in",
         "where": "beside the flat boulder, steaming spring behind",
         "holds": {
           "A": [
@@ -372,8 +372,8 @@
           ],
           "B": "musket"
         },
-        "action": "{A}'s fist holds the short sword a hand's width from {B}'s throat, touching nothing. {B} holds the muzzle a hand's width from {A}'s chest, finger on the firing lever. Steam rolls over the match cord and the ember fades to almost nothing. Both look down at it.",
-        "sound": "bubbling water, breathing, one faint hiss"
+        "action": "{B} holds the muzzle a hand's width from {A}'s chest, touching nothing. Steam rolls over the match cord and the ember fades. Then the steam clears and it glows bright orange. {A} sees it, goes still and lowers the short sword to his side. {B} holds his fire.",
+        "sound": "bubbling water, breathing, the cord crackling"
       }
     ],
     "45": [
@@ -743,22 +743,22 @@
           "A": "short sword",
           "B": "musket"
         },
-        "action": "{A} lunges and {B} whips the barrel up at the same instant. The short sword and the muzzle both stop dead, a hand's width from throat and chest.",
-        "sound": "one shared gasp, then nothing",
-        "cut_on": "the sword point stopping"
+        "action": "{A} lunges. {B} beats the short sword wide with the barrel and swings the muzzle back. It stops a hand's width from {A}'s chest.",
+        "sound": "one clang, then nothing",
+        "cut_on": "the muzzle stopping"
       },
       {
         "start": 41,
         "end": 45,
         "beat": "hold",
-        "camera": "MEDIUM side view, slow push-in toward the match cord",
+        "camera": "MEDIUM side view, slow push-in",
         "where": "beside the flat boulder, steaming spring behind",
         "holds": {
           "A": "short sword",
           "B": "musket"
         },
-        "action": "{A}'s fist holds the short sword a hand's width from {B}'s throat, touching nothing. {B} holds the muzzle a hand's width from {A}'s chest, finger on the firing lever. Steam rolls over the match cord and the ember fades to almost nothing. Both look down at it.",
-        "sound": "bubbling water, breathing, one faint hiss"
+        "action": "{B} holds the muzzle a hand's width from {A}'s chest, touching nothing. Steam rolls over the match cord and the ember fades. Then the steam clears and it glows bright orange. {A} sees it, goes still and lowers the short sword to his side. {B} holds his fire.",
+        "sound": "bubbling water, breathing, the cord crackling"
       }
     ]
   },
@@ -782,6 +782,6 @@
       "AI fight"
     ],
     "thumbnail": "The Spartan's bronze helmet on the left and the musket's muzzle on the right, the match cord glowing between them, steam behind. Text: ONE SHOT",
-    "pinned_comment": "Look at the match cord in the last second. Did it go out, or does the Janissary still have his shot?"
+    "pinned_comment": "The match almost went out. If the steam had lasted one more second, does the Spartan win this?"
   }
 }
