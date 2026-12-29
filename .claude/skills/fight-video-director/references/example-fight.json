@@ -3,8 +3,8 @@
   "aspect": "16:9",
   "logline": "On a fogbound shore, {A} must get past one volley and a wall of short, fast cuts before the tide takes the ground between him and {B}.",
   "rule": "{B} owns the distance with one shot and the close range with a curved blade; {A} owns only the single step in between, and the rising tide keeps moving where that step is.",
-  "winner": "open",
-  "outcome": "Both blades stop at the throat at the same moment, but the janissary's second hand holds a dagger the samurai has not seen.",
+  "winner": "B",
+  "outcome": "Both long blades stop at the throat at the same moment, but the janissary's other hand already has a dagger under the samurai's ribs. The samurai sees it, lowers his sword and bows. Fans can argue whether a hidden blade is clever or unfair.",
   "style": {
     "family": "realistic",
     "medium": "live_action",
@@ -83,7 +83,7 @@
       {"start": 19.6, "end": 20.8, "beat": "hold", "camera": "CLOSE-UP on {A}, fast push-in", "where": "ankle-deep shallows, sea gate in the fog", "holds": {"A": "katana", "B": "curved sabre"}, "action": "{A} lowers the blade to his side and breathes out. {B}'s free hand slides behind his sash.", "change": "{B}'s left hand is hidden behind his sash", "sound": "everything drops away but one breath", "cut_on": "the end of the breath"},
       {"start": 20.8, "end": 23.2, "beat": "exchange", "strikes": 4, "camera": "WIDE side view, fast tracking in", "where": "ankle-deep shallows, shrine halls in the fog", "holds": {"A": "katana", "B": "curved sabre"}, "action": "They rush each other across the mirror of water and meet at full speed, trading four cuts and parries without slowing, circling, spray hanging around them.", "sound": "four steel notes, almost on top of each other", "cut_on": "the blades locking"},
       {"start": 23.2, "end": 26.2, "beat": "exchange", "strikes": 3, "camera": "CLOSE TWO-SHOT, fast half orbit", "where": "ankle-deep shallows, sea gate in the fog", "holds": {"A": "katana", "B": "curved sabre"}, "action": "Blades locked, they wrench and shove shoulder to shoulder, break apart with a cut each, then both swing once more. The katana stops beside {B}'s neck, the sabre beside {A}'s, water still flying past them.", "change": "{B}'s left hand has drawn the dagger, low behind his sash", "sound": "grinding steel, two rings, then only breathing", "cut_on": "{A}'s eyes moving down"},
-      {"start": 26.2, "end": 30, "beat": "hold", "camera": "MEDIUM LOW ANGLE, slow pull-back", "where": "ankle-deep shallows, sea gate in the fog", "holds": {"A": "katana", "B": ["curved sabre", "dagger"]}, "action": "{B}'s left fist holds the dagger low beside his sash, touching nothing. {A} looks down at it and the corner of his mouth lifts. Neither lowers his blade as the fog closes over them.", "sound": "surf, then almost nothing"}
+      {"start": 26.2, "end": 30, "beat": "hold", "camera": "MEDIUM LOW ANGLE, slow pull-back", "where": "ankle-deep shallows, sea gate in the fog", "holds": {"A": "katana", "B": ["curved sabre", "dagger"]}, "action": "{B}'s left fist holds the dagger a hand's width from {A}'s ribs, touching nothing. {A} looks down at it, breathes out, lowers the katana until its tip dips into the water, and bows his head. {B} stays upright, sabre still raised, and nods once.", "sound": "surf, then almost nothing"}
     ],
     "45": [
       {"start": 0, "end": 1.6, "beat": "hold", "camera": "EYE-LEVEL WIDE, fast push-in", "where": "wet sand, sea gate behind", "holds": {"A": "katana", "B": "musket"}, "action": "The match cord on {B}'s musket flares. {A} is already leaning into his first step, water sliding around his feet.", "sound": "surf, a hiss from the cord", "cut_on": "the cord flaring"},
@@ -107,7 +107,7 @@
       {"start": 33.4, "end": 35.8, "beat": "exchange", "strikes": 4, "camera": "WIDE side view, fast tracking in", "where": "shin-deep water, sea gate in the fog", "holds": {"A": "katana", "B": "curved sabre"}, "action": "They rush each other across the mirror of water and meet at full speed, trading four cuts and parries without slowing, circling, spray hanging around them.", "sound": "four steel notes, almost on top of each other", "cut_on": "the blades locking"},
       {"start": 35.8, "end": 38, "beat": "exchange", "strikes": 4, "camera": "LOW ANGLE MEDIUM, handheld tracking left", "where": "shin-deep water, sea gate in the fog", "holds": {"A": "katana", "B": "curved sabre"}, "action": "{B} hooks the katana down with the curve of his sabre and kicks {A} in the chest. {A} rides the kick back a step, rips the blade free into a rising cut and answers with a hilt strike that {B} takes on the forearm.", "sound": "a scrape, a thump, a ring", "cut_on": "{B} shoving the hilt away"},
       {"start": 38, "end": 41, "beat": "exchange", "strikes": 3, "camera": "CLOSE TWO-SHOT, fast half orbit", "where": "shin-deep water, sea gate in the fog", "holds": {"A": "katana", "B": "curved sabre"}, "action": "Blades locked, they wrench and shove shoulder to shoulder, break apart with a cut each, then both swing once more. The katana stops beside {B}'s neck, the sabre beside {A}'s, water still flying past them.", "change": "{B}'s left hand has drawn the dagger, low behind his sash", "sound": "grinding steel, two rings, then only breathing", "cut_on": "{A}'s eyes moving down"},
-      {"start": 41, "end": 45, "beat": "hold", "camera": "MEDIUM LOW ANGLE, slow pull-back", "where": "shin-deep water, sea gate in the fog", "holds": {"A": "katana", "B": ["curved sabre", "dagger"]}, "action": "{B}'s left fist holds the dagger low beside his sash, touching nothing. {A} looks down at it and the corner of his mouth lifts. Neither lowers his blade as the fog closes over them.", "sound": "surf, then almost nothing"}
+      {"start": 41, "end": 45, "beat": "hold", "camera": "MEDIUM LOW ANGLE, slow pull-back", "where": "shin-deep water, sea gate in the fog", "holds": {"A": "katana", "B": ["curved sabre", "dagger"]}, "action": "{B}'s left fist holds the dagger a hand's width from {A}'s ribs, touching nothing. {A} looks down at it, breathes out, lowers the katana until its tip dips into the water, and bows his head. {B} stays upright, sabre still raised, and nods once.", "sound": "surf, then almost nothing"}
     ]
   },
   "ask": "Which two warriors should meet next?",
@@ -117,6 +117,6 @@
     "hook": "Two of the most disciplined soldiers of their age meet on a shrinking strip of sand, with one shot, two blades and no way back.",
     "tags": ["bout of time", "who would win", "samurai vs janissary", "samurai", "janissary", "historical warriors", "warrior vs warrior", "katana vs kilij", "ottoman empire", "feudal japan", "AI fight"],
     "thumbnail": "The two blades crossed at the centre, indigo on the left and crimson on the right, fog behind. Text: ONE SHOT",
-    "pinned_comment": "Did you see the dagger before he did? Who really won this one?"
+    "pinned_comment": "Did you see the dagger before he did? Clever or unfair?"
   }
 }

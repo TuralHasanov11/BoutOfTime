@@ -147,6 +147,17 @@ class BuildPackTest(unittest.TestCase):
                     self.assertNotIn("Who wins at the end", public)
                     self.assertNotIn("sees it.", public)
 
+    def test_clear_winner_is_the_default(self):
+        cuts = bp.cuts_of(self.fight)
+        self.assertIn("makes it clear that Janissary won", " ".join(bp.review_list(self.fight, cuts)))
+        for winner in ("draw", "open"):
+            with self.subTest(winner):
+                self.fight["winner"] = winner
+                errors, warnings, _ = bp.check(self.fight, OPENART)
+                self.assertEqual((errors, len(warnings)), ([], 1))
+                self.assertIn("gives viewers no result", warnings[0])
+                self.assertNotIn("makes it clear", " ".join(bp.review_list(self.fight, cuts)))
+
     def test_winner_is_required(self):
         self.fight["winner"] = "maybe"
         self.assertIn("winner: must be one of A, B, draw, open", self.errors())

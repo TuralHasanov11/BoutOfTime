@@ -25,7 +25,11 @@ Plant the winning move early. If a clock, puddle or loose strap decides the figh
 | First clash | 25% | Close contact within the first 2 seconds. The rule shows itself |
 | The rule bites | 25% | One side is clearly in trouble |
 | The turn and the peak | 35% | The shutdown, the answer, the longest exchange, the biggest hit |
-| Quiet ending | 10% | Slow, almost silent, one image worth arguing about |
+| Quiet ending | 10% | Slow, almost silent, one image that shows who won |
+
+**Someone wins.** People click a versus video to find out who wins, so an ending without a result feels like a cheat. Make the win close and let it turn on one clever moment planted earlier: that gives fans of the loser something to argue about. The last shot must show the result without words or gore, and with the sound off. The loser lowers the weapon, kneels, bows or steps back; the winner stays upright. Two blades at two throats is a tie, so if you use one, add the detail that breaks it and let the loser see it.
+
+Save a draw or an open ending for when the user asks for one or plans a rematch.
 
 **The last words belong to the viewers.** Every video closes with `ask`: an off-screen announcer asks which matchup they want next. Write it in the flavor of this fight ("Whose style should step in next? Tell us."). Give the ending image a second or two of quiet first, so size the last shot for the image, any final line, and the question. It is spoken because the model cannot write clean text on screen; it also goes in the subtitles for people who watch without sound.
 

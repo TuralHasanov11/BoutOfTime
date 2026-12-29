@@ -8,8 +8,8 @@ Refer to the fighters as `{A}` and `{B}` in `logline`, `rule`, `start_frame` and
 | `aspect` | `16:9` or `9:16` |
 | `logline` | The fight in one sentence |
 | `rule` | How the two abilities clash, in one or two sentences |
-| `winner` | `A`, `B`, `draw`, or `open` when the last image leaves it undecided. It must match what the last shot shows, in every cut |
-| `outcome` | One to three plain sentences: how the fight ends, why that is the result, and what fans can argue. `{A}` and `{B}` become names. Printed with `winner` as a private note at the top of the pack, never in the prompts or YouTube text |
+| `winner` | `A` or `B`. `draw` and `open` (the last image leaves it undecided) are only for when the user asks for one or plans a rematch, and give a warning. It must match what the last shot shows, in every cut |
+| `outcome` | One to three plain sentences: how the fight ends, why that is the result, and what fans of the loser can argue. `{A}` and `{B}` become names. Printed with `winner` as a private note at the top of the pack, never in the prompts or YouTube text |
 | `style.family` | `anime`, `cartoon`, `comic`, `game`, `stylized` or `realistic`. Follows from the fighters, see "Looks" in directing.md |
 | `style.medium` | `2d`, `3d` or `live_action`. Anime and comic are 2d, game is 3d, cartoon and stylized are either, realistic is live_action |
 | `style.requested` | Optional. `true` only when the user asked for a look that differs from the table |

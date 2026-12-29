@@ -25,7 +25,7 @@ Write the `bridge` as one line about the shared question, not an advert: "No pow
 
 ## Keeping viewers across the change of look
 
-Anime viewers may not click on a realistic video, so keep everything else the same: title pattern, thumbnail layout, one-rule story, impact on the same beats, a quiet ending worth arguing about, and the question in the pinned comment.
+Anime viewers may not click on a realistic video, so keep everything else the same: title pattern, thumbnail layout, one-rule story, impact on the same beats, a quiet ending with a close but clear winner, and the question in the pinned comment.
 
 Start with about two draws for each home fight, and post the home fight within a day or two of its draw. That is a starting guess, not a rule. After five pairs, look in YouTube Studio at how many viewers went on to the home fight and how long they stayed. Then change the mix, or the bridge.
 

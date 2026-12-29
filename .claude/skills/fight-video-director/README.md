@@ -19,7 +19,7 @@ Every new pack has two video prompts, and both use the same start frame:
 
 You can make both. Then you pay for two drafts, but only one start frame step. Want only one length? Say so.
 
-At the top of the pack, a private note tells you **who wins at the end** and why, or says that the ending is left open. It is not in the video prompts or the YouTube text.
+At the top of the pack, a private note tells you **who wins at the end** and why. New fights always have a clear winner, usually a close one. If you want a draw, an open ending or a rematch, just ask. The note is not in the video prompts or the YouTube text.
 
 ## Make a video
 
@@ -122,7 +122,7 @@ I could not confirm the price of upgrading a draft to 1080p, because it only sho
 
 | You type | You get |
 | --- | --- |
-| `Samurai vs Janissary` | 30 and 45 second versions, widescreen, realistic, Claude picks the winner |
+| `Samurai vs Janissary` | 30 and 45 second versions, widescreen, realistic, Claude picks a clear winner |
 | `Goku vs Superman, 45 seconds only` | Just the longer version |
 | `Zeus vs Odin for Shorts` | Vertical 9:16 |
 | `Bruce Lee vs a kangaroo, funny, claymation` | Your tone and look |

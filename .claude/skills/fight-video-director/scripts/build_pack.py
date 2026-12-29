@@ -486,6 +486,13 @@ def check_prompts(fight: dict, prompts: dict[str, str], openart: dict) -> tuple[
     return errors, warnings
 
 
+def check_winner(fight: dict) -> tuple[list[str], list[str]]:
+    """People click a versus video to see who wins, so a fight without a winner has to be a deliberate choice."""
+    if fight["winner"] in "AB":
+        return [], []
+    return [], [f"winner: '{fight['winner']}' gives viewers no result; keep it only if the user asked for it or plans a rematch"]
+
+
 def check_youtube(fight: dict) -> tuple[list[str], list[str]]:
     errors = []
     famous = any(f["origin"] != "real_world" for f in fight["fighters"])
@@ -833,6 +840,7 @@ def video_block(cut: dict, prompts: dict[str, str], openart: dict) -> str:
 
 def review_list(fight: dict, cuts: list[dict]) -> list[str]:
     drawn = fight["style"]["medium"] == "2d"
+    names = {k: f["name"] for k, f in zip("AB", fight["fighters"])}
     impacts = [f"{', '.join(str(i) for i, s in enumerate(cut['shots'], 1) if s.get('impact'))} at {cut['duration']} seconds"
                for cut in cuts if has_impacts(cut)]
     return [
@@ -845,6 +853,7 @@ def review_list(fight: dict, cuts: list[dict]) -> list[str]:
         *(["Weapons stay in the right hand, keep their length, and what breaks stays broken."] if fight.get("props") else []),
         f"The world is right and stays put: {', '.join(fight['world']['landmarks'])}.",
         "Hands are clean, nobody extra walks in, and no writing appears.",
+        *([f"The last shot makes it clear that {names[fight['winner']]} won."] if fight["winner"] in names else []),
         "The ending is quiet, then the announcer asks for the next matchup, clearly and once.",
         *(["Each line is said once, by the correct speaker."] if any(s.get("line") for c in cuts for s in c["shots"]) else []),
     ]
@@ -939,7 +948,7 @@ def check(fight: dict, openart: dict) -> tuple[list[str], list[str], dict[str, s
     shape = check_shape(fight)
     if shape:
         return shape, [], {}
-    results = [check_lengths(fight), check_style(fight), check_cast(fight), check_world(fight), check_youtube(fight),
+    results = [check_lengths(fight), check_style(fight), check_cast(fight), check_world(fight), check_winner(fight), check_youtube(fight),
                check_prompts(fight, picture_prompts(fight, openart), openart)]
     for cut in cuts_of(fight):
         found = [check_timing(cut, openart), check_shots(cut), check_action(cut), check_continuity(cut), check_world_use(cut), check_dialogue(cut), check_ask(cut), check_gore(cut),
