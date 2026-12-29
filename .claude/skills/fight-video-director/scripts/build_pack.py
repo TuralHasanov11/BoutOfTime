@@ -31,6 +31,12 @@ FAMILY_ORDER = (("anime", "anime"), ("comic", "comic"), ("cartoon", "cartoon"), 
                 ("film", "stylized"), ("named_person", "stylized"), ("real_world", "realistic"))
 FAMILY_MEDIUMS = {"anime": {"2d"}, "comic": {"2d"}, "cartoon": {"2d", "3d"}, "game": {"3d"},
                   "stylized": {"2d", "3d"}, "realistic": {"live_action"}}
+# Fighters owned by a franchise fight in that franchise's world, as its source describes it.
+FRANCHISE_ORIGINS = {"anime", "cartoon", "comic", "game", "film"}
+WORLD_BASES = {"canon", "historical", "invented"}
+MIN_LANDMARKS, MAX_LANDMARKS = 2, 4
+MIN_WORLD_FACTS = 2
+MIN_WORLD_SHARE = 0.4  # shots that name a landmark
 ASPECTS = {"16:9", "9:16"}
 SPEAKERS = {"A", "B", "announcer"}
 
@@ -52,7 +58,7 @@ END_SCREEN_MIN = 25  # seconds; YouTube's minimum length
 MAX_LINES = 4
 # Characters for up to 30 seconds; a longer cut may use more in proportion. A 13,000 character prompt for
 # 45 seconds was followed cut for cut.
-LONG_PROMPT = 12000
+LONG_PROMPT = 13000
 EPS = 1e-6
 
 FRAMINGS = (
@@ -99,12 +105,13 @@ def check_shape(fight: dict) -> list[str]:
         return ["fight.json must hold one object"]
     errors = required(fight, {
         "title": str, "aspect": str, "logline": str, "rule": str,
-        "outcome": str, "style": dict, "fighters": list, "arena": dict, "start_frame": str,
+        "outcome": str, "style": dict, "fighters": list, "world": dict, "arena": dict, "start_frame": str,
         "cuts": dict, "sound": str, "youtube": dict,
     }, "fight")
     if errors:
         return errors
     errors += required(fight["style"], {"family": str, "medium": str, "look": str, "avoid": str}, "style")
+    errors += check_world_shape(fight["world"])
     errors += required(fight["arena"], {"place": str, "light": str, "reactive": str}, "arena")
     errors += required(fight["youtube"], {
         "title": str, "hook": str, "tags": list, "thumbnail": str, "pinned_comment": str}, "youtube")
@@ -133,6 +140,23 @@ def check_shape(fight: dict) -> list[str]:
             errors.append(f"cuts {length}: must be a list of shots")
         else:
             errors += check_shot_shapes(shots, f"{length}s: ")
+    return errors
+
+
+def check_world_shape(world: dict) -> list[str]:
+    errors = required(world, {"name": str, "when": str, "basis": str, "landmarks": dict, "details": str}, "world")
+    if errors:
+        return errors
+    for name, look in world["landmarks"].items():
+        if not isinstance(look, str) or not look.strip():
+            errors.append(f"world.landmarks: '{name}' needs a description")
+    facts = world.get("facts", [])
+    if not isinstance(facts, list) or not all(isinstance(f, dict) for f in facts):
+        return errors + ["world.facts: must be a list of objects with 'shows' and 'source'"]
+    for i, fact in enumerate(facts, 1):
+        errors += required(fact, {"shows": str, "source": str}, f"world.facts {i}")
+        if not str(fact.get("source", "")).startswith("https://"):
+            errors.append(f"world.facts {i}: 'source' must be an https link to the page you read")
     return errors
 
 
@@ -360,6 +384,41 @@ def check_style(fight: dict) -> tuple[list[str], list[str]]:
     return errors, []
 
 
+def check_world(fight: dict) -> tuple[list[str], list[str]]:
+    """The world comes from the source: the franchise for famous characters, a real place and time for real fighters."""
+    world, errors = fight["world"], []
+    if world["basis"] not in WORLD_BASES:
+        return [f"world.basis: must be one of {', '.join(sorted(WORLD_BASES))}"], []
+    if (any(f["origin"] in FRANCHISE_ORIGINS for f in fight["fighters"]) and world["basis"] != "canon"
+            and world.get("requested") is not True):
+        errors.append("world.basis: famous characters fight in a canon place from one of their stories; "
+                      "set world.requested to true only if the user asked for another place")
+    if not MIN_LANDMARKS <= len(world["landmarks"]) <= MAX_LANDMARKS:
+        errors.append(f"world.landmarks: give {MIN_LANDMARKS} to {MAX_LANDMARKS}; fewer look like nowhere, more get lost")
+    if world["basis"] != "invented" and len(world.get("facts", [])) < MIN_WORLD_FACTS:
+        errors.append(f"world.facts: give at least {MIN_WORLD_FACTS} with sources, so the place is not made up")
+    return errors, []
+
+
+def check_world_use(fight: dict) -> tuple[list[str], list[str]]:
+    """A world that no shot names stays in the start frame and is gone after the first cut."""
+    landmarks, shots = fight["world"]["landmarks"], fight["shots"]
+    texts = [f"{s.get('where', '')} {s['action']}".lower() for s in shots]
+    warnings = [f"world: no shot names the {name}; put it in a 'where'" for name in landmarks
+                if not any(name.lower() in t for t in texts)]
+    share = sum(any(name.lower() in t for name in landmarks) for t in texts) / len(shots)
+    if share < MIN_WORLD_SHARE:
+        warnings.append(f"world: only {share:.0%} of the shots name a landmark (aim for {MIN_WORLD_SHARE:.0%})")
+    return [], warnings
+
+
+def world_names(fight: dict) -> set[str]:
+    """Names of a franchise place, which prompts describe instead. Real places are named, because it helps the picture."""
+    if fight["world"]["basis"] != "canon":
+        return set()
+    return {part.strip().lower() for part in re.split(r"[,()]", fight["world"]["name"]) if part.strip()}
+
+
 def check_gore(fight: dict) -> tuple[list[str], list[str]]:
     errors = []
     for i, shot in enumerate(fight["shots"], 1):
@@ -388,7 +447,7 @@ def name_tokens(fight: dict) -> set[str]:
 def check_prompts(fight: dict, prompts: dict[str, str], openart: dict) -> tuple[list[str], list[str]]:
     errors, warnings = [], []
     for file, text in prompts.items():
-        leaked = sorted(t for t in name_tokens(fight) if re.search(rf"\b{re.escape(t)}\b", text, re.I))
+        leaked = sorted(t for t in name_tokens(fight) | world_names(fight) if re.search(rf"\b{re.escape(t)}\b", text, re.I))
         if leaked:
             errors.append(f"{file}: contains the name(s) {', '.join(leaked)}; describe the look instead")
     long = LONG_PROMPT * max(1, fight.get("duration", 0) / 30)
@@ -475,6 +534,25 @@ def render_shot(number: int, shot: dict, fighters: dict, before: dict | None = N
     return fill(" ".join(parts), fighters)
 
 
+def render_world(fight: dict, video: bool = False, brief: bool = False) -> str:
+    world = fight["world"]
+    named = f"{world['name']}, {world['when']}. " if world["basis"] == "historical" else ""
+    landmarks = " ".join(f"{name.upper()}: {sentence(look)}" for name, look in world["landmarks"].items())
+    parts = [f"WORLD. {named}{landmarks}"]
+    if not brief:
+        parts.append(f"Close by: {sentence(world['details'])}")
+    if world.get("avoid") and not brief:
+        parts.append(f"Never in this world: {sentence(world['avoid'])}")
+    if brief:
+        parts.append("Same landmarks, same places, every shot.")
+    elif video:
+        parts.append("The landmarks keep their place, size and shape in every shot. A shot that names one shows it clearly behind "
+                     "the fighters; close shots show the things close by. The background never goes blank or generic.")
+    else:
+        parts.append("Draw the world with as much care and detail as the fighters, with every landmark clearly recognizable behind them.")
+    return " ".join(parts)
+
+
 def render_props(cut: dict) -> str:
     """Each prop once, in fixed words. One that appears later says so, or the model shows it too early."""
     lines = []
@@ -523,6 +601,7 @@ def render_video(fight: dict, stand_in: bool = False, references: bool = False) 
             for f, side in ((a, "left"), (b, "right"))),
         f"PLACE. {sentence(fight['arena']['place'])} Light: {sentence(fight['arena']['light'])} "
         f"The place reacts to every hit: {sentence(fight['arena']['reactive'])}",
+        render_world(fight, video=True, brief=references),
         *([render_props(fight)] if fight.get("props") else []),
         *(["FRAMING. Tall 9:16. Stage the fighters on a diagonal, one nearer the camera, so both bodies and whole weapons "
            "stay in frame."] if fight["aspect"] == "9:16" else []),
@@ -578,6 +657,7 @@ def render_start_frame(fight: dict, stand_in: bool = False, pictures: bool = Fal
         f"LEFT, facing right: {a['label'].upper()}. {describe(a)}{first_weapon(fight, 'A')}",
         f"RIGHT, facing left: {b['label'].upper()}. {describe(b)}{first_weapon(fight, 'B')}",
         f"PLACE. {sentence(fight['arena']['place'])} Light: {sentence(fight['arena']['light'])}",
+        render_world(fight),
         "FRAMING. " + sentence(fight["start_frame"]) + " Both full bodies and both pairs of feet visible, hands clearly "
         "drawn, a wide empty gap between the fighters.",
         "No text, no logos, no watermark, no other people in the foreground.",
@@ -732,6 +812,7 @@ def review_list(fight: dict, cuts: list[dict]) -> list[str]:
         f"One {fight['style']['family']} look throughout, with no drift to glossy 3D." if drawn
         else "One look throughout, from the first shot to the last.",
         *(["Weapons stay in the right hand, keep their length, and what breaks stays broken."] if fight.get("props") else []),
+        f"The world is right and stays put: {', '.join(fight['world']['landmarks'])}.",
         "Hands are clean, nobody extra walks in, and no writing appears.",
         "The ending is quiet and the last beat lands.",
         *(["Each line is said once, by the correct speaker."] if any(s.get("line") for c in cuts for s in c["shots"]) else []),
@@ -772,6 +853,16 @@ def subtitles_help(cuts: list[dict]) -> str:
             + blocks)
 
 
+def world_help(fight: dict) -> str:
+    """What is true to the source and what is ours, so comments can be answered."""
+    world = fight["world"]
+    facts = "".join(f'<li>{html.escape(sentence(f["shows"]))} <a href="{html.escape(f["source"])}" target="_blank" rel="noopener">Source</a></li>'
+                    for f in world.get("facts", []))
+    ours = f"<p><b>Our own additions:</b> {html.escape(sentence(world['liberties']))}</p>" if world.get("liberties") else ""
+    return (f"<h3>The world, for the comments</h3><p><b>{html.escape(world['name'])}</b>, {html.escape(sentence(world['when']))}</p>"
+            + (f"<ul>{facts}</ul>" if facts else "") + ours)
+
+
 def render_page(fight: dict, prompts: dict[str, str], openart: dict) -> str:
     v, img, cuts = openart["video"], openart["image"], cuts_of(fight)
     pictures = 2 * img["credits_with_pictures" if pictured(fight) else "credits"]
@@ -792,7 +883,7 @@ def render_page(fight: dict, prompts: dict[str, str], openart: dict) -> str:
 <section><h2><b>3</b> Check it, then upgrade</h2><ul>{"".join(f"<li>{html.escape(r)}</li>" for r in review_list(fight, cuts))}</ul>
 <p>Happy? Upgrade that same draft to 1080p within 14 days, so the fight stays the same. Read the price on the button first; a new 1080p video of this length costs about {finals}.</p>
 <p>Not happy? Tell Claude which length you made, what went wrong and at which second, and you get a corrected pack. Do not just press Generate again.</p></section>
-<section><h2><b>4</b> Post it</h2>{subtitles_help(cuts)}<h3>YouTube</h3>{"".join(copy_block(k, t) for k, t in youtube_fields(fight).items())}{next_bout_help(fight)}
+<section><h2><b>4</b> Post it</h2>{subtitles_help(cuts)}<h3>YouTube</h3>{"".join(copy_block(k, t) for k, t in youtube_fields(fight).items())}{next_bout_help(fight)}{world_help(fight)}
 <p>In YouTube Studio, answer the AI use question for this video.</p></section>
 <section><h2>Backups</h2>{stand_in_help(fight, cuts, prompts)}{backup_help(fight, cuts, prompts, openart)}</section>
 <footer>OpenArt screens and prices checked {html.escape(openart['checked'])}. The price on the Generate button is the one that counts.</footer>
@@ -807,10 +898,10 @@ def check(fight: dict, openart: dict) -> tuple[list[str], list[str], dict[str, s
     shape = check_shape(fight)
     if shape:
         return shape, [], {}
-    results = [check_lengths(fight), check_style(fight), check_cast(fight), check_youtube(fight),
+    results = [check_lengths(fight), check_style(fight), check_cast(fight), check_world(fight), check_youtube(fight),
                check_prompts(fight, picture_prompts(fight, openart), openart)]
     for cut in cuts_of(fight):
-        found = [check_timing(cut, openart), check_shots(cut), check_action(cut), check_continuity(cut), check_dialogue(cut), check_gore(cut),
+        found = [check_timing(cut, openart), check_shots(cut), check_action(cut), check_continuity(cut), check_world_use(cut), check_dialogue(cut), check_gore(cut),
                  check_prompts(cut, video_prompts(cut, openart), openart)]
         results += [tuple([f"{cut['duration']}s: {message}" for message in kind] for kind in result) for result in found]
     return [e for r in results for e in r[0]], [w for r in results for w in r[1]], build_prompts(fight, openart)

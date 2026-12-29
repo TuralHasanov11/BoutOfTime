@@ -1,6 +1,6 @@
 ---
 name: fight-video-director
-description: Turns a versus idea such as "Gojo vs Kakashi", "Samurai vs Janissary" or "Tyson vs Ali" into a complete OpenArt pack for an AI fight video in two lengths, 30 and 45 seconds - story, start frame prompt, a timed shot-by-shot video prompt for each length, settings, credit cost, backups and YouTube text, on one page with Copy buttons. Use it whenever the user names two fighters, asks who would win, wants a fight, battle, versus or crossover video, wants a fight prompt for OpenArt or Kling, or reports what went wrong in a fight take, even if they never say "skill" or "prompt".
+description: Turns a versus idea such as "Gojo vs Kakashi", "Samurai vs Janissary" or "Tyson vs Ali" into a complete OpenArt pack for an AI fight video in two lengths, 30 and 45 seconds - story, a researched canon or historical world, start frame prompt, a timed shot-by-shot video prompt for each length, settings, credit cost, backups and YouTube text, on one page with Copy buttons. Use it whenever the user names two fighters, asks who would win, wants a fight, battle, versus or crossover video, wants a fight prompt for OpenArt or Kling, or reports what went wrong in a fight take, even if they never say "skill" or "prompt".
 ---
 
 # Fight Video Director
@@ -40,7 +40,7 @@ Fighters are described by how they look, not by name. A description controls the
 
 ### 3. Find the story
 
-Read `references/directing.md` now. It holds the craft: the one-rule idea, act structure, how much action, rhythm, camera, impact frames, sound.
+Read `references/directing.md` now. It holds the craft: the one-rule idea, act structure, the world, how much action, rhythm, camera, impact frames, sound.
 
 Before any shots, write:
 
@@ -48,6 +48,7 @@ Before any shots, write:
 2. **The logline**: the whole fight in one sentence. If you cannot, change the rule.
 3. **The turn**: the moment the losing side finds a way to shut the other's power down.
 4. **The ending**: a quiet image that starts an argument in the comments.
+5. **The world**: the exact place and moment. Famous characters fight in a real location from one of their stories, described the way the source describes it (the books first, where there are books). Real fighters get a real place and period. Search for it and open the pages every time, even when you think you know it, because the details and the date are what fans check. See "World" in `references/directing.md`.
 
 ### 4. Write fight.json
 
@@ -65,7 +66,7 @@ Then walk through each cut once, following only the weapons and the ground: who 
 python <skill folder>/scripts/build_pack.py fights/<slug>/fight.json
 ```
 
-Fix every ERROR. Treat a WARN as a question: change it, or have a reason. Then read `prompts/2-video-30s.txt` and `prompts/2-video-45s.txt` once as a director. Can you see each shot? Does each one hand something to the next? Is it always clear who is where? Are both fighters busy in every shot not marked HOLD, and does each `strikes` number match the attacks you named?
+Fix every ERROR. Treat a WARN as a question: change it, or have a reason. Then read `prompts/2-video-30s.txt` and `prompts/2-video-45s.txt` once as a director. Can you see each shot? Does each one hand something to the next? Is it always clear who is where? With the fighters covered up, would a fan still know the place? Are both fighters busy in every shot not marked HOLD, and does each `strikes` number match the attacks you named?
 
 If you cannot run Python, follow the same section order as the example's output and check the limits in the schema yourself. Say that the automatic check did not run.
 
@@ -75,7 +76,7 @@ If OpenArt tools are connected, confirm the model is still listed and check the 
 
 ### 7. Hand it over
 
-Give the user `fight-pack.html`, which has every prompt, setting and link in order. Keep the message short: the rule of the fight in one line, what the 45 second cut adds, the draft cost of each length, the next bout, and anything they must decide. If the next bout has no pack yet, offer to make it.
+Give the user `fight-pack.html`, which has every prompt, setting and link in order. Keep the message short: the rule of the fight in one line, the world and why it fits, what the 45 second cut adds, the draft cost of each length, the next bout, and anything they must decide. If the next bout has no pack yet, offer to make it.
 
 If OpenArt tools are connected, offer to make the start frame for them, with its price. Then they only have to pick it from History. Generate nothing, image or video, until they say yes, because every generation spends their credits.
 
@@ -89,7 +90,7 @@ Suggest at most three rounds. If each take has a different good part, tell them 
 
 ## Reference files
 
-- `references/directing.md`: story, rhythm, camera, looks, sound, and fixes. Read for every fight.
+- `references/directing.md`: story, world, rhythm, camera, looks, sound, and fixes. Read for every fight.
 - `references/audience.md`: how famous fights lead viewers to original ones. Read for every fight with famous fighters, and when the user asks what to make next.
 - `references/fight-schema.md`: every field of `fight.json` and what the checker enforces.
 - `references/example-fight.json`: a complete fight that passes.

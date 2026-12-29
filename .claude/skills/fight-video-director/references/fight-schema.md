@@ -26,7 +26,15 @@ Refer to the fighters as `{A}` and `{B}` in `logline`, `rule`, `start_frame` and
 | `fighters[].stand_in` | Optional, and left out by default. Only when OpenArt refused the fight or the user asks for new characters. `label`, `look`, `outfit` of a new character who can perform the same shots. Change hair, face, silhouette and costume, not just the color. Add `hidden`, `power` or `color` here only if they should differ too |
 | `props` | Every weapon or object in a hand: `{"gold sword": "description with a size"}`. A broken or changed one is a separate entry. The start frame shows what shot 1 `holds`, so leave weapons out of `outfit`. Not needed for unarmed fights |
 | `arena.place`, `arena.light`, `arena.reactive` | Where, light, how it shows force |
-| `start_frame` | Poses, distance, camera height |
+| `start_frame` | Poses, distance, camera height, and the landmark seen between the fighters |
+| `world.name`, `world.when` | The place and its moment: `Itsukushima, Japan` and `1550s, low tide at dawn`. Printed in prompts only for a historical place |
+| `world.basis` | `canon` (from a franchise), `historical` (a real place) or `invented`. Famous characters need `canon` |
+| `world.landmarks` | Two to four: `{"sea gate": "shape, material, color and where it stands"}`. Use the same names in `where` |
+| `world.details` | Small things near the fighters, for close shots |
+| `world.avoid` | Optional. What does not belong: wrong century, wrong country, things not built yet |
+| `world.facts` | List of `{"shows": "what you found, in your own words", "source": "https://..."}`. At least two, unless invented. Shown on the page, not in prompts |
+| `world.liberties` | Optional. What you made up or could not confirm. Shown on the page |
+| `world.requested` | Optional. `true` only when the user asked for a place outside the franchise |
 | `cuts` | One shot list per length: `{"30": [shots], "45": [shots]}`. The key is the length in whole seconds, 3 to 45. Write both unless the user asked for one length. Everything outside `cuts` is shared, so it must be true for both |
 | `sound` | The sound bed and key effects. "No music" is added for you |
 | `next_bout` | `title` of an original fight, and a one-line `bridge` to it. Required unless both fighters are `real_world`. See audience.md |
@@ -41,7 +49,7 @@ If there are stand-ins, they use the same shots, so do not mention clothing or h
   "start": 4.0, "end": 6.2,
   "beat": "exchange", "strikes": 3,
   "camera": "LOW ANGLE MEDIUM, fast tracking right",
-  "where": "wet sand beside the black rock",
+  "where": "wet sand, sea gate behind",
   "holds": {"A": "empty hands", "B": "short staff"},
   "action": "{B} whips a kick at the head. {A} ducks under it, drives a palm into {B}'s guard and follows with a knee that sends him skidding back three metres, heels cutting two lines in the sand.",
   "change": "{B} has lost the staff in the surf",
@@ -52,7 +60,7 @@ If there are stand-ins, they use the same shots, so do not mention clothing or h
 }
 ```
 
-`beat` is `exchange`, `move` or `hold`; see "Action" in directing.md. `strikes` is needed on exchanges: count every attack named in `action`, whether it lands or not. `where` is the ground and one landmark, in a few words. `holds` is what each fighter has in hand when the shot starts: a name from `props`, a list of names, or `empty hands`. `change` describes the result when hands, weapons or the place are different at the end; the next shot's `holds` must match it. `impact`, `line` and `sound` are optional. `cut_on` is needed on every shot but the last. `speaker` is `A`, `B` or `announcer`.
+`beat` is `exchange`, `move` or `hold`; see "Action" in directing.md. `strikes` is needed on exchanges: count every attack named in `action`, whether it lands or not. `where` is the ground and one landmark, in a few words, using a name from `world.landmarks` when that shot looks toward it. `holds` is what each fighter has in hand when the shot starts: a name from `props`, a list of names, or `empty hands`. `change` describes the result when hands, weapons or the place are different at the end; the next shot's `holds` must match it. `impact`, `line` and `sound` are optional. `cut_on` is needed on every shot but the last. `speaker` is `A`, `B` or `announcer`.
 
 ## What the checker enforces
 
@@ -62,12 +70,13 @@ If there are stand-ins, they use the same shots, so do not mention clothing or h
 - At least 55% of the time is exchanges, at most 30% is holds, and no two holds touch. The first hold is at most 2 seconds, the last 4, any other 1.5.
 - With `props`: every shot has `holds`, names exist, nobody shares a prop, and hands never change between shots without a `change`. A warning over three changes.
 - A warning when weapons are used without `props`, or a shot has no `where`.
+- Every fight has a `world` with landmarks, and sources unless it is invented. Famous characters get a canon place. A warning when a landmark is never named in a cut, or fewer than 40% of its shots name one.
 - At least 0.7 strikes a second over the whole video, at most 2.5 a second in one shot.
 - Every camera names a framing, and no two shots in a row share a camera.
 - At most 4 impact frames, only in 2D. At most 4 spoken lines. Speech stays under 2.6 words, or 7 Japanese characters, per second.
 - The look matches the matchup, unless `style.requested` is true.
 - Realistic only when both fighters are `real_world`.
 - A famous matchup names its next bout.
-- No gore words. No names in prompts, except for `real_world` fighters.
+- No gore words. No names in prompts, except for `real_world` fighters and historical places.
 - A named person never has a spoken line.
 - Prompt length within OpenArt's limit. Title and tags within YouTube's.
