@@ -1,0 +1,728 @@
+{
+  "title": "Samurai vs Viking",
+  "aspect": "16:9",
+  "logline": "{B} holds a narrow bridge alone, and {A} has to get past an axe that sweeps it from edge to edge.",
+  "rule": "On a narrow bridge there is no way around the long axe. {A} can only pass by stepping in behind each swing, before it comes round again. {B} wears no armour, so one clean cut would end it.",
+  "winner": "B",
+  "outcome": "{B} wins and nobody crosses the bridge. {A} learns to step in behind every big swing, and it works until {B} uses the habit as bait: he stops the same swing halfway, hooks {A}'s ankle with the axe and stands over him. Fans of {A} can argue that he solved the axe, came within a finger's width twice, and was fighting on foot in a horse archer's heavy armour with only one arrow.",
+  "style": {
+    "family": "realistic",
+    "medium": "live_action",
+    "look": "Photorealistic period war film on 35mm, real iron, silk and lacquer, weathered timber, sweat on skin",
+    "avoid": "video game look, plastic skin, weightless weapons, horned viking helmet, extra soldiers",
+    "motion": "Fast and heavy, real weapon weight, the axe pulling the body round with it"
+  },
+  "fighters": [
+    {
+      "name": "Samurai",
+      "origin": "real_world",
+      "label": "Samurai",
+      "look": "Japanese man of about thirty, lean, sharp cheekbones, thin moustache, small chin beard, dark focused eyes",
+      "outfit": "Iron helmet with a wide flared neck guard and two short flat golden horns, face uncovered, boxy armour of small black plates laced with vermilion silk, two big rectangular vermilion shoulder guards, panelled armour skirt, cream trousers, black shin guards, dark fur shoes, long black scabbard at the left hip",
+      "voice": "low, clipped, breath held then released",
+      "power": "waits for the swing to pass, then steps in with fast two-handed cuts",
+      "color": "vermilion red"
+    },
+    {
+      "name": "Viking",
+      "origin": "real_world",
+      "label": "Viking huscarl",
+      "look": "Norwegian man of about forty, very tall and broad, long braided blond beard, sunburnt weathered face, pale eyes",
+      "outfit": "Plain conical iron helmet with a nose guard, no horns, no armour, knee-length deep blue wool tunic with sleeves pushed up, silver ring on the right forearm, grey leg wraps, brown leather ankle boots",
+      "voice": "deep, unhurried, a growl on every swing",
+      "power": "huge two-handed axe sweeps from edge to edge, hooks with the horn of the blade",
+      "color": "deep blue"
+    }
+  ],
+  "props": {
+    "tall bow": "black lacquered Japanese longbow, taller than he is, gripped well below the middle, one arrow on the string",
+    "curved sword": "slender single-edged Japanese sword with a deep curve, blade as long as his leg, black grip, small round guard",
+    "long axe": "two-handed Danish axe, plain ash haft as tall as his chest, broad thin crescent blade as wide as two hands, pointed lower horn"
+  },
+  "world": {
+    "name": "Stamford Bridge, Yorkshire, England",
+    "when": "25 September 1066, hot midday",
+    "basis": "historical",
+    "landmarks": {
+      "timber bridge": "one narrow bridge of grey planks with finger-wide gaps, two men wide, no handrails, on thick log legs, a man's height above a slow, knee-deep brown river, running left to right",
+      "oak post": "one man-high squared oak post, thick as a man's waist, on the far edge at the left end of the bridge",
+      "willows": "far left behind the Samurai, silver-green willows on a low grassy bank",
+      "bare green rise": "far right behind the Viking, one long, low, treeless meadow hill"
+    },
+    "details": "wooden pegs, reeds",
+    "avoid": "stone bridge, modern road, houses, castle, ships, Japanese buildings",
+    "facts": [
+      {
+        "shows": "One Norwegian held the bridge alone. An arrow shot at him did nothing. That is why the fight opens with one",
+        "source": "https://historicengland.org.uk/content/docs/listing/battlefields/stamford-bridge"
+      },
+      {
+        "shows": "The story implies a narrow wooden bridge. Willows and alders probably lined the river, with meadow and pasture on the flood plain",
+        "source": "https://historicengland.org.uk/content/docs/listing/battlefields/stamford-bridge"
+      },
+      {
+        "shows": "Natural sandstone in the river bed makes a crossing in as little as two feet of water, so men can fight in it",
+        "source": "https://historicengland.org.uk/content/docs/listing/battlefields/stamford-bridge"
+      },
+      {
+        "shows": "It was a very hot, sunny day, and the Norwegians had left their mail shirts at the ships. That is why the Viking has a helmet but no armour",
+        "source": "https://historicengland.org.uk/content/docs/listing/battlefields/stamford-bridge"
+      },
+      {
+        "shows": "Henry of Huntingdon says the lone man cut down more than forty English with a battle-axe, until someone came by boat and thrust a spear up through the floor of the bridge. The 45 second cut plays with that moment",
+        "source": "https://saga1066.blogspot.com/2021/12/henry-of-huntingdon.html"
+      },
+      {
+        "shows": "Two-handed Danish axes had a broad, very thin blade with an edge of about 20 to 30 cm and a haft of roughly a metre",
+        "source": "https://en.wikipedia.org/wiki/Dane_axe"
+      },
+      {
+        "shows": "The curved head could hook an ankle, a limb or a shield. This decides the fight",
+        "source": "https://hurstwic.org/history/articles/manufacturing/text/viking_axe.htm"
+      },
+      {
+        "shows": "A huscarl was a free man in the paid service of a lord. The word is Old Norse, and Norwegian kings kept such retainers too",
+        "source": "https://en.wikipedia.org/wiki/Housecarl"
+      },
+      {
+        "shows": "Samurai of this time already wore the boxy great armour, made for archers on horseback. It weighed about 30 kg and got in the way of sword fighting on foot",
+        "source": "https://en.wikipedia.org/wiki/O-yoroi"
+      },
+      {
+        "shows": "Their sword was the curved tachi, hung edge down from the belt, not the later katana",
+        "source": "https://en.wikipedia.org/wiki/Tachi"
+      },
+      {
+        "shows": "The two could have been alive together: a long war in northern Japan ended in 1062, four years before this battle",
+        "source": "https://en.wikipedia.org/wiki/Former_Nine_Years%27_War"
+      }
+    ],
+    "liberties": "The meeting is invented: no samurai was in England in 1066. Nobody knows exactly where the bridge stood or how it looked, so the oak post, the missing handrails and its height are ours. One English source gives the lone Norwegian a coat of mail; we follow the saga and leave it off. The sources do not call him a huscarl; that is your idea for him. Golden helmet horns were for high-ranking warriors and may be a little early. The Viking's line is spoken in modern Icelandic, the closest living language to Old Norse. Both men are nameless"
+  },
+  "arena": {
+    "place": "A narrow plank bridge over a shallow river in open meadows, no other people",
+    "light": "Hard midday sun, short shadows, heat haze",
+    "reactive": "dust jumps out of the planks, chips fly from the haft"
+  },
+  "start_frame": "Eye-level wide shot from the riverbank, the whole bridge side-on. {A} stands side-on at the left end beside the oak post, tall bow fully drawn, arrow aimed right. {B} stands side-on just right of the middle, feet wide, the long axe held across his body in both hands. Eight metres of bare planks between them, the brown river below and the bare green rise in the distance",
+  "ask": "Which two warriors should cross paths next?",
+  "cuts": {
+    "30": [
+      {
+        "start": 0,
+        "end": 1.6,
+        "beat": "hold",
+        "camera": "EYE-LEVEL WIDE, fast push-in",
+        "where": "left end of the timber bridge, oak post beside {A}",
+        "holds": {
+          "A": "tall bow",
+          "B": "long axe"
+        },
+        "action": "{A} stands at the left end with the tall bow fully drawn, his only arrow on the string. {B} is already walking at him down the middle of the planks, rolling the long axe over in his hands.",
+        "sound": "bowstring creaking, boots on planks",
+        "cut_on": "{A}'s fingers letting go of the string"
+      },
+      {
+        "start": 1.6,
+        "end": 3.6,
+        "beat": "exchange",
+        "strikes": 1,
+        "camera": "MEDIUM on {B}, handheld push-in",
+        "where": "middle of the timber bridge",
+        "holds": {
+          "A": "tall bow",
+          "B": "long axe"
+        },
+        "action": "{B} snaps the flat of the axe blade up in front of his face, the arrow cracks off the iron and spins away over the edge of the bridge. He keeps walking.",
+        "change": "{A} has dropped the tall bow into the river, gone for good, and holds the curved sword in both hands",
+        "line": {
+          "speaker": "B",
+          "text": "Enginn kemst yfir.",
+          "translation": "No one gets across.",
+          "delivery": "deep and calm, in Icelandic"
+        },
+        "sound": "a metallic crack, then steel sliding free",
+        "cut_on": "{B}'s boot stamping down on the next plank"
+      },
+      {
+        "start": 3.6,
+        "end": 5.8,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM WIDE side view, fast tracking right",
+        "where": "timber bridge, brown river below",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{A} sprints in and cuts high at the head. {B} leans out of it and sweeps the long axe waist-high across the whole width of the bridge, then straight back again. {A} jolts to a stop and bends away from both.",
+        "sound": "two deep whooshes",
+        "cut_on": "the axe head whistling past {A}'s armour"
+      },
+      {
+        "start": 5.8,
+        "end": 8.0,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "HIGH ANGLE WIDE, fast tracking left",
+        "where": "timber bridge from above",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{B} drives {A} back left with three heavy sweeps from edge to edge. {A} knocks the first aside, ducks the second and hops back from the third, chopping once at the haft.",
+        "sound": "heavy whooshes, one crack of steel on wood",
+        "cut_on": "{A}'s heel reaching the oak post"
+      },
+      {
+        "start": 8.0,
+        "end": 9.8,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "CLOSE TWO-SHOT, handheld",
+        "where": "left end of the timber bridge, beside the oak post",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{B} hooks the lower horn of the axe behind {A}'s big shoulder guard and hauls him forward off balance. {A} slashes at the leading hand. {B} pulls it away and rams the butt of the haft into his chest.",
+        "sound": "a grunt, a hollow thump",
+        "cut_on": "{A} thudding back against the oak post"
+      },
+      {
+        "start": 9.8,
+        "end": 11.6,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "LOW ANGLE MEDIUM, whip pan left",
+        "where": "left end of the timber bridge, oak post filling the edge",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{B} swings flat and huge at the head. {A} drops under it and the axe bites deep into the post. {A} slashes up from his crouch and {B} jerks his chin back, both fists still on the haft.",
+        "sound": "a massive wooden thunk",
+        "cut_on": "{B}'s fists heaving at the haft"
+      },
+      {
+        "start": 11.6,
+        "end": 12.8,
+        "beat": "hold",
+        "camera": "CLOSE-UP on {A}, fast push-in",
+        "where": "beside the oak post, axe head buried in it",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "The axe head is stuck in the oak post in front, {B}'s fists wrenching at the haft. Behind it {A}'s eyes narrow and he is already stepping in.",
+        "line": {
+          "speaker": "A",
+          "text": "「見えた。」",
+          "translation": "I see it.",
+          "delivery": "quiet, out of breath, in Japanese"
+        },
+        "sound": "wood creaking, everything else muffled",
+        "cut_on": "{A}'s shoulder dropping"
+      },
+      {
+        "start": 12.8,
+        "end": 15.0,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM WIDE side view, fast tracking right",
+        "where": "beside the oak post, moving to the middle of the bridge",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{B} tears the axe free as {A} pours in high cut, low cut, high cut. {B} catches all three on the haft held crosswise in both fists. {A} rams him with the big shoulder guard and drives him back to the right.",
+        "sound": "three quick cracks, a heavy bump",
+        "cut_on": "{B}'s boots skidding on the planks"
+      },
+      {
+        "start": 15.0,
+        "end": 17.2,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW ANGLE MEDIUM, fast tracking right",
+        "where": "timber bridge, willows far left",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{B} sweeps wide. {A} sways back, lets the axe head pass and steps in right behind it with two cuts. {B} jams the first with the haft and kicks {A} in the belly.",
+        "sound": "a deep whoosh, a crack, a boot on armour",
+        "cut_on": "the kick shoving {A} back a step"
+      },
+      {
+        "start": 17.2,
+        "end": 19.2,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "CLOSE TWO-SHOT in profile, handheld push-in",
+        "where": "middle of the timber bridge",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "Sword locked against haft. {B} butts him with the iron helmet and drives in a knee. {A} cracks the sword hilt against {B}'s jaw and slams an elbow into his ribs.",
+        "sound": "an iron clonk, thumps, growling",
+        "cut_on": "the locked weapons springing apart"
+      },
+      {
+        "start": 19.2,
+        "end": 21.4,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "WIDE side view, fast tracking right",
+        "where": "middle of the timber bridge, bare green rise far right",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{B} sweeps again, bigger. Again {A} waits, ducks, and is inside before it comes round. He cuts at chest and shoulder. {B} bends away from each by a finger's width, stumbling back right.",
+        "sound": "a deep whoosh, two thin whistles",
+        "cut_on": "{B}'s back foot catching itself"
+      },
+      {
+        "start": 21.4,
+        "end": 22.6,
+        "beat": "hold",
+        "camera": "CLOSE-UP on {B}, fast push-in",
+        "where": "middle of the timber bridge, bare green rise behind",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{B} breathes hard. His upper hand slides down the haft, and he winds up for the same wide sweep once more.",
+        "sound": "near silence, one breath",
+        "cut_on": "the axe starting to move"
+      },
+      {
+        "start": 22.6,
+        "end": 25.0,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW WIDE side view, fast tracking right",
+        "where": "middle of the timber bridge, brown river below",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{B} starts the same wide sweep. {A} steps in behind it, sword raised, cutting down. The sweep stops dead halfway. {B} drops the axe low, hooks its horn behind {A}'s front ankle and heaves. {A}'s leg flies up and he crashes flat on his back on the planks.",
+        "sound": "a whoosh cut short, a huge crash on wood",
+        "cut_on": "{A}'s armour slamming onto the planks"
+      },
+      {
+        "start": 25.0,
+        "end": 26.0,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "HIGH ANGLE MEDIUM, fast push-in",
+        "where": "middle of the timber bridge, planks filling the view",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{A} on his back slashes up at the knee. {B} stamps his boot on the flat of the curved sword, pinning it to the planks, and chops down. The axe stops a hand's width above the chest armour, touching nothing.",
+        "sound": "a stamp, a whoosh, then nothing",
+        "cut_on": "the axe edge stopping dead"
+      },
+      {
+        "start": 26.0,
+        "end": 30.0,
+        "beat": "hold",
+        "camera": "MEDIUM WIDE side view, slow push-in",
+        "where": "middle of the timber bridge, bare green rise behind",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{A} lies on his back at the left, {B} stands over him at the right. {A} looks at the axe edge, opens his hand and lets the pinned sword go, then lowers his chin. {B} lays the axe on his shoulder and stays standing, still blocking the bridge.",
+        "change": "{A}'s hands are empty, the curved sword lies on the planks under {B}'s boot",
+        "sound": "river, slow breathing"
+      }
+    ],
+    "45": [
+      {
+        "start": 0,
+        "end": 1.6,
+        "beat": "hold",
+        "camera": "EYE-LEVEL WIDE, fast push-in",
+        "where": "left end of the timber bridge, oak post beside {A}",
+        "holds": {
+          "A": "tall bow",
+          "B": "long axe"
+        },
+        "action": "{A} stands at the left end with the tall bow fully drawn, his only arrow on the string. {B} is already walking at him down the middle of the planks, rolling the long axe over in his hands.",
+        "sound": "bowstring creaking, boots on planks",
+        "cut_on": "{A}'s fingers letting go of the string"
+      },
+      {
+        "start": 1.6,
+        "end": 3.6,
+        "beat": "exchange",
+        "strikes": 1,
+        "camera": "MEDIUM on {B}, handheld push-in",
+        "where": "middle of the timber bridge",
+        "holds": {
+          "A": "tall bow",
+          "B": "long axe"
+        },
+        "action": "{B} snaps the flat of the axe blade up in front of his face, the arrow cracks off the iron and spins away over the edge of the bridge. He keeps walking.",
+        "change": "{A} has dropped the tall bow into the river, gone for good, and holds the curved sword in both hands",
+        "line": {
+          "speaker": "B",
+          "text": "Enginn kemst yfir.",
+          "translation": "No one gets across.",
+          "delivery": "deep and calm, in Icelandic"
+        },
+        "sound": "a metallic crack, then steel sliding free",
+        "cut_on": "{B}'s boot stamping down on the next plank"
+      },
+      {
+        "start": 3.6,
+        "end": 5.8,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM WIDE side view, fast tracking right",
+        "where": "timber bridge, brown river below",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{A} sprints in and cuts high at the head. {B} leans out of it and sweeps the long axe waist-high across the whole width of the bridge, then straight back again. {A} jolts to a stop and bends away from both.",
+        "sound": "two deep whooshes",
+        "cut_on": "the axe head whistling past {A}'s armour"
+      },
+      {
+        "start": 5.8,
+        "end": 8.0,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "HIGH ANGLE WIDE, fast tracking left",
+        "where": "timber bridge from above",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{B} drives {A} back left with three heavy sweeps from edge to edge. {A} knocks the first aside, ducks the second and hops back from the third, chopping once at the haft.",
+        "sound": "heavy whooshes, one crack of steel on wood",
+        "cut_on": "{A}'s heel reaching the oak post"
+      },
+      {
+        "start": 8.0,
+        "end": 9.8,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "CLOSE TWO-SHOT, handheld",
+        "where": "left end of the timber bridge, beside the oak post",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{B} hooks the lower horn of the axe behind {A}'s big shoulder guard and hauls him forward off balance. {A} slashes at the leading hand. {B} pulls it away and rams the butt of the haft into his chest.",
+        "sound": "a grunt, a hollow thump",
+        "cut_on": "{A} thudding back against the oak post"
+      },
+      {
+        "start": 9.8,
+        "end": 11.6,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "LOW ANGLE MEDIUM, whip pan left",
+        "where": "left end of the timber bridge, oak post filling the edge",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{B} swings flat and huge at the head. {A} drops under it and the axe bites deep into the post. {A} slashes up from his crouch and {B} jerks his chin back, both fists still on the haft.",
+        "sound": "a massive wooden thunk",
+        "cut_on": "{B}'s fists heaving at the haft"
+      },
+      {
+        "start": 11.6,
+        "end": 12.8,
+        "beat": "hold",
+        "camera": "CLOSE-UP on {A}, fast push-in",
+        "where": "beside the oak post, axe head buried in it",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "The axe head is stuck in the oak post in front, {B}'s fists wrenching at the haft. Behind it {A}'s eyes narrow and he is already stepping in.",
+        "line": {
+          "speaker": "A",
+          "text": "「見えた。」",
+          "translation": "I see it.",
+          "delivery": "quiet, out of breath, in Japanese"
+        },
+        "sound": "wood creaking, everything else muffled",
+        "cut_on": "{A}'s shoulder dropping"
+      },
+      {
+        "start": 12.8,
+        "end": 15.0,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM WIDE side view, fast tracking right",
+        "where": "beside the oak post, moving to the middle of the bridge",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{A} cuts at the hands. {B} lets go of the haft just in time and the axe stays stuck in the oak post. {A} chases him with three more cuts, high, low, high. Bare-handed, {B} leans, hops and ducks, backing away to the right.",
+        "change": "the long axe stays stuck in the oak post at the left end; {B}'s hands are empty",
+        "sound": "four fast whistles of steel, boots drumming on wood",
+        "cut_on": "{B}'s empty hands opening"
+      },
+      {
+        "start": 15.0,
+        "end": 17.4,
+        "beat": "exchange",
+        "strikes": 5,
+        "camera": "LOW ANGLE MEDIUM, handheld push-in",
+        "where": "middle of the timber bridge, bare green rise behind",
+        "holds": {
+          "A": "curved sword",
+          "B": "empty hands"
+        },
+        "action": "{A} cuts down with his full weight. {B} dives under it, slams a shoulder into his belly, punches twice at the armoured side, then runs him back to the left and lifts him off his feet. {A} hammers the sword hilt on his back.",
+        "sound": "a thud, knuckles on lacquer, a roar",
+        "cut_on": "{A}'s feet leaving the planks"
+      },
+      {
+        "start": 17.4,
+        "end": 18.6,
+        "beat": "move",
+        "camera": "EXTREME WIDE from the riverbank, fast tracking down",
+        "where": "left end of the timber bridge, willows far left",
+        "holds": {
+          "A": "curved sword",
+          "B": "empty hands"
+        },
+        "action": "Locked together, both men topple off the near edge of the bridge and hit the river side by side. The splash drops at once and both are already up on their knees, {A} left, {B} right.",
+        "change": "both stand knee-deep in the river in front of the bridge; {A} still holds the curved sword, {B}'s hands are empty",
+        "sound": "a shout, one big splash",
+        "cut_on": "both men rising out of the water"
+      },
+      {
+        "start": 18.6,
+        "end": 21.0,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM WIDE side view, fast tracking right",
+        "where": "knee-deep in the river, oak post on the bridge above",
+        "holds": {
+          "A": "curved sword",
+          "B": "empty hands"
+        },
+        "action": "Water streaming off his armour, {A} wades in with a rising cut and a backhand cut. {B} twists away from both, catches the sword wrist in his left hand and punches with his right.",
+        "sound": "heavy splashing, two whistles, a slap of wet leather",
+        "cut_on": "{B}'s fist closing on the wrist"
+      },
+      {
+        "start": 21.0,
+        "end": 23.2,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "CLOSE TWO-SHOT, handheld tracking left",
+        "where": "knee-deep in the river, against a leg of the timber bridge",
+        "holds": {
+          "A": "curved sword",
+          "B": "empty hands"
+        },
+        "action": "{B} swings {A} by the wrist into a thick wooden leg of the bridge and drives in a knee. {A} butts him with the helmet, tears his sword arm free and knocks him back with an elbow.",
+        "sound": "a wooden boom, a clonk, water slapping",
+        "cut_on": "{B} reeling against the edge of the bridge"
+      },
+      {
+        "start": 23.2,
+        "end": 24.6,
+        "beat": "move",
+        "camera": "WIDE, whip pan up",
+        "where": "river to the timber bridge, oak post at the left end",
+        "holds": {
+          "A": "curved sword",
+          "B": "empty hands"
+        },
+        "action": "{B} grabs the edge of the bridge above him and heaves himself up onto the planks just right of the oak post, both hands clamping on the stuck axe. Below, {A} wades in under the bridge.",
+        "change": "{B} stands on the bridge just right of the oak post, both hands on the long axe, still stuck in the post; {A} stands in the river under the planks",
+        "sound": "water pouring off cloth, boots on wood",
+        "cut_on": "{B}'s wet boots landing on the planks"
+      },
+      {
+        "start": 24.6,
+        "end": 25.8,
+        "beat": "hold",
+        "camera": "EXTREME CLOSE-UP on {A}'s eyes, fast push-in",
+        "where": "in the shade under the timber bridge",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "Stripes of sunlight fall through the gaps between the planks onto {A}'s face. The shadow of {B}'s boots slides across it. His eyes follow it.",
+        "sound": "dripping water, planks groaning overhead",
+        "cut_on": "the shadow stopping"
+      },
+      {
+        "start": 25.8,
+        "end": 28.0,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW ANGLE MEDIUM at plank level, handheld",
+        "where": "timber bridge beside the oak post",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "The curved sword stabs straight up through the gaps between the planks, three times, each closer to {B}'s boots. He hops left, right, back, never letting go, and on the last hop the axe tears out of the oak post.",
+        "change": "{B} holds the long axe free in both hands",
+        "sound": "three sharp scrapes of steel through wood, a crack",
+        "cut_on": "the axe coming free"
+      },
+      {
+        "start": 28.0,
+        "end": 30.0,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM WIDE, fast tracking right",
+        "where": "left end of the timber bridge, willows behind",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{A} bursts up the grassy bank onto the left end of the bridge and cuts twice on the run. {B} turns the first with the haft, steps back from the second and answers with a sweep from edge to edge.",
+        "change": "{A} is back on the bridge, left of {B}",
+        "sound": "wet armour rattling, a crack, a deep whoosh",
+        "cut_on": "the sweep coming round"
+      },
+      {
+        "start": 30.0,
+        "end": 32.2,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW ANGLE MEDIUM, fast tracking right",
+        "where": "timber bridge, willows far left",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{B} sweeps wide. {A} sways back, lets the axe head pass and steps in right behind it with two cuts. {B} jams the first with the haft and kicks {A} in the belly.",
+        "sound": "a deep whoosh, a crack, a boot on armour",
+        "cut_on": "the kick shoving {A} back a step"
+      },
+      {
+        "start": 32.2,
+        "end": 34.2,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "CLOSE TWO-SHOT in profile, handheld push-in",
+        "where": "middle of the timber bridge",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "Sword locked against haft. {B} butts him with the iron helmet and drives in a knee. {A} cracks the sword hilt against {B}'s jaw and slams an elbow into his ribs.",
+        "sound": "an iron clonk, thumps, growling",
+        "cut_on": "the locked weapons springing apart"
+      },
+      {
+        "start": 34.2,
+        "end": 36.4,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "WIDE side view, fast tracking right",
+        "where": "middle of the timber bridge, bare green rise far right",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{B} sweeps again, bigger. Again {A} waits, ducks, and is inside before it comes round. He cuts at chest and shoulder. {B} bends away from each by a finger's width, stumbling back right.",
+        "sound": "a deep whoosh, two thin whistles",
+        "cut_on": "{B}'s back foot catching itself"
+      },
+      {
+        "start": 36.4,
+        "end": 37.6,
+        "beat": "hold",
+        "camera": "CLOSE-UP on {B}, fast push-in",
+        "where": "middle of the timber bridge, bare green rise behind",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{B} breathes hard. His upper hand slides down the haft, and he winds up for the same wide sweep once more.",
+        "sound": "near silence, one breath",
+        "cut_on": "the axe starting to move"
+      },
+      {
+        "start": 37.6,
+        "end": 40.0,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW WIDE side view, fast tracking right",
+        "where": "middle of the timber bridge, brown river below",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{B} starts the same wide sweep. {A} steps in behind it, sword raised, cutting down. The sweep stops dead halfway. {B} drops the axe low, hooks its horn behind {A}'s front ankle and heaves. {A}'s leg flies up and he crashes flat on his back on the planks.",
+        "sound": "a whoosh cut short, a huge crash on wood",
+        "cut_on": "{A}'s armour slamming onto the planks"
+      },
+      {
+        "start": 40.0,
+        "end": 41.0,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "HIGH ANGLE MEDIUM, fast push-in",
+        "where": "middle of the timber bridge, planks filling the view",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{A} on his back slashes up at the knee. {B} stamps his boot on the flat of the curved sword, pinning it to the planks, and chops down. The axe stops a hand's width above the chest armour, touching nothing.",
+        "sound": "a stamp, a whoosh, then nothing",
+        "cut_on": "the axe edge stopping dead"
+      },
+      {
+        "start": 41.0,
+        "end": 45.0,
+        "beat": "hold",
+        "camera": "MEDIUM WIDE side view, slow push-in",
+        "where": "middle of the timber bridge, bare green rise behind",
+        "holds": {
+          "A": "curved sword",
+          "B": "long axe"
+        },
+        "action": "{A} lies on his back at the left, {B} stands over him at the right. {A} looks at the axe edge, opens his hand and lets the pinned sword go, then lowers his chin. {B} lays the axe on his shoulder and stays standing, still blocking the bridge.",
+        "change": "{A}'s hands are empty, the curved sword lies on the planks under {B}'s boot",
+        "sound": "river, slow breathing"
+      }
+    ]
+  },
+  "sound": "Slow river, hot wind, boots booming on planks, deep axe whooshes, thin sword whistles. Near silence for the last image",
+  "youtube": {
+    "title": "Samurai vs Viking: Who Would Win?",
+    "hook": "One viking is holding this bridge alone. The samurai has one arrow, one sword, and has to cross it.",
+    "tags": [
+      "bout of time",
+      "who would win",
+      "samurai vs viking",
+      "viking vs samurai",
+      "samurai",
+      "viking",
+      "huscarl",
+      "dane axe",
+      "katana vs axe",
+      "stamford bridge",
+      "1066",
+      "historical warriors",
+      "warrior vs warrior",
+      "AI fight"
+    ],
+    "thumbnail": "The Samurai's golden-horned helmet and curved sword on the left, the Viking's blond beard and huge axe blade on the right, the narrow bridge between them. Text: ONE BRIDGE",
+    "pinned_comment": "The chronicles say one Norwegian held this bridge alone in 1066. How would you have got past that axe?"
+  }
+}
