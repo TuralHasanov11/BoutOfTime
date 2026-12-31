@@ -1,0 +1,751 @@
+{
+  "title": "Ninja vs Pirate",
+  "aspect": "16:9",
+  "logline": "{A} slips aboard a raider's ship to stop {B}, who is stronger, meaner and at home on every plank of it.",
+  "rule": "{B} is stronger and fights dirty, so he wins the straight exchanges. {A} cannot beat the man, so between blows he studies the ship: the rope, the cleat, the heavy net overhead.",
+  "winner": "A",
+  "outcome": "{A} wins. {B} gets one boot inside a loose ring of rope, {A} cuts the cord that ties off the same rope, the cargo net at its other end falls and {B} is hoisted into the air upside down on his own ship. Fans of {B} can argue that he won most of the exchanges, and that in the 45 second cut he even saw the trick coming the first time.",
+  "style": {
+    "family": "realistic",
+    "medium": "live_action",
+    "look": "Photorealistic period adventure film on 35mm, real linen, oak and steel, weathered skin",
+    "avoid": "video game look, plastic skin, weightless movement, tricorne hat, skull flag, extra people",
+    "motion": "Fast and heavy, real weapon weight, quick footwork against big brawling swings"
+  },
+  "fighters": [
+    {
+      "name": "Ninja",
+      "origin": "real_world",
+      "label": "Hooded ninja",
+      "look": "Japanese man of about thirty, small, lean, only dark watchful eyes and black brows visible",
+      "outfit": "Dark indigo hood and face wrap, dark indigo crossed jacket, black cloth belt, dark indigo trousers bound below the knee, pale grey forearm wraps, straw sandals over dark split-toe socks",
+      "voice": "quiet, dry, sharp breaths",
+      "power": "speed, rolls, smoke and using whatever is around him",
+      "color": "dark indigo"
+    },
+    {
+      "name": "Pirate",
+      "origin": "real_world",
+      "label": "Red-bearded pirate",
+      "look": "English man of about forty, tall, broad, heavy, wild red beard, scarred cheek, pale green eyes, gap-toothed grin",
+      "outfit": "Crimson headscarf, gold hoop earring, loose cream linen shirt, sleeves rolled up, open brown leather jerkin, crimson sash, dark brown knee breeches, tall brown leather boots",
+      "voice": "rough, loud, laughs when he is hit",
+      "power": "heavy one-handed chops, boots, fists and headbutts",
+      "color": "crimson"
+    }
+  ],
+  "props": {
+    "short sword": "slightly curved, blade as long as his forearm and hand, black grip, small round guard",
+    "smoke ball": "fist-sized ball of brown paper with a short burning fuse",
+    "cutlass": "broad, slightly curved blade as long as his arm, dark iron shell-shaped hand guard",
+    "pistol": "early flintlock pistol, as long as his forearm, dark wood, iron barrel"
+  },
+  "world": {
+    "name": "Hirado harbour, Japan",
+    "when": "September 1621, just before sunrise",
+    "basis": "historical",
+    "landmarks": {
+      "mainmast": "one thick pale mast mid-deck; one taut tan rope runs down it, tied to a wooden cleat at knee height by a thin white cord, its loose end an open ring on the planks just right",
+      "cargo net": "one bulging net of straw bales, big as a cart, hanging high over the left half of the deck from the same rope",
+      "raised stern": "far left, a raised deck one man high with short steps, carved rail and one big glowing lantern",
+      "harbour town": "across calm water, centre to right, low dark-roofed wooden houses on a stone waterfront under steep green hills, one round hill topped by bare burnt stone walls"
+    },
+    "details": "worn oak planks, wooden rail",
+    "avoid": "castle tower, white stone warehouse, red bridge, steamships",
+    "facts": [
+      {
+        "shows": "An English and Dutch squadron used Hirado as its base from 1619 to 1622 and went after Spanish and Portuguese ships and anyone trading with them. This is where our pirate comes from",
+        "source": "https://taipeitimes.com/News/feat/archives/2026/02/23/2003852722"
+      },
+      {
+        "shows": "The shogun's government banned this raiding in July 1621 and used the Japanese word for piracy. The order reached the foreigners in Hirado on 14 September 1621, so the fight is set that month",
+        "source": "https://nanban.pt/articles/1621-edict-dutch-english-piracy/"
+      },
+      {
+        "shows": "The English ships in the joint fleet included the Elizabeth, Bull, Moon, Palsgrave and Hope",
+        "source": "https://nanban.pt/articles/1621-edict-dutch-english-piracy/"
+      },
+      {
+        "shows": "The lord of Hirado burned his own castle in 1613 and it was not rebuilt until 1704. So the hill above the harbour has walls and no tower",
+        "source": "https://en.wikipedia.org/wiki/Hirado_Castle"
+      },
+      {
+        "shows": "The big stone warehouses tourists see today copy buildings of 1637 and 1639, so they are left out",
+        "source": "https://en.wikipedia.org/wiki/Hirado_Dutch_Trading_Post"
+      },
+      {
+        "shows": "The old town sits close under surrounding hills, by the waterfront",
+        "source": "https://www.wayfarerdaves.com/the-merchants-the-middleman-and-the-matsuura/"
+      },
+      {
+        "shows": "Real shinobi more likely wore navy or dark gray than black, and used fire tools, grappling claws and ladders. After the wars they were hired as secret observers",
+        "source": "https://thecollector.com/shinobi-ninjas-japan/"
+      },
+      {
+        "shows": "There is no evidence for the straight ninja sword before the 20th century, so he carries a normal curved short sword",
+        "source": "https://en.wikipedia.org/wiki/Ninjato"
+      },
+      {
+        "shows": "The snaphance, an early relative of the flintlock, was in use in England at this time",
+        "source": "https://en.wikipedia.org/wiki/Snaphance"
+      },
+      {
+        "shows": "The three-cornered pirate hat came decades later in the 17th century, so he wears a headscarf",
+        "source": "https://en.wikipedia.org/wiki/Tricorne"
+      }
+    ],
+    "liberties": "The meeting is invented: we found no record of a ninja sent against a ship in Hirado. The burnt castle walls still standing in 1621 are a guess. The covered face is what viewers expect; the evidence for it is thin. The smoke ball is film tradition built on the fire tools. Sailors' short swords with shell guards are documented a little later in the century. The headscarf and earring are the classic pirate look. The net and its single rope are simplified so the trick is easy to follow. Both men are nameless"
+  },
+  "arena": {
+    "place": "Open deck of a 1620s English raiding ship at anchor, no other people",
+    "light": "Clear bright dawn, pink sky over the hills, warm lantern light",
+    "reactive": "dust jumps from the planks, the cargo net sways"
+  },
+  "start_frame": "Eye-level wide shot across the deck from the side. {A} crouches side-on at the left, short sword held low in his right hand, smoke ball in his left with its fuse sparking. {B} stands side-on at the right, cutlass in his right hand, pistol in his left pointing down. Eight metres of open planks between them. The mainmast stands in the middle just behind them with the ring of rope lying clearly at its foot, the cargo net hangs high at the upper left, fully in the picture, and the harbour town lies beyond the rail",
+  "ask": "Which two fighters should cross paths next?",
+  "cuts": {
+    "30": [
+      {
+        "start": 0,
+        "end": 1.8,
+        "beat": "hold",
+        "camera": "EYE-LEVEL WIDE, fast push-in",
+        "where": "main deck, raised stern far left, mainmast in the middle, cargo net above",
+        "holds": {
+          "A": [
+            "short sword",
+            "smoke ball"
+          ],
+          "B": [
+            "cutlass",
+            "pistol"
+          ]
+        },
+        "action": "{A} crouches on the deck at the left, the fuse of the smoke ball spitting sparks in his left hand. {B} is already striding at him from the right, the pistol swinging up in his left fist.",
+        "sound": "fuse fizzing, boots on planks, gulls",
+        "cut_on": "the pistol levelling"
+      },
+      {
+        "start": 1.8,
+        "end": 3.8,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "MEDIUM over {A}'s shoulder, handheld push-in",
+        "where": "main deck, harbour town behind {B}",
+        "holds": {
+          "A": [
+            "short sword",
+            "smoke ball"
+          ],
+          "B": [
+            "cutlass",
+            "pistol"
+          ]
+        },
+        "action": "{A} hurls the smoke ball at {B}'s boots and dives low to the side. Smoke bursts up knee-high. {B} fires over it and the shot passes above {A}'s back.",
+        "change": "the smoke ball is gone and {A} holds only the short sword; {B} has thrown the empty pistol overboard and holds only the cutlass",
+        "line": {
+          "speaker": "B",
+          "text": "Get off my ship!",
+          "delivery": "a rough roar, in English"
+        },
+        "sound": "a pop, then one huge bang",
+        "cut_on": "{B} throwing the empty pistol away"
+      },
+      {
+        "start": 3.8,
+        "end": 6.0,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM WIDE side view, fast tracking right",
+        "where": "main deck, right of the mainmast",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{A} springs up out of the thin smoke with three fast cuts, knee, belly, throat. {B} knocks each one away with the heavy cutlass, grinning, and boots him in the chest.",
+        "sound": "three quick clangs, a thud",
+        "cut_on": "{A} skidding back on his heels"
+      },
+      {
+        "start": 6.0,
+        "end": 8.0,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "HIGH ANGLE WIDE, fast tracking left",
+        "where": "main deck from above, mainmast in the middle",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{B} drives {A} left across the deck with four huge chops, left, right, left, right. {A} hops back from the first, ducks the second, turns the third on his blade and rolls under the last.",
+        "sound": "heavy whooshes, one hard clang",
+        "cut_on": "{A} coming out of the roll beside the mast"
+      },
+      {
+        "start": 8.0,
+        "end": 9.9,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "CLOSE TWO-SHOT, handheld",
+        "where": "against the mainmast",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "Blades locked at chest height. {A} drives a knee into {B}'s ribs. {B} only laughs, butts him in the forehead, grabs his collar and slams him back against the mast.",
+        "sound": "steel grinding, a crack, a wooden boom",
+        "cut_on": "{A}'s back hitting the mast"
+      },
+      {
+        "start": 9.9,
+        "end": 12.0,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW ANGLE MEDIUM, fast tracking left",
+        "where": "around the mainmast",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{B} chops flat at the head. {A} slips behind the thick mast and stabs out at him from the near side, then the far side. {B} leans away from both and punches past the mast.",
+        "sound": "a whoosh, two thin whistles, a fist on wood",
+        "cut_on": "{A} dropping to one knee"
+      },
+      {
+        "start": 12.0,
+        "end": 13.2,
+        "beat": "hold",
+        "camera": "CLOSE-UP on {A}, fast tilt up",
+        "where": "foot of the mainmast, cargo net high above",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{A}, on one knee, glances at the cleat beside him. His eyes climb the rope, up the mast, to the heavy cargo net overhead.",
+        "sound": "rope creaking, one breath",
+        "cut_on": "the net swaying"
+      },
+      {
+        "start": 13.2,
+        "end": 15.4,
+        "beat": "exchange",
+        "strikes": 5,
+        "camera": "MEDIUM WIDE side view, fast tracking right",
+        "where": "main deck, right of the mainmast, harbour town behind",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{A} leaps in with a flying kick and two cuts. {B} blocks the kick with his forearm, parries once, then catches the sword wrist and punches him twice in the body.",
+        "sound": "a slap of cloth, a clang, two dull thumps",
+        "cut_on": "{A} folding over the second punch"
+      },
+      {
+        "start": 15.4,
+        "end": 17.4,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "CLOSE TWO-SHOT in profile, handheld push-in",
+        "where": "beside the mainmast",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "Blades lock again. {A} cracks the sword hilt against {B}'s jaw and chops an elbow into his neck. {B} hooks a fist into his side and shoulders him back.",
+        "sound": "four short thuds, a growl",
+        "cut_on": "{A} stumbling back against the mast"
+      },
+      {
+        "start": 17.4,
+        "end": 19.4,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW ANGLE MEDIUM, fast push-in",
+        "where": "foot of the mainmast",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{B} rains down four chops. {A} catches each on his blade held up in both hands, sinking lower with every blow, until he is on one knee beside the cleat.",
+        "sound": "four ringing clangs, each louder",
+        "cut_on": "{A}'s knee hitting the planks"
+      },
+      {
+        "start": 19.4,
+        "end": 21.4,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW WIDE at deck level, fast tracking right",
+        "where": "planks right of the mainmast, ring of rope on the deck",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{B} stamps at him and chops down once. {A} rolls clear of both and sweeps the short sword flat along the planks at the ankles. {B} hops over it and lands with one boot inside the ring of rope.",
+        "sound": "a stamp, a chop into wood, a scrape",
+        "cut_on": "{B}'s boot landing inside the ring"
+      },
+      {
+        "start": 21.4,
+        "end": 22.6,
+        "beat": "hold",
+        "camera": "EXTREME CLOSE-UP at deck level, fast push-in",
+        "where": "planks at the foot of the mainmast",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{B}'s brown boot stands inside the ring of rope. Behind it, out of focus, {A}'s eyes drop to the boot, then slide to the cleat.",
+        "sound": "near silence, one drip of water",
+        "cut_on": "{A}'s fingers tightening on the sword"
+      },
+      {
+        "start": 22.6,
+        "end": 24.4,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "MEDIUM side view, whip pan down",
+        "where": "foot of the mainmast, wooden cleat at knee height",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{B} chops down with all his weight. {A} twists aside, the cutlass hits bare planks, and {A} slashes backhand, not at {B}, but at the white cord on the cleat. The cord parts and the rope shoots upward.",
+        "sound": "a chop into wood, a snap, rope hissing",
+        "cut_on": "the freed rope racing up the mast"
+      },
+      {
+        "start": 24.4,
+        "end": 26.0,
+        "beat": "move",
+        "camera": "EXTREME WIDE side view, fast crane up",
+        "where": "main deck, cargo net dropping left of the mainmast",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "The cargo net plunges and slams onto the empty deck far left. The ring snaps tight round {B}'s boot and yanks him up into the air feet first, right of the mast. The cutlass drops out of his hand and out of sight.",
+        "change": "{B} hangs upside down by one boot from the rope, right of the mainmast, head level with {A}'s head; his hands are empty and the cutlass is gone",
+        "sound": "rope screaming through a pulley, a huge thud",
+        "cut_on": "{B} jerking to a stop upside down"
+      },
+      {
+        "start": 26.0,
+        "end": 30.0,
+        "beat": "hold",
+        "camera": "MEDIUM WIDE side view, slow push-in",
+        "where": "main deck right of the mainmast, harbour town behind",
+        "holds": {
+          "A": "short sword",
+          "B": "empty hands"
+        },
+        "action": "{B} hangs upside down by one boot, turning gently, arms dangling. {A} stands upright at the left and lifts the short sword toward him, an arm's length away, touching nothing. {B} looks at it, sighs and opens both empty hands.",
+        "line": {
+          "speaker": "A",
+          "text": "「船はもらった。」",
+          "translation": "The ship is mine.",
+          "delivery": "quiet and dry, in Japanese"
+        },
+        "sound": "rope creaking slowly, small waves"
+      }
+    ],
+    "45": [
+      {
+        "start": 0,
+        "end": 1.8,
+        "beat": "hold",
+        "camera": "EYE-LEVEL WIDE, fast push-in",
+        "where": "main deck, raised stern far left, mainmast in the middle, cargo net above",
+        "holds": {
+          "A": [
+            "short sword",
+            "smoke ball"
+          ],
+          "B": [
+            "cutlass",
+            "pistol"
+          ]
+        },
+        "action": "{A} crouches on the deck at the left, the fuse of the smoke ball spitting sparks in his left hand. {B} is already striding at him from the right, the pistol swinging up in his left fist.",
+        "sound": "fuse fizzing, boots on planks, gulls",
+        "cut_on": "the pistol levelling"
+      },
+      {
+        "start": 1.8,
+        "end": 3.8,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "MEDIUM over {A}'s shoulder, handheld push-in",
+        "where": "main deck, harbour town behind {B}",
+        "holds": {
+          "A": [
+            "short sword",
+            "smoke ball"
+          ],
+          "B": [
+            "cutlass",
+            "pistol"
+          ]
+        },
+        "action": "{A} hurls the smoke ball at {B}'s boots and dives low to the side. Smoke bursts up knee-high. {B} fires over it and the shot passes above {A}'s back.",
+        "change": "the smoke ball is gone and {A} holds only the short sword; {B} has thrown the empty pistol overboard and holds only the cutlass",
+        "line": {
+          "speaker": "B",
+          "text": "Get off my ship!",
+          "delivery": "a rough roar, in English"
+        },
+        "sound": "a pop, then one huge bang",
+        "cut_on": "{B} throwing the empty pistol away"
+      },
+      {
+        "start": 3.8,
+        "end": 6.0,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM WIDE side view, fast tracking right",
+        "where": "main deck, right of the mainmast",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{A} springs up out of the thin smoke with three fast cuts, knee, belly, throat. {B} knocks each one away with the heavy cutlass, grinning, and boots him in the chest.",
+        "sound": "three quick clangs, a thud",
+        "cut_on": "{A} skidding back on his heels"
+      },
+      {
+        "start": 6.0,
+        "end": 8.0,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "HIGH ANGLE WIDE, fast tracking left",
+        "where": "main deck from above, mainmast in the middle",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{B} drives {A} left across the deck with four huge chops, left, right, left, right. {A} hops back from the first, ducks the second, turns the third on his blade and rolls under the last.",
+        "sound": "heavy whooshes, one hard clang",
+        "cut_on": "{A} coming out of the roll beside the mast"
+      },
+      {
+        "start": 8.0,
+        "end": 9.9,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "CLOSE TWO-SHOT, handheld",
+        "where": "against the mainmast",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "Blades locked at chest height. {A} drives a knee into {B}'s ribs. {B} only laughs, butts him in the forehead, grabs his collar and slams him back against the mast.",
+        "sound": "steel grinding, a crack, a wooden boom",
+        "cut_on": "{A}'s back hitting the mast"
+      },
+      {
+        "start": 9.9,
+        "end": 12.0,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW ANGLE MEDIUM, fast tracking left",
+        "where": "around the mainmast",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{B} chops flat at the head. {A} slips behind the thick mast and stabs out at him from the near side, then the far side. {B} leans away from both and punches past the mast.",
+        "sound": "a whoosh, two thin whistles, a fist on wood",
+        "cut_on": "{A} dropping to one knee"
+      },
+      {
+        "start": 12.0,
+        "end": 13.2,
+        "beat": "hold",
+        "camera": "CLOSE-UP on {A}, fast tilt up",
+        "where": "foot of the mainmast, cargo net high above",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{A}, on one knee, glances at the cleat beside him. His eyes climb the rope, up the mast, to the heavy cargo net overhead.",
+        "sound": "rope creaking, one breath",
+        "cut_on": "the net swaying"
+      },
+      {
+        "start": 13.2,
+        "end": 15.4,
+        "beat": "exchange",
+        "strikes": 5,
+        "camera": "MEDIUM WIDE side view, fast tracking right",
+        "where": "main deck, right of the mainmast, harbour town behind",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{A} leaps in with a flying kick and two cuts. {B} blocks the kick with his forearm, parries once, then catches the sword wrist and punches him twice in the body.",
+        "sound": "a slap of cloth, a clang, two dull thumps",
+        "cut_on": "{A} folding over the second punch"
+      },
+      {
+        "start": 15.4,
+        "end": 17.4,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW WIDE at deck level, fast tracking right",
+        "where": "planks right of the mainmast, ring of rope on the deck",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{B} stamps at him and chops down once. {A} rolls clear of both and sweeps the short sword flat along the planks at the ankles. {B} hops over it and lands with one boot inside the ring of rope.",
+        "sound": "a stamp, a chop into wood, a scrape",
+        "cut_on": "{B}'s boot landing inside the ring"
+      },
+      {
+        "start": 17.4,
+        "end": 19.4,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM side view, whip pan left",
+        "where": "foot of the mainmast, wooden cleat at knee height",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{A} lunges for the cleat and slashes at the white cord. {B} sees it and smashes the blade upward out of his hand with the cutlass. It spins into the mast above their heads and sticks there. {B} kicks {A} away to the left.",
+        "change": "the short sword is stuck in the mainmast above head height; {A}'s hands are empty",
+        "sound": "a clang, a thunk high up, a boot on cloth",
+        "cut_on": "{A} tumbling left across the deck"
+      },
+      {
+        "start": 19.4,
+        "end": 20.6,
+        "beat": "hold",
+        "camera": "MEDIUM on {B}, fast push-in",
+        "where": "right of the mainmast, short sword stuck in it above",
+        "holds": {
+          "A": "empty hands",
+          "B": "cutlass"
+        },
+        "action": "{B} looks down, steps out of the ring of rope and flicks it aside with his boot, grinning, already turning to follow {A}.",
+        "line": {
+          "speaker": "B",
+          "text": "Nice try.",
+          "delivery": "amused, in English"
+        },
+        "sound": "a short laugh, rope sliding",
+        "cut_on": "{B} breaking into a run"
+      },
+      {
+        "start": 20.6,
+        "end": 22.0,
+        "beat": "move",
+        "camera": "WIDE side view, fast tracking left",
+        "where": "main deck to the raised stern on the far left",
+        "holds": {
+          "A": "empty hands",
+          "B": "cutlass"
+        },
+        "action": "{A} sprints left and bounds up the short steps onto the raised stern in two leaps. {B} thunders after him, cutlass high.",
+        "change": "both are up on the raised stern, {A} left, {B} right",
+        "sound": "bare wood drumming under running feet",
+        "cut_on": "{B}'s boot on the top step"
+      },
+      {
+        "start": 22.0,
+        "end": 24.2,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW ANGLE MEDIUM, handheld tracking left",
+        "where": "on the raised stern, big lantern behind",
+        "holds": {
+          "A": "empty hands",
+          "B": "cutlass"
+        },
+        "action": "{B} cuts high, cuts low, cuts high again. {A}, bare-handed, ducks, jumps and sways back, each blade a finger's width away, then snaps a kick into {B}'s sword arm.",
+        "sound": "three whooshes, a slap",
+        "cut_on": "the kick knocking the cutlass wide"
+      },
+      {
+        "start": 24.2,
+        "end": 26.4,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "CLOSE TWO-SHOT, fast handheld push-in",
+        "where": "on the raised stern, against the carved rail",
+        "holds": {
+          "A": "empty hands",
+          "B": "cutlass"
+        },
+        "action": "{A} steps inside, traps the sword arm with both hands, drives in a knee, a palm to the chin, and throws {B} over his hip flat onto the planks.",
+        "sound": "cloth snapping, two thuds, a crash",
+        "cut_on": "{B}'s back slamming down"
+      },
+      {
+        "start": 26.4,
+        "end": 28.4,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "MEDIUM WIDE, fast tracking right",
+        "where": "raised stern above the main deck, mainmast to the right",
+        "holds": {
+          "A": "empty hands",
+          "B": "cutlass"
+        },
+        "action": "{B}, on his back, slashes up and boots {A} in the belly with both feet. {A} flies over him to the right, lands on the main deck in a roll and is already running for the mast.",
+        "change": "{A} is down on the main deck running to the mainmast; {B} is getting up on the raised stern, still holding the cutlass",
+        "sound": "a whoosh, a heavy thump, a roll on wood",
+        "cut_on": "{A} jumping for the sword in the mast"
+      },
+      {
+        "start": 28.4,
+        "end": 30.8,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "WIDE side view, fast tracking right",
+        "where": "main deck, around the mainmast, harbour town behind",
+        "holds": {
+          "A": "empty hands",
+          "B": "cutlass"
+        },
+        "action": "{A} jumps, grabs the sword in the mast and swings round the mast on it as it rips free. {B} leaps down after him with a running chop, misses and rushes past to the right. {A} lands on the left and cuts twice, {B} spins and parries both.",
+        "change": "{A} holds the short sword again and is left of {B}, both on the main deck right of the mainmast",
+        "sound": "a creak, a crack of wood, a whoosh, two clangs",
+        "cut_on": "their blades ringing together"
+      },
+      {
+        "start": 30.8,
+        "end": 32.4,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM, handheld push-in",
+        "where": "main deck, right of the mainmast",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{A} presses in with two quick cuts and a low kick. {B} parries both, takes the kick on his boot and swings back at the head. {A} ducks.",
+        "sound": "two clangs, a thump, a whoosh",
+        "cut_on": "the cutlass passing over {A}'s hood"
+      },
+      {
+        "start": 32.4,
+        "end": 34.4,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "CLOSE TWO-SHOT in profile, handheld push-in",
+        "where": "beside the mainmast",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "Blades lock again. {A} cracks the sword hilt against {B}'s jaw and chops an elbow into his neck. {B} hooks a fist into his side and shoulders him back.",
+        "sound": "four short thuds, a growl",
+        "cut_on": "{A} stumbling back against the mast"
+      },
+      {
+        "start": 34.4,
+        "end": 36.4,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW ANGLE MEDIUM, fast push-in",
+        "where": "foot of the mainmast",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{B} rains down four chops. {A} catches each on his blade held up in both hands, sinking lower with every blow, until he is on one knee beside the cleat.",
+        "sound": "four ringing clangs, each louder",
+        "cut_on": "{A}'s knee hitting the planks"
+      },
+      {
+        "start": 36.4,
+        "end": 37.6,
+        "beat": "hold",
+        "camera": "EXTREME CLOSE-UP at deck level, fast push-in",
+        "where": "planks at the foot of the mainmast",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{A}'s foot hooks the ring of rope and slides it over the toe of {B}'s brown boot. {B}, looking only at the raised blade above, does not notice.",
+        "sound": "near silence, rope whispering over wood",
+        "cut_on": "the ring settling round the boot"
+      },
+      {
+        "start": 37.6,
+        "end": 39.4,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "MEDIUM side view, whip pan down",
+        "where": "foot of the mainmast, wooden cleat at knee height",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "{B} chops down with all his weight. {A} twists aside, the cutlass hits bare planks, and {A} slashes backhand, not at {B}, but at the white cord on the cleat. The cord parts and the rope shoots upward.",
+        "sound": "a chop into wood, a snap, rope hissing",
+        "cut_on": "the freed rope racing up the mast"
+      },
+      {
+        "start": 39.4,
+        "end": 41.0,
+        "beat": "move",
+        "camera": "EXTREME WIDE side view, fast crane up",
+        "where": "main deck, cargo net dropping left of the mainmast",
+        "holds": {
+          "A": "short sword",
+          "B": "cutlass"
+        },
+        "action": "The cargo net plunges and slams onto the empty deck far left. The ring snaps tight round {B}'s boot and yanks him up into the air feet first, right of the mast. The cutlass drops out of his hand and out of sight.",
+        "change": "{B} hangs upside down by one boot from the rope, right of the mainmast, head level with {A}'s head; his hands are empty and the cutlass is gone",
+        "sound": "rope screaming through a pulley, a huge thud",
+        "cut_on": "{B} jerking to a stop upside down"
+      },
+      {
+        "start": 41.0,
+        "end": 45.0,
+        "beat": "hold",
+        "camera": "MEDIUM WIDE side view, slow push-in",
+        "where": "main deck right of the mainmast, harbour town behind",
+        "holds": {
+          "A": "short sword",
+          "B": "empty hands"
+        },
+        "action": "{B} hangs upside down by one boot, turning gently, arms dangling. {A} stands upright at the left and lifts the short sword toward him, an arm's length away, touching nothing. {B} looks at it, sighs and opens both empty hands.",
+        "line": {
+          "speaker": "A",
+          "text": "「船はもらった。」",
+          "translation": "The ship is mine.",
+          "delivery": "quiet and dry, in Japanese"
+        },
+        "sound": "rope creaking slowly, small waves"
+      }
+    ]
+  },
+  "sound": "Small waves, creaking rope and timber, distant gulls. Heavy steel, boots on oak, near silence before the cord is cut",
+  "youtube": {
+    "title": "Ninja vs Pirate: Who Would Win?",
+    "hook": "The pirate is stronger, louder and fighting on his own ship. The ninja has a short sword, one smoke ball and very sharp eyes.",
+    "tags": [
+      "bout of time",
+      "who would win",
+      "ninja vs pirate",
+      "pirate vs ninja",
+      "ninja",
+      "pirate",
+      "pirates vs ninjas",
+      "shinobi",
+      "cutlass",
+      "sword fight",
+      "ship battle",
+      "japan 1621",
+      "historical warriors",
+      "warrior vs warrior",
+      "AI fight"
+    ],
+    "thumbnail": "The Ninja's hooded eyes on the left, the Pirate's red beard and grin on the right, crossed blades and a sparking fuse between them, the ship's mast behind. Text: WRONG SHIP",
+    "pinned_comment": "The oldest argument on the internet, settled on a real pirate harbour in 1621. Were you team ninja or team pirate before the first blow?"
+  }
+}
