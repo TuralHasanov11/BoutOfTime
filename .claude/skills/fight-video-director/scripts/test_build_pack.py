@@ -10,6 +10,7 @@ import build_pack as bp
 ROOT = bp.ASSETS.parent
 OPENART = json.loads((bp.ASSETS / "openart.json").read_text(encoding="utf-8"))
 EXAMPLE = json.loads((ROOT / "references" / "example-fight.json").read_text(encoding="utf-8"))
+RETOLD = json.loads((ROOT / "references" / "example-canon-fight.json").read_text(encoding="utf-8"))
 STAND_IN = {"label": "New", "look": "New face", "outfit": "New coat"}
 
 
@@ -397,6 +398,140 @@ class BuildPackTest(unittest.TestCase):
         self.shots("45")[1].pop("cut_on")
         self.assertIn("45s: shot 2: 'cut_on' is missing", self.errors())
         self.assertNotIn("30s:", self.errors())
+
+    def test_written_fight_passes_without_warnings(self):
+        errors, warnings, prompts = bp.check(RETOLD, OPENART)
+        self.assertEqual((errors, warnings), ([], []))
+        video = prompts["2-video-45s.txt"]
+        self.assertIn("retell one known story", video)
+        self.assertNotIn("they keep fighting until the cut", video)
+        for file in ("1-start-frame.txt", "2-video-30s.txt", "2-video-45s.txt"):
+            self.assertIn(RETOLD["world"]["scene"], prompts[file])
+
+    def test_realistic_fights_need_no_canon(self):
+        self.assertNotIn("canon", self.fight)
+        self.assertNotIn("scene", self.fight["world"])
+        self.assertEqual(self.errors(), "")
+        prompts = bp.build_prompts(self.fight, OPENART)
+        self.assertNotIn("STORY.", prompts["2-video-30s.txt"])
+        self.assertNotIn("The story, for the comments", bp.render_page(self.fight, prompts, OPENART))
+
+    def test_written_fight_follows_its_source(self):
+        def untag(f, n):
+            for shot in f["cuts"]["30"][:n]:
+                shot.pop("canon", None)
+        cases = {
+            "canon: missing": lambda f: f.pop("canon"),
+            "canon.status: must be one of": lambda f: f["canon"].update(status="maybe"),
+            "needs at least 4": lambda f: f["canon"].update(beats=f["canon"]["beats"][:3]),
+            "must be an https link": lambda f: f["canon"]["beats"][0].update(source="memory"),
+            "every 'id' must be different": lambda f: f["canon"]["beats"][1].update(id="comes out"),
+            "must be an object with": lambda f: f["canon"].update(beats=["a duel"]),
+            "is not in canon.beats": lambda f: f["cuts"]["30"][0].update(canon="tea break"),
+            "must be a beat id": lambda f: f["cuts"]["30"][0].update(canon=7),
+            "the source tells it earlier": lambda f: f["cuts"]["30"][7].update(canon="hammer pits"),
+            "is a key beat and no shot shows it": lambda f: f["cuts"]["30"][0].pop("canon"),
+            "mark the ones": lambda f: [b.pop("key", None) for b in f["canon"]["beats"]],
+            "end on a beat from the source": lambda f: f["cuts"]["30"][-1].pop("canon"),
+            "of the time shows the written fight": lambda f: untag(f, 10),
+            "world.around: missing": lambda f: f["world"].pop("around"),
+            "world.around 1: 'source'": lambda f: f["world"]["around"][0].pop("source"),
+            "canon.added": lambda f: f["canon"].pop("added"),
+        }
+        for message, change in cases.items():
+            with self.subTest(message):
+                self.fight = copy.deepcopy(RETOLD)
+                change(self.fight)
+                self.assertIn(message, self.errors())
+
+    def test_franchise_world_is_described_and_sourced_piece_by_piece(self):
+        cases = {
+            "world.scene: 0 words": lambda w: w.pop("scene"),
+            "'scene' has the wrong type": lambda w: w.update(scene=3),
+            "no fact has": lambda w: w["facts"][0].pop("for"),
+            "is not one of the landmarks": lambda w: w["facts"][4].update({"for": "moon"}),
+            "give at least 4": lambda w: w.update(facts=w["facts"][:3]),
+        }
+        for message, change in cases.items():
+            with self.subTest(message):
+                self.fight = copy.deepcopy(RETOLD)
+                change(self.fight["world"])
+                self.assertIn(message, self.errors())
+
+    def test_franchise_shots_keep_the_world_in_view(self):
+        self.fight = copy.deepcopy(RETOLD)
+        for shot in self.shots():
+            shot["where"], shot["action"] = "grey plain", "{A} and {B} fight"
+        self.assertIn("no wide shot shows two landmarks", " | ".join(bp.check(self.fight, OPENART)[1]))
+
+    ARMIES = {"kind": "battle", "name": "two armies", "shows": "silver spearmen against a tide of black orcs"}
+
+    def test_armies_fight_on_behind_the_duel(self):
+        self.fight = copy.deepcopy(RETOLD)
+        self.fight["world"]["around"] = [{**self.ARMIES, "source": "https://example.org"}]
+        self.assertIn("30s: world: only 0% of the shots name the two armies", " | ".join(bp.check(self.fight, OPENART)[1]))
+        for shot in self.shots()[:8]:
+            shot["where"] += ", two armies beyond"
+        self.assertNotIn("30s: world: only", " | ".join(bp.check(self.fight, OPENART)[1]))
+        prompts = bp.build_prompts(self.fight, OPENART)
+        for file in ("1-start-frame.txt", "2-video-30s.txt", "backup-model-3-video-30s.txt"):
+            self.assertIn("TWO ARMIES: silver spearmen against a tide of black orcs.", prompts[file])
+            self.assertIn("outside a wide ring of empty ground", prompts[file])
+        self.assertIn("never stop fighting each other", prompts["2-video-30s.txt"])
+        self.assertIn("No extra people joining the duel", prompts["2-video-30s.txt"])
+        self.assertIn("silver spearmen", bp.render_page(self.fight, prompts, OPENART))
+
+    def test_a_creature_that_arrives_is_hidden_until_then(self):
+        prompts = bp.build_prompts(RETOLD, OPENART)
+        self.assertIn("GREAT EAGLE (not seen before shot 21, acts only in shots that name it)", prompts["2-video-45s.txt"])
+        for file in ("1-start-frame.txt", "2-video-30s.txt"):
+            self.assertNotIn("GREAT EAGLE", prompts[file])
+            self.assertIn("DARK HOST", prompts[file])
+
+    def test_who_is_around_has_the_right_shape(self):
+        cases = {
+            "must be a list of objects": "armies",
+            "'name' is missing": [{"kind": "battle", "shows": "x"}],
+            "'kind' must be one of": [{**self.ARMIES, "kind": "party"}],
+            "stands by itself": [self.ARMIES, {"kind": "alone", "shows": "nobody"}],
+        }
+        for message, around in cases.items():
+            with self.subTest(message):
+                self.fight["world"]["around"] = around
+                self.assertIn(message, self.errors())
+        self.fight["world"]["around"] = [self.ARMIES]
+        self.assertEqual(self.errors(), "")
+        self.fight["world"]["around"] = [{"kind": "alone", "shows": "an empty beach"}]
+        self.assertNotIn("AROUND THE DUEL", bp.render_video(self.cut()))
+
+    def test_what_if_fight_borrows_but_is_free(self):
+        self.fight = copy.deepcopy(RETOLD)
+        self.fight["canon"]["status"] = "what_if"
+        self.shots()[7]["canon"] = "hammer pits"
+        self.assertEqual(self.errors(), "")
+        for shot in self.shots():
+            shot.pop("canon", None)
+        errors, warnings, prompts = bp.check(self.fight, OPENART)
+        self.assertEqual(errors, [])
+        self.assertIn("30s: canon: no shot uses a beat", " | ".join(warnings))
+        self.assertNotIn("STORY.", prompts["2-video-30s.txt"])
+
+    def test_written_result_may_be_a_draw(self):
+        self.fight = copy.deepcopy(RETOLD)
+        self.fight["winner"] = "draw"
+        self.assertEqual(bp.check(self.fight, OPENART)[1], [])
+
+    def test_page_shows_which_shots_come_from_the_source(self):
+        page = bp.render_page(RETOLD, bp.build_prompts(RETOLD, OPENART), OPENART)
+        self.assertIn("This fight is in the story, and the video follows it.", page)
+        self.assertRegex(page, r"mars his face[^<]*<small>\(45s: shot 21\)")
+        self.assertIn("Know the original?", page)
+        self.assertNotIn("Who did you have winning?", page)
+
+    def test_book_characters_are_drawn_without_pictures(self):
+        self.assertEqual(bp.expected_family({"book", "real_world"}), "stylized")
+        self.assertEqual(bp.pictured(RETOLD), [])
+        self.assertIn("can be realistic", self.set_style("book", "realistic", "live_action", requested=True))
 
     def test_page_escapes_text(self):
         self.fight["title"] = "<script>x</script>"

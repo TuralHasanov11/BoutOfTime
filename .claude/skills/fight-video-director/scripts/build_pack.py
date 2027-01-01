@@ -22,21 +22,33 @@ from pathlib import Path
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
 # Where a fighter comes from decides how the fight looks.
-ORIGINS = {"anime", "cartoon", "comic", "game", "film", "named_person", "real_world"}
+ORIGINS = {"anime", "cartoon", "comic", "game", "book", "film", "named_person", "real_world"}
 # Fighters with an official drawn design, so a picture of it helps. Film characters and named
-# people are left out, because their pictures show a real person's face.
+# people are left out, because their pictures show a real person's face, and book characters have no official design.
 PICTURE_ORIGINS = {"anime", "cartoon", "comic", "game"}
 # The first origin found in the matchup sets the family, so a mixed fight has one answer.
 FAMILY_ORDER = (("anime", "anime"), ("comic", "comic"), ("cartoon", "cartoon"), ("game", "game"),
-                ("film", "stylized"), ("named_person", "stylized"), ("real_world", "realistic"))
+                ("book", "stylized"), ("film", "stylized"), ("named_person", "stylized"), ("real_world", "realistic"))
 FAMILY_MEDIUMS = {"anime": {"2d"}, "comic": {"2d"}, "cartoon": {"2d", "3d"}, "game": {"3d"},
                   "stylized": {"2d", "3d"}, "realistic": {"live_action"}}
 # Fighters owned by a franchise fight in that franchise's world, as its source describes it.
-FRANCHISE_ORIGINS = {"anime", "cartoon", "comic", "game", "film"}
+FRANCHISE_ORIGINS = {"anime", "cartoon", "comic", "game", "book", "film"}
 WORLD_BASES = {"canon", "historical", "invented"}
 MIN_LANDMARKS, MAX_LANDMARKS = 2, 4
 MIN_WORLD_FACTS = 2
 MIN_WORLD_SHARE = 0.4  # shots that name a landmark
+# Fans check a franchise world detail by detail, so it needs more of everything than a historical one.
+MIN_CANON_WORLD_FACTS = 4
+MIN_CANON_WORLD_SHARE = 0.6
+MIN_SCENE_WORDS, MAX_SCENE_WORDS = 30, 120
+# Who else the story has there: armies fighting behind the duel, creatures, silent watchers, or nobody.
+AROUND_KINDS = {"battle", "creatures", "watchers", "alone"}
+MAX_AROUND = 3
+MIN_BATTLE_SHARE = 0.4  # shots that name the armies
+# "written": the source tells this very fight, so the video retells it. "what_if": it never happened, so we invent
+# the fight and borrow from what the sources show of each fighter.
+CANON_STATUSES = {"written": 4, "what_if": 2}  # fewest beats
+MIN_WRITTEN_SHARE = 0.7  # of the seconds, spent on beats from the source
 ASPECTS = {"16:9", "9:16"}
 SPEAKERS = {"A", "B", "announcer"}
 
@@ -77,6 +89,8 @@ CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
 NAME_STOPWORDS = {"the", "and", "von", "van", "der", "del", "king", "queen",
                   "lord", "sir", "god", "captain", "man", "woman", "boy", "girl"}
 
+ASK_WINNER = "Who did you have winning? Tell us in the comments, and name the next two fighters."
+ASK_READERS = "Know the original? Tell us in the comments what we got right and what we missed, and name the next two fighters."
 NEXT_VOTE = "Which matchup should we make next? Name two fighters below and like the ones you want to see."
 
 DISCLOSURE = (
@@ -119,6 +133,7 @@ def check_shape(fight: dict) -> list[str]:
         errors.append(f"winner: must be one of {', '.join(WINNERS)}")
     errors += required(fight["style"], {"family": str, "medium": str, "look": str, "avoid": str}, "style")
     errors += check_world_shape(fight["world"])
+    errors += check_canon_shape(fight.get("canon"))
     errors += required(fight["arena"], {"place": str, "light": str, "reactive": str}, "arena")
     errors += required(fight["youtube"], {
         "title": str, "hook": str, "tags": list, "thumbnail": str, "pinned_comment": str}, "youtube")
@@ -162,8 +177,57 @@ def check_world_shape(world: dict) -> list[str]:
         return errors + ["world.facts: must be a list of objects with 'shows' and 'source'"]
     for i, fact in enumerate(facts, 1):
         errors += required(fact, {"shows": str, "source": str}, f"world.facts {i}")
-        if not str(fact.get("source", "")).startswith("https://"):
-            errors.append(f"world.facts {i}: 'source' must be an https link to the page you read")
+        errors += check_link(fact, f"world.facts {i}")
+    errors += check_around_shape(world.get("around"))
+    if not isinstance(world.get("scene", ""), str):
+        errors.append("world: 'scene' has the wrong type")
+    return errors
+
+
+def check_around_shape(around: list | None) -> list[str]:
+    if around is None:
+        return []
+    if not isinstance(around, list) or not all(isinstance(g, dict) for g in around):
+        return ["world.around: must be a list of objects, one per group"]
+    errors = []
+    for i, group in enumerate(around, 1):
+        name = {} if group.get("kind") == "alone" else {"name": str}
+        errors += required(group, {"kind": str, "shows": str, **name}, f"world.around {i}")
+        if group.get("kind") and group["kind"] not in AROUND_KINDS:
+            errors.append(f"world.around {i}: 'kind' must be one of {', '.join(sorted(AROUND_KINDS))}")
+    if any(g.get("kind") == "alone" for g in around) and len(around) > 1:
+        errors.append("world.around: 'alone' means nobody else is there, so it stands by itself")
+    return errors
+
+
+def check_link(item: dict, where: str) -> list[str]:
+    if str(item.get("source", "")).startswith("https://"):
+        return []
+    return [f"{where}: 'source' must be an https link to the page you read"]
+
+
+def check_canon_shape(canon: dict | None) -> list[str]:
+    if canon is None:
+        return []
+    if not isinstance(canon, dict):
+        return ["canon: must be an object"]
+    errors = required(canon, {"status": str, "source": str, "beats": list}, "canon")
+    if errors:
+        return errors
+    if canon["status"] not in CANON_STATUSES:
+        errors.append(f"canon.status: must be one of {', '.join(sorted(CANON_STATUSES))}")
+    for field in ("added", "left_out"):
+        if not isinstance(canon.get(field, ""), str):
+            errors.append(f"canon: '{field}' has the wrong type")
+    for i, beat in enumerate(canon["beats"], 1):
+        if not isinstance(beat, dict):
+            errors.append(f"canon.beats {i}: must be an object with 'id', 'shows' and 'source'")
+            continue
+        errors += required(beat, {"id": str, "shows": str, "source": str}, f"canon.beats {i}")
+        errors += check_link(beat, f"canon.beats {i}")
+    ids = [b.get("id") for b in canon["beats"] if isinstance(b, dict)]
+    if len(ids) != len({str(i) for i in ids}):
+        errors.append("canon.beats: every 'id' must be different")
     return errors
 
 
@@ -179,6 +243,8 @@ def check_shot_shapes(shots: list, cut: str) -> list[str]:
         for field in ("where", "change"):
             if not isinstance(shot.get(field, ""), str):
                 errors.append(f"{cut}shot {i}: '{field}' has the wrong type")
+        if not all(isinstance(name, str) for name in beats_of(shot)):
+            errors.append(f"{cut}shot {i}: 'canon' must be a beat id from canon.beats, or a list of them")
         holds = shot.get("holds")
         if holds is not None and not (isinstance(holds, dict) and set(holds) == {"A", "B"}
                                       and all(isinstance(name, str) for key in "AB" for name in held(shot, key))):
@@ -193,6 +259,20 @@ def held(shot: dict, key: str) -> list:
     """What fighter `key` holds when the shot starts. Empty hands give an empty list."""
     value = (shot.get("holds") or {}).get(key, EMPTY)
     return [name for name in (value if isinstance(value, list) else [value]) if name != EMPTY]
+
+
+def beats_of(shot: dict) -> list:
+    """The ids of the canon beats a shot shows, in order. A shot of our own has none."""
+    value = shot.get("canon", [])
+    return value if isinstance(value, list) else [value]
+
+
+def is_franchise(fight: dict) -> bool:
+    return any(f["origin"] in FRANCHISE_ORIGINS for f in fight["fighters"])
+
+
+def is_written(fight: dict) -> bool:
+    return (fight.get("canon") or {}).get("status") == "written"
 
 
 def cuts_of(fight: dict) -> list[dict]:
@@ -414,14 +494,77 @@ def check_world(fight: dict) -> tuple[list[str], list[str]]:
     world, errors = fight["world"], []
     if world["basis"] not in WORLD_BASES:
         return [f"world.basis: must be one of {', '.join(sorted(WORLD_BASES))}"], []
-    if (any(f["origin"] in FRANCHISE_ORIGINS for f in fight["fighters"]) and world["basis"] != "canon"
+    if (is_franchise(fight) and world["basis"] != "canon"
             and world.get("requested") is not True):
         errors.append("world.basis: famous characters fight in a canon place from one of their stories; "
                       "set world.requested to true only if the user asked for another place")
     if not MIN_LANDMARKS <= len(world["landmarks"]) <= MAX_LANDMARKS:
         errors.append(f"world.landmarks: give {MIN_LANDMARKS} to {MAX_LANDMARKS}; fewer look like nowhere, more get lost")
-    if world["basis"] != "invented" and len(world.get("facts", [])) < MIN_WORLD_FACTS:
-        errors.append(f"world.facts: give at least {MIN_WORLD_FACTS} with sources, so the place is not made up")
+    needed = MIN_CANON_WORLD_FACTS if world["basis"] == "canon" else MIN_WORLD_FACTS
+    if world["basis"] != "invented" and len(world.get("facts", [])) < needed:
+        errors.append(f"world.facts: give at least {needed} with sources, so the place is not made up")
+    return errors + check_canon_world(world), []
+
+
+def check_canon_world(world: dict) -> list[str]:
+    """A franchise place is described as its source does: what it is, what just happened there, and proof per landmark."""
+    if world["basis"] != "canon":
+        return []
+    errors = []
+    words = len(world.get("scene", "").split())
+    if not MIN_SCENE_WORDS <= words <= MAX_SCENE_WORDS:
+        errors.append(f"world.scene: {words} words; describe the place at this moment of the story in "
+                      f"{MIN_SCENE_WORDS} to {MAX_SCENE_WORDS}: ground, sky, air, what just happened here")
+    covered = {fact.get("for") for fact in world.get("facts", [])}
+    errors += [f"world.landmarks: no fact has \"for\": \"{name}\"; source it, or use a landmark the story has"
+               for name in world["landmarks"] if name not in covered]
+    errors += [f"world.facts: \"for\": \"{name}\" is not one of the landmarks"
+               for name in sorted(str(c) for c in covered if c and c not in world["landmarks"])]
+    return errors
+
+
+def check_canon(fight: dict) -> tuple[list[str], list[str]]:
+    """Was this fight ever told? That decides whether we retell it or invent it, so it has to be answered."""
+    canon = fight.get("canon")
+    if canon is None:
+        return ([f"canon: missing; say whether the source tells this fight ('written') or not ('what_if'). "
+                 "See references/canon.md"] if is_franchise(fight) else []), []
+    fewest = CANON_STATUSES[canon["status"]]
+    if len(canon["beats"]) < fewest:
+        return [f"canon.beats: a {canon['status']} fight needs at least {fewest}, each with its source"], []
+    around = fight["world"].get("around", [])
+    if is_written(fight) and not around:
+        return ["world.around: missing; find out who else was there as they fought: armies, creatures, watchers, or nobody ('alone')"], []
+    return [e for i, g in enumerate(around, 1) if is_written(fight) for e in check_link(g, f"world.around {i}")], []
+
+
+def check_canon_use(fight: dict) -> tuple[list[str], list[str]]:
+    """One cut against the source: known beats only and, for a written fight, the key ones, in order, to the end."""
+    canon, shots = fight.get("canon"), fight["shots"]
+    shown = [(i, name) for i, s in enumerate(shots, 1) for name in beats_of(s)]
+    if canon is None:
+        return [f"shot {i}: 'canon' names {name}, but the fight has no canon.beats" for i, name in shown], []
+    order = {beat["id"]: n for n, beat in enumerate(canon["beats"])}
+    errors = [f"shot {i}: '{name}' is not in canon.beats" for i, name in shown if name not in order]
+    if errors:
+        return errors, []
+    used = {name for _, name in shown}
+    if not is_written(fight):
+        return [], ([] if used else ["canon: no shot uses a beat; let the fight borrow something fans will recognize"])
+    for (_, before), (i, after) in zip(shown, shown[1:]):
+        if order[after] < order[before]:
+            errors.append(f"shot {i}: '{after}' comes after '{before}', but the source tells it earlier")
+    errors += [f"canon: '{beat['id']}' is a key beat and no shot shows it" for beat in canon["beats"]
+               if beat.get("key") and beat["id"] not in used]
+    if not any(beat.get("key") for beat in canon["beats"]):
+        errors.append("canon.beats: mark the ones no reader would forgive leaving out with \"key\": true")
+    if not beats_of(shots[-1]):
+        errors.append("last shot: end on a beat from the source, not on an ending of our own")
+    share = sum(s["end"] - s["start"] for s in shots if beats_of(s)) / fight["duration"]
+    if share < MIN_WRITTEN_SHARE - EPS:
+        errors.append(f"canon: only {share:.0%} of the time shows the written fight (minimum {MIN_WRITTEN_SHARE:.0%})")
+    if any(not beats_of(s) for s in shots) and not canon.get("added"):
+        errors.append("canon.added: some shots show no beat, so say what is ours")
     return errors, []
 
 
@@ -431,10 +574,34 @@ def check_world_use(fight: dict) -> tuple[list[str], list[str]]:
     texts = [f"{s.get('where', '')} {s['action']}".lower() for s in shots]
     warnings = [f"world: no shot names the {name}; put it in a 'where'" for name in landmarks
                 if not any(name.lower() in t for t in texts)]
-    share = sum(any(name.lower() in t for name in landmarks) for t in texts) / len(shots)
-    if share < MIN_WORLD_SHARE:
-        warnings.append(f"world: only {share:.0%} of the shots name a landmark (aim for {MIN_WORLD_SHARE:.0%})")
+    canon = fight["world"]["basis"] == "canon"
+    named = [sum(name.lower() in t for name in landmarks) for t in texts]
+    share, aim = sum(map(bool, named)) / len(shots), MIN_CANON_WORLD_SHARE if canon else MIN_WORLD_SHARE
+    if share < aim:
+        warnings.append(f"world: only {share:.0%} of the shots name a landmark (aim for {aim:.0%})")
+    if canon and not any(n >= 2 and "wide" in s["camera"].lower() for n, s in zip(named, shots)):
+        warnings.append("world: no wide shot shows two landmarks together; give viewers one look at the whole place")
+    groups = fight["world"].get("around", [])
+    if len(groups) > MAX_AROUND:
+        warnings.append(f"world.around: {len(groups)} groups pull the eye off the duel; keep the {MAX_AROUND} the scene needs most")
+    for group in crowds(fight):
+        share = len(shots_naming(fight, group)) / len(shots)
+        if group["kind"] == "battle" and share < MIN_BATTLE_SHARE:
+            warnings.append(f"world: only {share:.0%} of the shots name the {group['name']} (aim for {MIN_BATTLE_SHARE:.0%}), "
+                            "so the battle will vanish behind the duel")
+        elif not share and not group.get("enters"):
+            warnings.append(f"world: no shot names the {group['name']}; put them in a 'where'")
     return [], warnings
+
+
+def crowds(fight: dict) -> list[dict]:
+    """Everyone the story has there besides the two fighters."""
+    return [g for g in fight["world"].get("around", []) if g["kind"] != "alone"]
+
+
+def shots_naming(cut: dict, group: dict) -> list[int]:
+    return [i for i, s in enumerate(cut["shots"], 1)
+            if group["name"].lower() in f"{s.get('where', '')} {s['action']}".lower()]
 
 
 def world_names(fight: dict) -> set[str]:
@@ -488,7 +655,7 @@ def check_prompts(fight: dict, prompts: dict[str, str], openart: dict) -> tuple[
 
 def check_winner(fight: dict) -> tuple[list[str], list[str]]:
     """People click a versus video to see who wins, so a fight without a winner has to be a deliberate choice."""
-    if fight["winner"] in "AB":
+    if fight["winner"] in "AB" or is_written(fight):
         return [], []
     return [], [f"winner: '{fight['winner']}' gives viewers no result; keep it only if the user asked for it or plans a rematch"]
 
@@ -570,7 +737,8 @@ def render_world(fight: dict, video: bool = False, brief: bool = False) -> str:
     world = fight["world"]
     named = f"{world['name']}, {world['when']}. " if world["basis"] == "historical" else ""
     landmarks = " ".join(f"{name.upper()}: {sentence(look)}" for name, look in world["landmarks"].items())
-    parts = [f"WORLD. {named}{landmarks}"]
+    scene = f"{sentence(world['scene'])} " if world.get("scene") and not brief else ""
+    parts = [f"WORLD. {named}{scene}{landmarks}"]
     if not brief:
         parts.append(f"Close by: {sentence(world['details'])}")
     if world.get("avoid") and not brief:
@@ -583,6 +751,33 @@ def render_world(fight: dict, video: bool = False, brief: bool = False) -> str:
     else:
         parts.append("Draw the world with as much care and detail as the fighters, with every landmark clearly recognizable behind them.")
     return " ".join(parts)
+
+
+AROUND_RULES = {
+    "battle": "The two sides never stop fighting each other. They move behind the duel in every shot that looks past it, and are heard in close shots.",
+    "creatures": "",
+    "watchers": "They only watch.",
+}
+
+
+def render_around(fight: dict, video: bool = False, brief: bool = False) -> list[str]:
+    """Armies and creatures are a moving backdrop around a ring of empty ground, or they turn into extra fighters. One that
+    `enters` later stays out of the start frame, and out of a cut that never names it."""
+    backdrop, arrivals = [], []
+    for group in crowds(fight):
+        name = group["name"].upper()
+        if group.get("enters"):
+            seen = shots_naming(fight, group) if video else []
+            if seen:
+                arrivals.append(f"{name} (not seen before shot {seen[0]}, acts only in shots that name it): {sentence(group['shows'])}")
+        else:
+            rule = AROUND_RULES[group["kind"]] if video and not brief else ""
+            backdrop.append(f"{name}: {sentence(group['shows'])} {rule}".strip())
+    if backdrop:
+        backdrop.append("They stay in the background, smaller and softer than {A} and {B}, outside a wide ring of empty ground, "
+                        "and never step into the duel.")
+    lines = backdrop + arrivals
+    return ["AROUND THE DUEL. " + " ".join(lines)] if lines else []
 
 
 def render_ask(fight: dict) -> str:
@@ -605,10 +800,12 @@ def render_props(cut: dict) -> str:
 def render_motion(fight: dict) -> str:
     contact = ("A big hit may freeze for two frames, then the bodies fly on. " if fight["style"]["medium"] == "2d" else
                "Nothing freezes on contact: the blow lands, the body gives way, and both keep moving. ")
+    early = ("If the moves end early, the same blows and dodges go on without landing until the cut" if is_written(fight)
+             else "If the moves end early, they keep fighting until the cut")
     return ("MOTION. Relentless fighting at full speed. Only HOLD shots are calm; in every other shot both fighters move from "
             "the first frame to the last. Perform every attack a shot names, in order, each flowing out of the one before. While "
             "one attacks, the other blocks, slips or counters. Every hit has a short wind-up and a visible reaction. "
-            f"{contact}If the moves end early, they keep fighting until the cut. Real weight, never floaty, no slow motion unless "
+            f"{contact}{early}. Real weight, never floaty, no slow motion unless "
             "a shot asks for it. Only fast hands, feet and weapons blur. The camera stays on one side of the fight, so {A} is "
             "always left of {B} unless a shot says they swap.")
 
@@ -638,11 +835,14 @@ def render_video(fight: dict, stand_in: bool = False, references: bool = False) 
         f"PLACE. {sentence(fight['arena']['place'])} Light: {sentence(fight['arena']['light'])} "
         f"The place reacts to every hit: {sentence(fight['arena']['reactive'])}",
         render_world(fight, video=True, brief=references),
+        *render_around(fight, video=True, brief=references),
         *([render_props(fight)] if fight.get("props") else []),
         *(["FRAMING. Tall 9:16. Stage the fighters on a diagonal, one nearer the camera, so both bodies and whole weapons "
            "stay in frame."] if fight["aspect"] == "9:16" else []),
         *([] if references else ["RULE OF THE FIGHT. " + sentence(fill(fight["rule"], fighters))]),
         render_motion(fight),
+        *(["STORY. The shots retell one known story. Show every event once, in this order. Add no event, weapon or turn of "
+           "your own."] if is_written(fight) else []),
     ]
     if has_impacts(fight):
         blocks.append("IMPACT FRAME means one or two frames of stark black and white ink drawing with radial lines, "
@@ -657,7 +857,7 @@ def render_video(fight: dict, stand_in: bool = False, references: bool = False) 
         blocks.append("TALK. The fighters never speak, only breaths and effort sounds. The announcer's closing question is the only "
                       "speech, said once.")
     blocks.append("SOUND. " + sentence(fight["sound"]) + " No music.")
-    blocks.append("NEVER. No on-screen text, subtitles, logos or watermarks. No extra people joining the fight. "
+    blocks.append(f"NEVER. No on-screen text, subtitles, logos or watermarks. No extra people joining the {'duel' if crowds(fight) else 'fight'}. "
                   "No change of clothes, hair or side without a visible move. No glowing eyes. No weapon passing through a face or body. No injuries shown. Outside HOLD shots, no idle "
                   "standing, no posing, no stop-start motion.")
     return fill("\n\n".join(blocks), fighters) + "\n"
@@ -695,6 +895,7 @@ def render_start_frame(fight: dict, stand_in: bool = False, pictures: bool = Fal
         f"RIGHT, facing left: {b['label'].upper()}. {describe(b)}{first_weapon(fight, 'B')}",
         f"PLACE. {sentence(fight['arena']['place'])} Light: {sentence(fight['arena']['light'])}",
         render_world(fight),
+        *render_around(fight),
         "FRAMING. " + sentence(fight["start_frame"]) + " Both full bodies and both pairs of feet visible, hands clearly "
         "drawn, a wide empty gap between the fighters.",
         "No text, no logos, no watermark, no other people in the foreground.",
@@ -756,7 +957,7 @@ def youtube_fields(fight: dict) -> dict[str, str]:
     description = "\n\n".join((
         f"{fight['title']}. {yt['hook']}",
         *next_line,
-        "Who did you have winning? Tell us in the comments, and name the next two fighters.",
+        ASK_READERS if is_written(fight) else ASK_WINNER,
         "Subscribe for the next bout: https://www.youtube.com/@boutoftime?sub_confirmation=1",
         DISCLOSURE,
         "#WhoWouldWin #Versus #BoutOfTime",
@@ -852,8 +1053,11 @@ def review_list(fight: dict, cuts: list[dict]) -> list[str]:
         else "One look throughout, from the first shot to the last.",
         *(["Weapons stay in the right hand, keep their length, and what breaks stays broken."] if fight.get("props") else []),
         f"The world is right and stays put: {', '.join(fight['world']['landmarks'])}.",
+        *(f"The {g['name']}: " + ("only in the shots planned for it." if g.get("enters") else "there behind the fighters, never in the duel.")
+          for g in crowds(fight)),
         "Hands are clean, nobody extra walks in, and no writing appears.",
         *([f"The last shot makes it clear that {names[fight['winner']]} won."] if fight["winner"] in names else []),
+        *(["The story is the written one: nothing happens that the source does not have, and nothing is out of order."] if is_written(fight) else []),
         "The ending is quiet, then the announcer asks for the next matchup, clearly and once.",
         *(["Each line is said once, by the correct speaker."] if any(s.get("line") for c in cuts for s in c["shots"]) else []),
     ]
@@ -909,7 +1113,34 @@ def world_help(fight: dict) -> str:
                     for f in world.get("facts", []))
     ours = f"<p><b>Our own additions:</b> {html.escape(sentence(world['liberties']))}</p>" if world.get("liberties") else ""
     return (f"<h3>The world, for the comments</h3><p><b>{html.escape(world['name'])}</b>, {html.escape(sentence(world['when']))}</p>"
-            + (f"<ul>{facts}</ul>" if facts else "") + ours)
+            + (f"<ul>{facts}</ul>" if facts else "") + around_help(world.get("around", [])) + ours)
+
+
+def around_help(around: list[dict]) -> str:
+    if not around:
+        return ""
+    rows = "".join(
+        f"<li><b>{html.escape(g.get('name', 'nobody else'))}:</b> {html.escape(sentence(g['shows']))}"
+        + (f' <a href="{html.escape(g["source"])}" target="_blank" rel="noopener">Source</a>'
+           if str(g.get("source", "")).startswith("https://") else "") + "</li>" for g in around)
+    return f"<p><b>Who else is there:</b></p><ul>{rows}</ul>"
+
+
+def canon_help(fight: dict) -> str:
+    """Which shots come from the source, so every claim can be checked and every comment answered."""
+    canon = fight.get("canon")
+    if not canon:
+        return ""
+    def seen(name: str) -> str:
+        places = [(cut["duration"], [str(i) for i, s in enumerate(cut["shots"], 1) if name in beats_of(s)]) for cut in cuts_of(fight)]
+        return "; ".join(f"{d}s: shot {', '.join(at)}" for d, at in places if at) or "not shown"
+    beats = "".join(f'<li>{html.escape(sentence(b["shows"]))} <small>({seen(b["id"])})</small> '
+                    f'<a href="{html.escape(b["source"])}" target="_blank" rel="noopener">Source</a></li>' for b in canon["beats"])
+    told = ("This fight is in the story, and the video follows it." if is_written(fight)
+            else "This fight never happens in the story, so it is ours. These parts are borrowed from it.")
+    notes = "".join(f"<p><b>{label}:</b> {html.escape(sentence(canon[field]))}</p>"
+                    for field, label in (("added", "Our own additions"), ("left_out", "Left out")) if canon.get(field))
+    return f"<h3>The story, for the comments</h3><p>{told} <b>{html.escape(sentence(canon['source']))}</b></p><ul>{beats}</ul>{notes}"
 
 
 def render_page(fight: dict, prompts: dict[str, str], openart: dict) -> str:
@@ -933,7 +1164,7 @@ def render_page(fight: dict, prompts: dict[str, str], openart: dict) -> str:
 <section><h2><b>3</b> Check it, then upgrade</h2><ul>{"".join(f"<li>{html.escape(r)}</li>" for r in review_list(fight, cuts))}</ul>
 <p>Happy? Upgrade that same draft to 1080p within 14 days, so the fight stays the same. Read the price on the button first; a new 1080p video of this length costs about {finals}.</p>
 <p>Not happy? Tell Claude which length you made, what went wrong and at which second, and you get a corrected pack. Do not just press Generate again.</p></section>
-<section><h2><b>4</b> Post it</h2>{subtitles_help(cuts)}<h3>YouTube</h3>{"".join(copy_block(k, t) for k, t in youtube_fields(fight).items())}{next_bout_help(fight)}{world_help(fight)}
+<section><h2><b>4</b> Post it</h2>{subtitles_help(cuts)}<h3>YouTube</h3>{"".join(copy_block(k, t) for k, t in youtube_fields(fight).items())}{next_bout_help(fight)}{canon_help(fight)}{world_help(fight)}
 <p>In YouTube Studio, answer the AI use question for this video.</p></section>
 <section><h2>Backups</h2>{stand_in_help(fight, cuts, prompts)}{backup_help(fight, cuts, prompts, openart)}</section>
 <footer>OpenArt screens and prices checked {html.escape(openart['checked'])}. The price on the Generate button is the one that counts.</footer>
@@ -948,10 +1179,10 @@ def check(fight: dict, openart: dict) -> tuple[list[str], list[str], dict[str, s
     shape = check_shape(fight)
     if shape:
         return shape, [], {}
-    results = [check_lengths(fight), check_style(fight), check_cast(fight), check_world(fight), check_winner(fight), check_youtube(fight),
+    results = [check_lengths(fight), check_style(fight), check_cast(fight), check_world(fight), check_canon(fight), check_winner(fight), check_youtube(fight),
                check_prompts(fight, picture_prompts(fight, openart), openart)]
     for cut in cuts_of(fight):
-        found = [check_timing(cut, openart), check_shots(cut), check_action(cut), check_continuity(cut), check_world_use(cut), check_dialogue(cut), check_ask(cut), check_gore(cut),
+        found = [check_timing(cut, openart), check_shots(cut), check_action(cut), check_continuity(cut), check_world_use(cut), check_canon_use(cut), check_dialogue(cut), check_ask(cut), check_gore(cut),
                  check_prompts(cut, video_prompts(cut, openart), openart)]
         results += [tuple([f"{cut['duration']}s: {message}" for message in kind] for kind in result) for result in found]
     return [e for r in results for e in r[0]], [w for r in results for w in r[1]], build_prompts(fight, openart)

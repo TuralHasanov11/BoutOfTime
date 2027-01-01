@@ -76,6 +76,7 @@ If two takes each have a good half, upgrade both and cut them together. It is ch
 | Comic or game characters | A printed comic, or a 3D game cinematic |
 | Real-world fighters, such as samurai vs janissary or karate vs Muay Thai | Realistic film |
 | Named real people, such as Tyson vs Ali | Clearly stylized: comic art or clay. Never realistic |
+| Book and film characters | Hand-painted 2D animated film |
 | Mixed | One shared style. Anime wins over comic, then cartoon, then game. Anime vs cartoon is drawn as anime, and the cartoon fighter keeps its shape |
 
 Want something else? Say so, for example "in claymation".
@@ -88,12 +89,26 @@ Every fight is set in a researched place, not a generic background. You don't ne
 
 | Your matchup | The world |
 | --- | --- |
-| Characters from one franchise | A place from that story, at the right moment in it. For Game of Thrones, the books come first |
+| Two characters whose fight is in the story, such as Fingolfin vs Morgoth | Exactly where and when it happened |
+| Characters from one franchise who never fought | A place from that story, at the right moment in it. For Game of Thrones, the books come first |
 | Characters from two franchises | One of the two worlds, with the other fighter as the visitor |
 | Real-world fighters | A real place and period that fits them, such as a shore in Greece or Anatolia for janissary vs Spartan |
 | Your own characters | An invented world made with the same care |
 
-Step 4 of the pack lists what is true to the source, with links, and what was made up, so you can answer comments. To choose the place yourself, just say it: `Gojo vs Kakashi, in Shibuya`.
+## When the fight is already in the story
+
+For books, films, shows, comics and games, Claude first checks whether the fight really happened there.
+
+- **It did, such as Fingolfin vs Morgoth:** the video retells it. The same events, in the same order, with the same winner. The 45 second version shows more of the story, not an invented twist.
+- **It did not, such as Jaime Lannister vs Arthur Dayne:** Claude invents the fight, and builds it from what both can do in the source.
+
+Step 4 of the pack lists every event with a link and the shot that shows it, and what was added or left out. Want a different ending? Say so, and it becomes a what-if.
+
+If armies or creatures are there in the story, they are in the background too: the battle rages on while your two fighters stay in focus. If the story has no battle there, Claude doesn't add one.
+
+Realistic fights such as ninja vs pirate work as before.
+
+For every fight, step 4 also lists what is true to the source, with links, and what was made up, so you can answer comments. To choose the place yourself, just say it: `Gojo vs Kakashi, in Shibuya`.
 
 ## The models
 
