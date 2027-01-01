@@ -4,6 +4,8 @@ Contents: story, acts, two lengths, action, weapons and place, rhythm, camera, i
 
 ## Story: the powers write it
 
+This section is for fights you invent. If the story already tells the fight, follow `canon.md`: its rule, turn and winner come from the source.
+
 Two strong people trading punches is boring, because halfway through you know who wins. Start from how the two abilities interfere with each other.
 
 Shapes that work:
@@ -37,7 +39,7 @@ Save a draw or an open ending for when the user asks for one or plans a rematch.
 
 Every fight is written twice, at 30 and at 45 seconds. Write the 30 first. It must be a complete story by itself.
 
-The 45 second cut has the same start frame, rule and ending. The extra 15 seconds go between the turn and the peak, on **a second twist**:
+The 45 second cut has the same start frame, rule and ending. The extra 15 seconds go between the turn and the peak, on **a second twist** (a fight retold from a story gets more of the story instead, see `canon.md`):
 
 - Let the first turn work, then take it away. The winner of the moment loses their weapon, footing or sight, or the place changes.
 - Build it from something already planted: the stone that cracked earlier, the rising water, the thrown weapon.
@@ -132,7 +134,8 @@ The look follows where the fighters come from. Set `origin` on each fighter, the
 | Comic vs comic | `comic` | Bold comic print |
 | Game vs game | `game` | Stylized 3D game cinematic |
 | Real-world fighters who are nobody in particular: samurai vs janissary, karate fighter vs Muay Thai fighter, boxer vs wrestler | `realistic` | Period or modern film, live action |
-| Named real people, and film characters, whose faces belong to actors | `stylized` | Bold comic print or sculpted stop motion. Never realistic |
+| Book and film characters | `stylized` | Hand-painted 2D animated film. Never realistic, because film faces belong to actors |
+| Named real people | `stylized` | Bold comic print or sculpted stop motion. Never realistic |
 
 **Mixed matchups** take the first family present in this order: anime, comic, cartoon, game, stylized, realistic. So anime vs cartoon is anime, cartoon vs samurai is cartoon, and a karate fighter vs a named boxer is stylized. Draw both fighters with the same line, shading and light. Let the outsider keep its own body shape: a round cartoon body among sharp anime lines is part of the joke.
 
@@ -146,6 +149,7 @@ One scene, one look. Fighters from two shows must be redrawn in the same style, 
 | --- | --- | --- |
 | Modern action TV anime | Speed, most crossovers | Hand-drawn 2D, raw ink lines of uneven weight, sharp two-tone cel shading, flat color, painted backgrounds (motion: smear frames, sharp poses at the end of a swing) |
 | 1990s cel anime | Grit, night, rain | Hand-painted cels, sharp ink outlines, film grain, muted shadows. Fast detail gets rough |
+| Hand-painted animated film | Book and film characters, legends | Hand-painted 2D animated film, dark ink outlines, flat two-tone cel shading on characters, detailed painted backgrounds, the colors of that world (motion: smear frames, real weight) |
 | Classic TV cartoon | Cartoon matchups | Clean even outlines, simple rounded shapes, flat bright color, simple painted backgrounds, squash and stretch in poses (motion: snappy, exaggerated anticipation) |
 | Rounded 3D cartoon | Characters from 3D films | Soft rounded 3D shapes, oversized eyes and hands, clean matte surfaces, warm studio light |
 | Game cinematic | Game matchups | Stylized 3D, sculpted armor and cloth, dramatic rim light, painterly textures, slightly exaggerated proportions |
@@ -170,7 +174,7 @@ Describe a look by its craft, not by a studio, artist or show title.
 
 ## World: put them somewhere real
 
-Fans know the places as well as the faces. A fight in "a stone square at dusk" could be anyone's video. The same fight under the right cliff, castle or temple belongs to its story. So the setting is researched like the fighters are, for every fight.
+Fans know the places as well as the faces. A fight in "a stone square at dusk" could be anyone's video. The same fight under the right cliff, castle or temple belongs to its story. So the setting is researched like the fighters are, for every fight. A franchise place needs more: also read "The world" in `canon.md`.
 
 **Choose the place**
 
@@ -201,7 +205,7 @@ Fans know the places as well as the faces. A fight in "a stone square at dusk" c
 - Let the fight touch the world at least once: thrown against the gate, running along the lantern posts, a blow that shakes dust from the temple beams.
 - The world stays behind the fight. If a landmark needs its own shot, make it the opening or the ending.
 
-**The ground they fight on** is `arena`. Choose one that takes part: rain that becomes glass, sand that shows footwork, lanterns that swing with every blow. `reactive` says how it shows the force. Avoid crowds close to the action, because they turn into extra fighters. Distant life is fine: smoke, boats, banners, birds.
+**The ground they fight on** is `arena`. Choose one that takes part: rain that becomes glass, sand that shows footwork, lanterns that swing with every blow. `reactive` says how it shows the force. Avoid crowds close to the action, because they turn into extra fighters. Distant life is fine: smoke, boats, banners, birds. If the story has armies or creatures there, list them in `world.around`, see `canon.md`.
 
 ## Start frame
 
@@ -234,6 +238,8 @@ Just as busy as anime, but heavier: longer exchanges (2 to 3 seconds) with fewer
 | A break looks wrong, or the broken piece turns into a whole weapon | One clean snap on an impact frame. The hilt stays in the fist, the piece drops out of sight. Next shot: the broken weapon in the foreground |
 | A weapon looks stuck in a body | Write the fist that holds it and the distance, "touching nothing" |
 | The fighters jump to another place | Fill in `where` for every shot, use fewer places, show the move between them |
+| A background soldier joins the duel, or the battle freezes or vanishes | Describe the mass, not single soldiers, move it further back, and name it in more `where` fields |
+| Fans say "that is not how it happened" | Check the shot against `canon.beats`. Restore the order, the count or the side of the body, and cut what we added |
 | The background is generic, empty or from the wrong place | Make the landmarks bigger and simpler, name them in more `where` fields, remake the start frame so they are clearly in it |
 | A landmark moves or changes between shots | Say its side in the description, and name it only in shots that look that way |
 | The fighters swap sides | Replace the orbit with tracking, keep dodges on their own side |

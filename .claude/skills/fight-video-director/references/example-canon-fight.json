@@ -1,0 +1,1058 @@
+{
+  "title": "Fingolfin vs Morgoth",
+  "aspect": "16:9",
+  "logline": "On a plain burned to ash, {A}, shining and alone, challenges {B} at his own doors, wounds him seven times, and marks him forever with the last stroke of his life.",
+  "rule": "One blow from {B} would end it, so {A} lives by never being where the hammer lands. But he tires, {B} does not, and every miss leaves another pit to fall into.",
+  "winner": "B",
+  "outcome": "As in the book, {B} wins and {A} dies. {A} tires, falls among the pits and is pinned, but his last stroke leaves {B} lame for good. Fans can argue about who really came out of it better: the winner never leaves his fortress again.",
+  "canon": {
+    "status": "written",
+    "source": "The Silmarillion, chapter 18, Of the Ruin of Beleriand and the Fall of Fingolfin. The book is the version followed; the challenge in verse is in The Lay of Leithian",
+    "beats": [
+      {
+        "id": "comes out",
+        "key": true,
+        "shows": "Challenged before his own captains, Morgoth climbs slowly out of his fortress, towering, in black armor and iron crown, his blank black shield throwing a shadow like a storm cloud over Fingolfin, who shines in it like a star",
+        "source": "https://www.goodreads.com/author_blog_posts/22575454-blind-read-through-j-r-r-tolkien-the-silmarillion-of-the-ruin-of-bel"
+      },
+      {
+        "id": "hammer pits",
+        "key": true,
+        "shows": "Morgoth swings Grond again and again. Fingolfin leaps aside each time, and the hammer tears pits that pour out smoke and fire",
+        "source": "https://tolkiengateway.net/wiki/Fall_of_Fingolfin"
+      },
+      {
+        "id": "seven wounds",
+        "key": true,
+        "shows": "Fingolfin wounds him seven times. At each, Morgoth cries out and the armies of Angband fall on their faces",
+        "source": "https://www.goodreads.com/author_blog_posts/22575454-blind-read-through-j-r-r-tolkien-the-silmarillion-of-the-ruin-of-bel"
+      },
+      {
+        "id": "grows weary",
+        "shows": "Fingolfin tires, because he is an Elf and Morgoth is one of the Powers",
+        "source": "https://tolkiengateway.net/wiki/Of_the_Ruin_of_Beleriand_and_the_Fall_of_Fingolfin"
+      },
+      {
+        "id": "three times to his knees",
+        "key": true,
+        "shows": "Three times he is beaten to his knees under Morgoth's shield, and three times he rises",
+        "source": "https://www.goodreads.com/author_blog_posts/22575454-blind-read-through-j-r-r-tolkien-the-silmarillion-of-the-ruin-of-bel"
+      },
+      {
+        "id": "stumbles",
+        "key": true,
+        "shows": "The ground is so torn that he stumbles backward into the pits and falls at Morgoth's feet",
+        "source": "https://www.goodreads.com/author_blog_posts/22575454-blind-read-through-j-r-r-tolkien-the-silmarillion-of-the-ruin-of-bel"
+      },
+      {
+        "id": "foot comes down",
+        "key": true,
+        "shows": "Morgoth sets his left foot on his neck, heavy as a fallen hill",
+        "source": "https://www.goodreads.com/author_blog_posts/22575454-blind-read-through-j-r-r-tolkien-the-silmarillion-of-the-ruin-of-bel"
+      },
+      {
+        "id": "last stroke",
+        "key": true,
+        "shows": "With his last stroke Fingolfin hews the foot with Ringil, and what pours out fills the pits",
+        "source": "https://www.goodreads.com/author_blog_posts/22575454-blind-read-through-j-r-r-tolkien-the-silmarillion-of-the-ruin-of-bel"
+      },
+      {
+        "id": "king dies",
+        "key": true,
+        "shows": "Fingolfin dies. Morgoth is lame in that foot from then on",
+        "source": "https://tolkiengateway.net/wiki/Fall_of_Fingolfin"
+      },
+      {
+        "id": "eagle strikes",
+        "shows": "Morgoth takes the body for his wolves, but Thorondor, King of Eagles, dives and mars his face",
+        "source": "https://www.encyclopedia-of-arda.com/f/falloffingolfin.html"
+      },
+      {
+        "id": "eagle carries him",
+        "shows": "Thorondor carries the body away to the mountains, where his son Turgon builds a cairn over it",
+        "source": "https://www.encyclopedia-of-arda.com/f/falloffingolfin.html"
+      }
+    ],
+    "left_out": "The ride across the ash, the horn and the blows on the doors, because both fighters must be in the first picture. The body being meant for the wolves. Blood is shown as dark smoke",
+    "added": "Where each wound lands and the single blows between them. Morgoth leaning on his hammer and swiping at the eagle. He is drawn three times Fingolfin's height; the book only compares him to a tower. Both faces, the blue cloak and the shape of the crown"
+  },
+  "style": {
+    "family": "stylized",
+    "medium": "2d",
+    "look": "Hand-painted 2D animated film. Dark ink outlines and flat two-tone cel shading on characters, over detailed painted backgrounds. Ash grey, smoke black, far ember red, one cold silver-blue light",
+    "avoid": "3D rendering, plastic gloss, photorealism, smooth gradients, floaty motion, bright cheerful color, horned demon, text",
+    "motion": "Smear frames on sword and hammer. {A} moves like lightning, {B} with crushing weight"
+  },
+  "fighters": [
+    {
+      "name": "Fingolfin",
+      "origin": "book",
+      "label": "Silver King",
+      "look": "Tall, lean elven king, long dark hair flying loose below the helm, pale proud face, fierce grey eyes, his whole body shining faintly like a star",
+      "outfit": "Silver-plated mail to the knee, open silver helm, deep blue surcoat and short blue cloak, silver greaves",
+      "voice": "clear, fierce, hard breaths",
+      "power": "lightning quickness: leaps, slips and single ringing cuts that leave a trail of cold light",
+      "color": "ice blue"
+    },
+    {
+      "name": "Morgoth",
+      "origin": "book",
+      "label": "Black Giant",
+      "look": "Giant three times the height of the other fighter, broad as a tower, pale ruined face, hard hateful eyes",
+      "outfit": "Heavy plain black plate armor from neck to foot, tall spiked iron crown set with three small brilliant white jewels, long black cloak",
+      "voice": "vast, deep, a roar more than a voice",
+      "power": "blows that split the ground into pits of smoke and fire",
+      "color": "ember red"
+    }
+  ],
+  "props": {
+    "ice-bright sword": "straight slender sword as long as the king's leg, pale blade glittering like ice, silver hilt",
+    "crystal shield": "round shield as wide as the king's arm is long, deep blue, set with small clear crystals",
+    "black hammer": "huge war hammer as long as the giant's leg, blunt black iron head as big as the king's body",
+    "black shield": "enormous plain black shield, taller than the king, no mark on it"
+  },
+  "world": {
+    "name": "Angband, Thangorodrim, Anfauglith",
+    "when": "First Age 456, just after the Battle of Sudden Flame",
+    "basis": "canon",
+    "scene": "Not long ago this was green grassland. Rivers of fire from the mountains burned it to a dead plain of choking ash. Here is the front door of a dark lord's fortress that lies almost wholly underground. Smoke from the peaks turns the day dark",
+    "landmarks": {
+      "three peaks": "filling the sky behind on the right, three colossal joined mountains of black ash and slag, smoke pouring from every top",
+      "brazen doors": "at the foot of the middle peak, behind the giant on the right, immense double doors of dark bronze standing open on blackness",
+      "sheer cliffs": "walls of black rock on both sides of the doors, topped with rows of watchtowers, carrion birds circling",
+      "grey plain": "on the left and in front, burned ash to the horizon"
+    },
+    "details": "drifting ash, charred grass roots, black slag",
+    "avoid": "green grass, trees, snow, lava lake, white city",
+    "facts": [
+      {
+        "for": "three peaks",
+        "shows": "Thangorodrim is three smoking peaks, the highest in Middle-earth, said to be piled from the slag and rubble of Morgoth's digging",
+        "source": "https://tolkiengateway.net/wiki/Thangorodrim"
+      },
+      {
+        "for": "brazen doors",
+        "shows": "The Great Gates stand at the foot of the middle peak's south face; Fingolfin strikes their brazen doors",
+        "source": "https://reactormag.com/exploring-the-people-of-middle-earth-fingolfin-high-king-of-the-noldor/"
+      },
+      {
+        "for": "sheer cliffs",
+        "shows": "The way to the gates is walled by sheer cliffs with towers and forts, where carrion birds sit, past chasms that smoke",
+        "source": "https://tolkiengateway.net/wiki/Gates_of_Angband"
+      },
+      {
+        "for": "grey plain",
+        "shows": "The green plain of Ard-galen was burned to a desert of dust in the Dagor Bragollach and renamed Anfauglith",
+        "source": "https://irc.tolkiengateway.net/wiki/Anfauglith"
+      },
+      {
+        "shows": "Angband is mostly underground; above ground there is little but the peaks",
+        "source": "https://tolkiengateway.net/wiki/Angband"
+      }
+    ],
+    "around": [
+      {
+        "kind": "watchers",
+        "name": "dark host",
+        "shows": "thousands of tiny orcs in black iron, packed along the cliff tops with torches and spears",
+        "source": "https://www.goodreads.com/author_blog_posts/22575454-blind-read-through-j-r-r-tolkien-the-silmarillion-of-the-ruin-of-bel"
+      },
+      {
+        "kind": "creatures",
+        "name": "great eagle",
+        "enters": true,
+        "shows": "golden-brown eagle, wings wider than the giant is tall",
+        "source": "https://www.encyclopedia-of-arda.com/f/falloffingolfin.html"
+      }
+    ],
+    "liberties": "The books do not say how the doors look beyond the metal, or what time of day it was. Putting the armies of Angband on the cliff tops is ours"
+  },
+  "arena": {
+    "place": "Flat burned ground under ankle-deep grey ash",
+    "light": "Dark smoky daylight, dull red glow on the mountain tops, and the cold shine of {A} on the ash around him",
+    "reactive": "the hammer tears deep pits that breathe smoke and sparks"
+  },
+  "start_frame": "Wide shot from low in the ash. {A}, small and shining, stands on the left with sword and shield ready. {B} towers on the right, three times as tall, hammer low in his right hand, black shield on his left arm, his shadow reaching across the ash toward {A}. The brazen doors stand open behind him with the three peaks above, and bare grey plain lies between the two",
+  "cuts": {
+    "30": [
+      {
+        "start": 0,
+        "end": 1.8,
+        "beat": "hold",
+        "camera": "EXTREME WIDE, slow push-in",
+        "where": "ash before the brazen doors, three peaks above",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} takes one slow step out of the open doors and his shadow slides over {A}, who stands shining inside it and lifts his sword.",
+        "canon": "comes out",
+        "sound": "one footfall like thunder under the ground",
+        "cut_on": "the huge iron boot landing"
+      },
+      {
+        "start": 1.8,
+        "end": 3.4,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "LOW ANGLE WIDE, fast tracking left",
+        "where": "grey plain, brazen doors behind {B}",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} brings the hammer down like a falling tower. {A} springs aside, the ground bursts into a smoking pit, and he leaps again as the hammer sweeps back at him.",
+        "canon": "hammer pits",
+        "impact": true,
+        "sound": "a deep boom, earth splitting",
+        "cut_on": "{A} landing and already running in"
+      },
+      {
+        "start": 3.4,
+        "end": 5.6,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM, handheld tracking right",
+        "where": "grey plain, smoking pit beside them",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} strikes twice more and hits only ash. {A} darts past the second blow like lightning and lays one bright cut across the plate of the thigh. Dark smoke hisses from the gap.",
+        "canon": [
+          "hammer pits",
+          "seven wounds"
+        ],
+        "sound": "two booms, one clear ringing cut",
+        "cut_on": "smoke hissing from the black plate"
+      },
+      {
+        "start": 5.6,
+        "end": 7.8,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW MEDIUM, half orbit to the right",
+        "where": "grey plain, sheer cliffs behind",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} swings the black shield like a wall, then the hammer. {A} ducks under both and cuts twice, knee and hip, sparks of pale light at each.",
+        "canon": "seven wounds",
+        "sound": "rushing air, two ringing cuts",
+        "cut_on": "{B}'s head snapping back"
+      },
+      {
+        "start": 7.8,
+        "end": 9.0,
+        "beat": "hold",
+        "camera": "HIGH ANGLE WIDE, slow crane up",
+        "where": "grey plain, sheer cliffs and brazen doors around",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} throws back his crowned head and cries out. Far off on the cliffs the dark host drops on its faces.",
+        "canon": "seven wounds",
+        "sound": "one vast cry rolling away across the land",
+        "cut_on": "the cry shaking ash off the ground"
+      },
+      {
+        "start": 9.0,
+        "end": 11.2,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "OVER-THE-SHOULDER of {B}, fast push-in",
+        "where": "grey plain between smoking pits",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} hammers left and right, tearing two more pits. {A} leaps between them and cuts twice on the way through, forearm and ribs.",
+        "canon": "seven wounds",
+        "sound": "two booms, two ringing cuts",
+        "cut_on": "{A} sliding to a stop in the ash"
+      },
+      {
+        "start": 11.2,
+        "end": 13.0,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM WIDE, tracking left",
+        "where": "grey plain, three peaks behind {B}",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{A} slips one hammer blow, runs up the tilted black shield and cuts twice, shoulder and neck plate. {B} staggers back half a step.",
+        "canon": "seven wounds",
+        "impact": true,
+        "sound": "a boom, two cuts like breaking ice",
+        "cut_on": "{A} dropping back to the ground"
+      },
+      {
+        "start": 13.0,
+        "end": 15.0,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW ANGLE MEDIUM, fast push-in",
+        "where": "grey plain, brazen doors behind {B}",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} drives the black shield down on him once and {A} falls to his knees behind his own. He rises cutting, and {B} beats the blade aside.",
+        "canon": "three times to his knees",
+        "sound": "iron slamming on crystal",
+        "cut_on": "the black shield lifting again"
+      },
+      {
+        "start": 15.0,
+        "end": 17.2,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "CLOSE-UP, handheld",
+        "where": "torn ash, black shield filling the sky",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "The black shield slams down a second time. {A} goes to his knees, shoves up and stands. It slams a third time, he goes down again, and again he gets up and swings.",
+        "canon": "three times to his knees",
+        "sound": "two crushing blows, one hard breath",
+        "cut_on": "{A} pushing up off one knee"
+      },
+      {
+        "start": 17.2,
+        "end": 19.0,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "WIDE, slow tracking left",
+        "where": "torn ground, smoking pits all around, three peaks behind",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} swings the hammer low, then high. {A}, breathing hard, blocks nothing, gives ground from each and throws one tired cut that falls short.",
+        "canon": "stumbles",
+        "sound": "heavy breaths, two booms",
+        "cut_on": "{A}'s heel reaching the edge of a pit"
+      },
+      {
+        "start": 19.0,
+        "end": 20.4,
+        "beat": "move",
+        "camera": "LOW ANGLE, fast handheld",
+        "where": "edge of a smoking pit, sheer cliffs behind",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{A}'s heel slides over the crumbling edge. He falls backward and lands on his back in the ash at {B}'s feet.",
+        "canon": "stumbles",
+        "sound": "stones sliding, a clatter of mail",
+        "change": "{A} lies on his back in front of {B}, sword and shield still in his hands",
+        "cut_on": "{A}'s back hitting the ash"
+      },
+      {
+        "start": 20.4,
+        "end": 21.7,
+        "beat": "hold",
+        "camera": "TOP-DOWN, slow push-in",
+        "where": "ash beside the pit",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B}'s left foot comes down across {A}'s neck and shoulders like a falling hill and pins him. {A}'s sword hand is still free.",
+        "canon": "foot comes down",
+        "sound": "one dull weight, then near silence",
+        "cut_on": "{A}'s fingers closing on the grip"
+      },
+      {
+        "start": 21.7,
+        "end": 23.7,
+        "beat": "exchange",
+        "strikes": 1,
+        "camera": "EXTREME CLOSE-UP, fast pull-back",
+        "where": "ash beside the pit",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{A} swings the sword in one last full stroke into the black iron boot that pins him. Pale light bursts out, the boot buckles, and dark smoke pours down into the pit.",
+        "canon": "last stroke",
+        "impact": true,
+        "sound": "one long clear ring of ice and iron",
+        "cut_on": "{B}'s foot tearing free"
+      },
+      {
+        "start": 23.7,
+        "end": 25.4,
+        "beat": "exchange",
+        "strikes": 1,
+        "camera": "WIDE, handheld pull-back",
+        "where": "ash before the brazen doors",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} reels back with a roar onto his right leg, and his hammer crashes blindly into the ground beside him.",
+        "sound": "a roar, iron hitting stone",
+        "cut_on": "the hammer hitting the ground"
+      },
+      {
+        "start": 25.4,
+        "end": 26.4,
+        "beat": "move",
+        "camera": "MEDIUM, slow push-in",
+        "where": "ash beside the pit",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{A}'s arm sinks slowly and the shine on his mail starts to fade.",
+        "canon": "king dies",
+        "sound": "wind over ash",
+        "cut_on": "the light fading"
+      },
+      {
+        "start": 26.4,
+        "end": 30.0,
+        "beat": "hold",
+        "camera": "EXTREME WIDE, slow crane up",
+        "where": "ash before the brazen doors, three peaks above",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} stands over the pits, upright but bent over his left foot, the only figure standing. {A} lies still before him, his light going out like a star at dawn.",
+        "canon": "king dies",
+        "sound": "low wind, then quiet"
+      }
+    ],
+    "45": [
+      {
+        "start": 0,
+        "end": 1.8,
+        "beat": "hold",
+        "camera": "EXTREME WIDE, slow push-in",
+        "where": "ash before the brazen doors, three peaks above",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} takes one slow step out of the open doors and his shadow slides over {A}, who stands shining inside it and lifts his sword.",
+        "canon": "comes out",
+        "sound": "one footfall like thunder under the ground",
+        "cut_on": "the huge iron boot landing"
+      },
+      {
+        "start": 1.8,
+        "end": 3.4,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "LOW ANGLE WIDE, fast tracking left",
+        "where": "grey plain, brazen doors behind {B}",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} brings the hammer down like a falling tower. {A} springs aside, the ground bursts into a smoking pit, and he leaps again as the hammer sweeps back at him.",
+        "canon": "hammer pits",
+        "impact": true,
+        "sound": "a deep boom, earth splitting",
+        "cut_on": "{A} landing and already running in"
+      },
+      {
+        "start": 3.4,
+        "end": 5.4,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM WIDE, handheld",
+        "where": "grey plain, brazen doors behind {B}",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} hammers down left, right, left, walking forward. {A} leaps from each blow as it lands, and three pits open in a row behind him, breathing smoke and sparks.",
+        "canon": "hammer pits",
+        "sound": "three booms, each nearer",
+        "cut_on": "{A} planting a foot to turn back"
+      },
+      {
+        "start": 5.4,
+        "end": 7.6,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM, handheld tracking right",
+        "where": "grey plain, smoking pit beside them",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} strikes twice more and hits only ash. {A} darts past the second blow like lightning and lays one bright cut across the plate of the thigh. Dark smoke hisses from the gap.",
+        "canon": [
+          "hammer pits",
+          "seven wounds"
+        ],
+        "sound": "two booms, one clear ringing cut",
+        "cut_on": "smoke hissing from the black plate"
+      },
+      {
+        "start": 7.6,
+        "end": 9.8,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW MEDIUM, half orbit to the right",
+        "where": "grey plain, sheer cliffs behind",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} swings the black shield like a wall, then the hammer. {A} ducks under both and cuts twice, knee and hip, sparks of pale light at each.",
+        "canon": "seven wounds",
+        "sound": "rushing air, two ringing cuts",
+        "cut_on": "{B}'s head snapping back"
+      },
+      {
+        "start": 9.8,
+        "end": 11.0,
+        "beat": "move",
+        "camera": "WIDE, fast tracking right",
+        "where": "grey plain, sheer cliffs behind",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} wheels round, his shadow sweeping the ash. {A} sprints along the rim of the pit at his side, the one bright thing in the dark.",
+        "sound": "quick light steps, a groan of iron",
+        "cut_on": "{A} leaping off the rim"
+      },
+      {
+        "start": 11.0,
+        "end": 13.2,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "OVER-THE-SHOULDER of {B}, fast push-in",
+        "where": "grey plain between smoking pits",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} hammers left and right, tearing two more pits. {A} leaps between them and cuts twice on the way through, forearm and ribs.",
+        "canon": "seven wounds",
+        "sound": "two booms, two ringing cuts",
+        "cut_on": "{A} sliding to a stop in the ash"
+      },
+      {
+        "start": 13.2,
+        "end": 14.4,
+        "beat": "hold",
+        "camera": "HIGH ANGLE WIDE, slow crane up",
+        "where": "grey plain, sheer cliffs and brazen doors around",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} throws back his crowned head and cries out. Far off on the cliffs the dark host drops on its faces.",
+        "canon": "seven wounds",
+        "sound": "one vast cry rolling away across the land",
+        "cut_on": "the cry shaking ash off the ground"
+      },
+      {
+        "start": 14.4,
+        "end": 16.4,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM WIDE, tracking left",
+        "where": "grey plain, three peaks behind {B}",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{A} slips two hammer blows, spins inside the second and cuts once across the breastplate. {B} roars.",
+        "canon": "seven wounds",
+        "sound": "two booms, a cut like breaking ice",
+        "cut_on": "{A} already running up the tilted shield"
+      },
+      {
+        "start": 16.4,
+        "end": 18.4,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "LOW ANGLE, whip pan up",
+        "where": "grey plain, three peaks above",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{A} runs up the tilted black shield, cuts at the shoulder plate and drops away under the hammer. {B} staggers back half a step.",
+        "canon": "seven wounds",
+        "impact": true,
+        "sound": "the seventh cut, ringing longest",
+        "cut_on": "{A} dropping back to the ground"
+      },
+      {
+        "start": 18.4,
+        "end": 20.8,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM TWO-SHOT, handheld",
+        "where": "grey plain, smoking pits around",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} strikes three times, left, right and straight down. {A} leaps clear each time, but lower and later, and the third misses him by a hand.",
+        "canon": "grows weary",
+        "sound": "three booms close together",
+        "cut_on": "{A} landing heavily, chest heaving"
+      },
+      {
+        "start": 20.8,
+        "end": 23.1,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW ANGLE MEDIUM, fast push-in",
+        "where": "grey plain, brazen doors behind {B}",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} drives the black shield down on him once and {A} falls to his knees behind his own. He rises cutting, and {B} beats the blade aside.",
+        "canon": "three times to his knees",
+        "sound": "iron slamming on crystal",
+        "cut_on": "the black shield lifting again"
+      },
+      {
+        "start": 23.1,
+        "end": 25.3,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "CLOSE-UP, handheld",
+        "where": "torn ash, black shield filling the sky",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "The black shield slams down a second time and {A} goes to his knees under it, arm shaking. He shoves it up, stands, and cuts at the rim.",
+        "canon": "three times to his knees",
+        "sound": "a crushing blow, a hard breath",
+        "cut_on": "{A} getting both feet under him"
+      },
+      {
+        "start": 25.3,
+        "end": 27.5,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "WIDE, slow push-in",
+        "where": "torn ground, three peaks behind {B}",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "The shield falls a third time and drives him to his knees once more. {A} rises again, swaying, and swings back.",
+        "canon": "three times to his knees",
+        "sound": "the heaviest blow, then wind",
+        "cut_on": "{A} swinging as he stands"
+      },
+      {
+        "start": 27.5,
+        "end": 29.9,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW MEDIUM, fast tracking left",
+        "where": "smoking pits all around, sheer cliffs behind",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} comes on with hammer, shield and hammer again. {A} gives ground from each, step by step, and throws one tired cut that falls short.",
+        "canon": "stumbles",
+        "sound": "booms walking closer, ragged breath",
+        "cut_on": "{A}'s heel reaching the edge of a pit"
+      },
+      {
+        "start": 29.9,
+        "end": 31.3,
+        "beat": "move",
+        "camera": "LOW ANGLE, fast handheld",
+        "where": "edge of a smoking pit, sheer cliffs behind",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{A}'s heel slides over the crumbling edge. He falls backward and lands on his back in the ash at {B}'s feet.",
+        "canon": "stumbles",
+        "sound": "stones sliding, a clatter of mail",
+        "change": "{A} lies on his back in front of {B}, sword and shield still in his hands",
+        "cut_on": "{A}'s back hitting the ash"
+      },
+      {
+        "start": 31.3,
+        "end": 32.6,
+        "beat": "hold",
+        "camera": "TOP-DOWN, slow push-in",
+        "where": "ash beside the pit",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B}'s left foot comes down across {A}'s neck and shoulders like a falling hill and pins him. {A}'s sword hand is still free.",
+        "canon": "foot comes down",
+        "sound": "one dull weight, then near silence",
+        "cut_on": "{A}'s fingers closing on the grip"
+      },
+      {
+        "start": 32.6,
+        "end": 34.6,
+        "beat": "exchange",
+        "strikes": 1,
+        "camera": "EXTREME CLOSE-UP, fast pull-back",
+        "where": "ash beside the pit",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{A} swings the sword in one last full stroke into the black iron boot that pins him. Pale light bursts out, the boot buckles, and dark smoke pours down into the pit.",
+        "canon": "last stroke",
+        "impact": true,
+        "sound": "one long clear ring of ice and iron",
+        "cut_on": "{B}'s foot tearing free"
+      },
+      {
+        "start": 34.6,
+        "end": 35.8,
+        "beat": "move",
+        "camera": "WIDE, handheld pull-back",
+        "where": "ash before the brazen doors",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} tears his foot free and reels back onto his right leg, dragging the left.",
+        "canon": "last stroke",
+        "sound": "a roar that breaks",
+        "cut_on": "the lame foot dragging"
+      },
+      {
+        "start": 35.8,
+        "end": 37.2,
+        "beat": "move",
+        "camera": "MEDIUM, slow push-in",
+        "where": "ash beside the pit",
+        "holds": {
+          "A": [
+            "ice-bright sword",
+            "crystal shield"
+          ],
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{A}'s arm sinks, his fingers open and the shine on his mail fades. {B}'s shadow bends over him.",
+        "canon": "king dies",
+        "change": "the sword and the crystal shield lie on the ash and {A}'s hands are empty",
+        "sound": "wind over ash",
+        "cut_on": "a second, winged shadow crossing the ash"
+      },
+      {
+        "start": 37.2,
+        "end": 39.4,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW ANGLE WIDE, whip pan up",
+        "where": "grey plain, three peaks behind",
+        "holds": {
+          "A": "empty hands",
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "The great eagle drops out of the smoke and rakes his face with its talons, left, right, then a beat of its wing. {B} reels away.",
+        "canon": "eagle strikes",
+        "impact": true,
+        "sound": "a scream of wind in feathers",
+        "cut_on": "the eagle's claws opening"
+      },
+      {
+        "start": 39.4,
+        "end": 41.0,
+        "beat": "move",
+        "camera": "WIDE, fast crane up",
+        "where": "ash before the brazen doors",
+        "holds": {
+          "A": "empty hands",
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "The great eagle closes its claws gently around {A} and climbs, ash whirling under its wings, {B} swiping at empty air.",
+        "canon": "eagle carries him",
+        "change": "{A} hangs still in the eagle's claws, high above the plain",
+        "sound": "huge wingbeats",
+        "cut_on": "the eagle turning to the sky"
+      },
+      {
+        "start": 41.0,
+        "end": 45,
+        "beat": "hold",
+        "camera": "EXTREME WIDE, slow pull-back",
+        "where": "ash before the brazen doors, three peaks above",
+        "holds": {
+          "A": "empty hands",
+          "B": [
+            "black hammer",
+            "black shield"
+          ]
+        },
+        "action": "{B} stands alone before his doors, upright but bent over his left foot, one arm across his marked face. Far above, the great eagle carries the small still shape of {A} away into the first clear sky.",
+        "canon": "eagle carries him",
+        "sound": "wingbeats fading, low wind"
+      }
+    ]
+  },
+  "ask": "Which legendary duel should we bring to life next?",
+  "sound": "Volcanic rumble, wind over ash, crushing hammer booms, an icy ring from the sword",
+  "next_bout": {
+    "title": "Zulu Spearman vs Roman Legionary",
+    "bridge": "No giants and no magic swords this time. Same problem: how do you get past a shield that big?"
+  },
+  "youtube": {
+    "title": "Fingolfin vs Morgoth: The Duel Before the Gates of Angband",
+    "hook": "The High King of the Noldor rides alone to the doors of Angband and calls the Dark Lord out.",
+    "tags": [
+      "bout of time",
+      "fingolfin vs morgoth",
+      "fingolfin",
+      "morgoth",
+      "the silmarillion",
+      "silmarillion animated",
+      "ringil",
+      "grond",
+      "angband",
+      "tolkien",
+      "middle earth",
+      "first age",
+      "anime fight",
+      "AI fight",
+      "fan animation"
+    ],
+    "thumbnail": "A tiny shining silver figure under the shadow of a giant in black armor and iron crown, three smoking peaks behind. Text: HE KNOCKED",
+    "pinned_comment": "We followed the book beat by beat. Which moment of this duel hits you hardest?"
+  }
+}

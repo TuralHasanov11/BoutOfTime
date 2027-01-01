@@ -16,7 +16,7 @@ Refer to the fighters as `{A}` and `{B}` in `logline`, `rule`, `start_frame` and
 | `style.look`, `style.avoid` | See "Looks" in directing.md. Only what a still picture can show |
 | `style.motion` | Optional. How it moves: smear frames, stepped motion, real weapon weight. Nothing slow or still. Left out of the pictures |
 | `fighters` | Exactly two. First is A, on the left. Second is B, on the right |
-| `fighters[].origin` | `anime`, `cartoon`, `comic`, `game`, `film`, `named_person` (a recognizable real person) or `real_world` (an invented fighter of a real kind) |
+| `fighters[].origin` | `anime`, `cartoon`, `comic`, `game`, `book`, `film`, `named_person` (a recognizable real person) or `real_world` (an invented fighter of a real kind) |
 | `fighters[].label` | Two or three visual words, printed in capitals |
 | `fighters[].look` | Hair, eyes, face, build, posture |
 | `fighters[].outfit` | Item by item |
@@ -30,12 +30,15 @@ Refer to the fighters as `{A}` and `{B}` in `logline`, `rule`, `start_frame` and
 | `start_frame` | Poses, distance, camera height, and the landmark seen between the fighters |
 | `world.name`, `world.when` | The place and its moment: `Itsukushima, Japan` and `1550s, low tide at dawn`. Printed in prompts only for a historical place |
 | `world.basis` | `canon` (from a franchise), `historical` (a real place) or `invented`. Famous characters need `canon` |
+| `world.scene` | Franchise places only, and required there: 30 to 120 words on what this place is, what just happened here, ground, sky, air. See canon.md |
+| `world.around` | Who else is there: a list of `{"kind", "name", "shows", "source"}`. `kind` is `battle` (armies fighting behind the duel), `creatures`, `watchers` or `alone`. `enters: true` for a group that arrives later. Required, with sources, when `canon.status` is `written`; otherwise only if the setting has one. Name it in `where`. See canon.md |
 | `world.landmarks` | Two to four: `{"sea gate": "shape, material, color and where it stands"}`. Use the same names in `where` |
 | `world.details` | Small things near the fighters, for close shots |
 | `world.avoid` | Optional. What does not belong: wrong century, wrong country, things not built yet |
-| `world.facts` | List of `{"shows": "what you found, in your own words", "source": "https://..."}`. At least two, unless invented. Shown on the page, not in prompts |
+| `world.facts` | List of `{"shows": "what you found, in your own words", "source": "https://..."}`. At least two, unless invented. A franchise place needs four, and each landmark one with `"for": "its name"`. Shown on the page, not in prompts |
 | `world.liberties` | Optional. What you made up or could not confirm. Shown on the page |
 | `world.requested` | Optional. `true` only when the user asked for a place outside the franchise |
+| `canon` | Required with a franchise fighter, otherwise left out. See "Canon" below |
 | `cuts` | One shot list per length: `{"30": [shots], "45": [shots]}`. The key is the length in whole seconds, 3 to 45. Write both unless the user asked for one length. Everything outside `cuts` is shared, so it must be true for both |
 | `ask` | The closing question to viewers, spoken by an off-screen announcer over the last shot of every cut: `Which two warriors should meet next?` Up to 9 words, in English unless the user asks. No names |
 | `sound` | The sound bed and key effects. "No music" is added for you |
@@ -43,6 +46,24 @@ Refer to the fighters as `{A}` and `{B}` in `logline`, `rule`, `start_frame` and
 | `youtube` | `title` (up to 100 characters), `hook` (one sentence), `tags` (list), `thumbnail`, `pinned_comment` |
 
 If there are stand-ins, they use the same shots, so do not mention clothing or hair in a shot unless both designs have it.
+
+## Canon
+
+For franchise fights. Shown on the page, never in the prompts. How to fill it in: canon.md.
+
+```json
+"canon": {
+  "status": "written",
+  "source": "The Silmarillion, chapter 18. The book is the version followed",
+  "beats": [
+    {"id": "hammer pits", "key": true, "shows": "He leaps aside each time, and the hammer tears smoking pits", "source": "https://..."}
+  ],
+  "added": "What we filled in between the beats",
+  "left_out": "What the video skips, and why"
+}
+```
+
+`status` is `written` (the source tells this fight, at least four beats) or `what_if` (it does not, at least two things from the source). Beats are in the story's order. A shot names the ones it shows: `"canon": "hammer pits"`, or a list. Leave it out of a shot that is ours.
 
 ## A shot
 
@@ -73,6 +94,9 @@ If there are stand-ins, they use the same shots, so do not mention clothing or h
 - With `props`: every shot has `holds`, names exist, nobody shares a prop, and hands never change between shots without a `change`. A warning over three changes.
 - A warning when weapons are used without `props`, or a shot has no `where`.
 - Every fight has a `world` with landmarks, and sources unless it is invented. Famous characters get a canon place. A warning when a landmark is never named in a cut, or fewer than 40% of its shots name one.
+- A franchise fight has `canon`. Its world has a `scene`, four facts and a source for every landmark. A warning when fewer than 60% of the shots name a landmark, or no wide shot shows two.
+- A `written` fight shows its beats in order, every `key` beat in every cut, at least 70% of the time, and ends on one. What is ours is listed in `added`.
+- A `written` fight says who is around it. A warning when fewer than 40% of the shots name a battle, when no shot names another group, or for more than three groups.
 - At least 0.7 strikes a second over the whole video, at most 2.5 a second in one shot.
 - Every camera names a framing, and no two shots in a row share a camera.
 - At most 4 impact frames, only in 2D. At most 4 spoken lines. Speech stays under 2.6 words, or 7 Japanese characters, per second.
