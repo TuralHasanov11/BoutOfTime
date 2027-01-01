@@ -1,0 +1,587 @@
+{
+  "title": "Boxing vs Taekwondo",
+  "aspect": "16:9",
+  "logline": "{A} can only win on the ropes and {B} only in open space, until the trap that caught them both turns into the best weapon in the ring.",
+  "rule": "{B}'s legs reach further than {A}'s fists, so the open middle belongs to {B}. On the ropes there is no room to lift a leg, so that belongs to {A}. Whoever chooses the spot wins the exchange.",
+  "winner": "A",
+  "outcome": "The boxer wins, in the worst place he could be. With his own back on the ropes he copies the trick the taekwondo fighter used earlier: he leans into the top rope, lets the spinning kick pass over his face, and the rope throws him into one hook to the body. Taekwondo fans can argue that their man landed far more, that his own idea beat him, and that without ropes he would still be kicking.",
+  "style": {
+    "family": "realistic",
+    "medium": "live_action",
+    "look": "Photorealistic modern sports film, natural skin and sweat, worn canvas and peeling paint, warm tropical light, light film grain",
+    "avoid": "video game look, plastic skin, cartoon proportions, weightless movement, wire stunts, crowd, writing on clothes or walls",
+    "motion": "Fast and heavy, real balance and footwork, kicks that snap out and back, ropes that bend under real body weight"
+  },
+  "fighters": [
+    {
+      "name": "Boxer",
+      "origin": "real_world",
+      "label": "Boxer",
+      "look": "Cuban man of about thirty, dark brown skin, shaved head, short black beard, slightly crooked nose, thick shoulders and arms, compact, chin tucked",
+      "outfit": "Bare chest, royal blue satin boxing trunks with a broad white waistband, royal blue boxing gloves with white cuffs, white ankle-high boxing shoes, white socks",
+      "voice": "warm, husky, short snorts of breath on every punch",
+      "power": "walks his man down, cuts off the ring, short hooks to the body",
+      "color": "royal blue"
+    },
+    {
+      "name": "Taekwondo fighter",
+      "origin": "real_world",
+      "label": "Taekwondo fighter",
+      "look": "Korean man of about twenty-five, light skin, thick black hair falling over the forehead, clean-shaven, sharp jaw, tall and lean with very long legs",
+      "outfit": "Loose white taekwondo uniform with a black V-shaped collar, white trousers to the ankle, plain black belt with two hanging ends, bare hands, bare feet",
+      "voice": "clear and bright, a sharp shout on the big kicks",
+      "power": "long snapping kicks from two steps away, two or three without putting the foot down, sudden spins",
+      "color": "white"
+    }
+  ],
+  "world": {
+    "name": "Rafael Trejo boxing gym, Old Havana, Cuba",
+    "when": "present day, late afternoon",
+    "basis": "historical",
+    "landmarks": {
+      "red ring": "one low square boxing ring, its floor knee-high above the ground, faded red canvas, four red ropes on each side, padded corner posts",
+      "yellow apartments": "close behind the ring, three-storey old apartment buildings with peeling yellow walls, open shuttered windows and laundry lines",
+      "wooden bleachers": "on the far left, four rough empty rows of grey wooden benches, almost touching the ring",
+      "heavy bag": "on the far right outside the ring, one long black leather bag on a chain from a rusty steel beam, a big truck tyre lying flat on the stone floor beside it"
+    },
+    "details": "tape on the ropes, rust on the steel beams, a faded canvas awning over part of the yard, worn stone floor, pigeons",
+    "avoid": "modern arena, spotlights, big screens, logos, posters, lettering, spectators, palm beach",
+    "facts": [
+      {
+        "shows": "A small open-air gym in the middle of a courtyard, seats on two sides, between three-storey apartment buildings whose windows open onto it. An awning throws shade",
+        "source": "https://prometheus.med.utah.edu/~bwjones/?p=121036"
+      },
+      {
+        "shows": "A visitor remembers the red of the ring and the yellow walls. Our colours come from that",
+        "source": "https://prometheus.med.utah.edu/~bwjones/?p=121036"
+      },
+      {
+        "shows": "The ring has worn steel girders around it. Neighbours watch from their windows, and a worn-out truck tyre is used for training",
+        "source": "https://rustmag.com/new-blog/2017/4/24/finding-grit-at-gimnasio-de-boxeo-rafael-trejo-h78zf"
+      },
+      {
+        "shows": "Rough wooden stands rise almost from the foot of the ring",
+        "source": "https://oncubanews.com/deportes/boxeo/boxear-en-el-trejo"
+      },
+      {
+        "shows": "Boxers trap a mover by stepping sideways to close his exits instead of chasing him. That is what changes in the middle of the fight",
+        "source": "https://expertboxing.com/how-to-cut-off-the-ring"
+      },
+      {
+        "shows": "Taekwondo is known for head-high, jumping and spinning kicks",
+        "source": "https://en.wikipedia.org/wiki/Taekwondo"
+      },
+      {
+        "shows": "In Olympic taekwondo a punch to the face is a penalty, which is why this fighter carries his hands low",
+        "source": "https://olympics.com/en/featured-news/know-your-sport-taekwondo-rules-scoring-equipment"
+      }
+    ],
+    "liberties": "Both men and their meeting are invented. Which side the stands and the bag are on, the height of the ring, the laundry and the exact shades are ours. The real gym is full of people, posters and lettering; we left them out because the video model turns them into nonsense. The rules are ours too: each man fights by his own style, with no points and no referee"
+  },
+  "arena": {
+    "place": "A boxing ring in a small open courtyard between old apartment buildings, no other people",
+    "light": "Low golden sun cutting across the courtyard, warm bounce from the yellow walls, soft shade at the edges",
+    "reactive": "ropes bend and hum, dust jumps off the canvas, sweat flies from every hit"
+  },
+  "start_frame": "Eye-level wide shot from the near edge of the red ring, side-on, no rope in front of the camera. {A} stands on the left in a boxing guard, both gloves at his chin, left foot forward, facing right. {B} stands on the right, side-on and light on his toes, hands low, facing left. Four metres of empty red canvas between them, the yellow apartments rising behind that gap, the wooden bleachers at the far left and the heavy bag at the far right",
+  "ask": "Which two styles step in next?",
+  "sound": "Distant street noise and pigeons, squeaking shoes, bare feet slapping canvas, ropes creaking and humming, kicks cracking like a whip, punches low and dull. Near silence before the last kick",
+  "next_bout": {
+    "title": "Karate vs Muay Thai",
+    "bridge": "No ropes this time, and both of them can kick."
+  },
+  "youtube": {
+    "title": "Boxing vs Taekwondo: Who Would Win?",
+    "hook": "One needs room to kick. The other needs you stuck on the ropes. They share one small ring in Havana.",
+    "tags": [
+      "bout of time",
+      "who would win",
+      "boxing vs taekwondo",
+      "taekwondo vs boxing",
+      "boxing",
+      "taekwondo",
+      "boxer vs kicker",
+      "style vs style",
+      "martial arts",
+      "martial arts fight scene",
+      "havana",
+      "AI fight"
+    ],
+    "thumbnail": "The Boxer's royal blue glove big on the left, the Taekwondo fighter's bare foot high on the right, the red ropes between them, yellow walls behind. Text: HANDS OR FEET",
+    "pinned_comment": "Same two men, but no ropes: does your answer change?"
+  },
+  "cuts": {
+    "30": [
+      {
+        "start": 0,
+        "end": 1.6,
+        "beat": "hold",
+        "camera": "EYE-LEVEL WIDE, fast push-in",
+        "where": "middle of the red ring, yellow apartments behind",
+        "action": "{A} is already walking forward from the left, gloves high. On the right {B} bounces on his bare toes, side-on, hands low, and his front knee starts to rise.",
+        "sound": "shoes squeaking on canvas, a distant street",
+        "cut_on": "{B}'s front knee snapping up"
+      },
+      {
+        "start": 1.6,
+        "end": 3.8,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM WIDE side view, fast tracking right",
+        "where": "middle of the red ring, yellow apartments behind",
+        "action": "{A} steps in with a jab. {B}'s long front-leg side kick hits his chest first and the jab stops a forearm short. {A} jabs again, and a turning kick slaps hard into his raised arm and shoves him a step back left.",
+        "sound": "a thud, a loud slap of foot on arm",
+        "cut_on": "{A}'s shoes skidding back"
+      },
+      {
+        "start": 3.8,
+        "end": 5.8,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW ANGLE MEDIUM, handheld",
+        "where": "middle of the red ring, yellow apartments behind",
+        "action": "On one standing leg {B} fires two fast turning kicks without putting the foot down, ribs then head. {A} catches the first on his elbow and ducks the second, then swings a right hook that {B} leans away from.",
+        "sound": "two whip-like whooshes, one smack",
+        "cut_on": "{B} turning his back to spin"
+      },
+      {
+        "start": 5.8,
+        "end": 8.0,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "HIGH ANGLE WIDE, fast crane down",
+        "where": "middle of the red ring, yellow apartments behind",
+        "action": "{A} charges behind a straight right. {B} spins his back to him and drives a back kick heel-first into his belly under the punch. {A} flies back left and lands sitting on the canvas, already rolling up onto his feet.",
+        "sound": "a deep thump, the ring boards booming",
+        "cut_on": "{A}'s gloves pushing off the canvas"
+      },
+      {
+        "start": 8.0,
+        "end": 9.2,
+        "beat": "hold",
+        "camera": "CLOSE-UP on {A}, fast push-in",
+        "where": "middle of the red ring, yellow apartments behind",
+        "action": "{A} knocks his blue gloves together and walks straight back in with a grin.",
+        "line": {
+          "speaker": "A",
+          "text": "Otra vez.",
+          "translation": "Again.",
+          "delivery": "amused, out of breath, in Cuban Spanish"
+        },
+        "sound": "two gloves clapping",
+        "cut_on": "{A} stepping sideways instead of forward"
+      },
+      {
+        "start": 9.2,
+        "end": 11.2,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM, fast tracking right",
+        "where": "crossing the red ring to the right, yellow apartments behind",
+        "action": "Now {A} steps across to block every way out. He takes a turning kick on his forearms, walks through a second one, and pops two quick jabs that force {B} backward to the right.",
+        "sound": "two smacks, two sharp snorts of breath",
+        "cut_on": "{B}'s back touching the ropes"
+      },
+      {
+        "start": 11.2,
+        "end": 13.4,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "CLOSE TWO-SHOT, handheld",
+        "where": "right-hand ropes of the red ring, heavy bag hanging outside behind {B}",
+        "action": "Chest to chest on the ropes, there is no room to kick. {B} tries to lift a knee and {A}'s hip jams it down. {A} digs a left hook and a right hook into the body, then an uppercut and a left hook that {B} only just covers with his forearms.",
+        "sound": "four fast dull thuds, ropes creaking",
+        "cut_on": "{B} sinking his weight back into the top rope"
+      },
+      {
+        "start": 13.4,
+        "end": 15.0,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "LOW ANGLE WIDE side view, whip pan left",
+        "where": "right-hand ropes of the red ring, heavy bag hanging outside behind {B}",
+        "action": "{B} leans far back under a wild right hook, and the top rope bends deep behind him. It slings him forward into a huge push kick that hits {A} in the chest and launches him back to the middle.",
+        "sound": "a rope twanging, a heavy thump",
+        "cut_on": "the empty top rope still shaking"
+      },
+      {
+        "start": 15.0,
+        "end": 16.2,
+        "beat": "move",
+        "camera": "OVER-THE-SHOULDER past {A}, fast push-in",
+        "where": "middle of the red ring, heavy bag beyond the far right ropes",
+        "action": "{A} finds his feet and stares past {B} at the top rope, still quivering. {B} is already sprinting at him out of the right side.",
+        "sound": "the rope humming, bare feet slapping canvas",
+        "cut_on": "{B} taking off"
+      },
+      {
+        "start": 16.2,
+        "end": 18.4,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM WIDE side view, fast tracking left",
+        "where": "crossing the red ring to the left, yellow apartments behind",
+        "action": "{B} drives {A} back left with one kick per step: turning kick to the ribs, turning kick to the head, back kick to the belly. {A} blocks, ducks, blocks and throws one jab on the retreat that falls short.",
+        "sound": "kicks cracking on gloves, faster and faster",
+        "cut_on": "{B} leaping off both feet"
+      },
+      {
+        "start": 18.4,
+        "end": 20.2,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW ANGLE MEDIUM, handheld push-in",
+        "where": "left side of the red ring, wooden bleachers behind {A}",
+        "action": "{B} jumps and throws two kicks in the air, left then right. {A} smothers both on his gloves, answers with a hook that misses, and stumbles backward.",
+        "sound": "two hard smacks, a gasp",
+        "cut_on": "{A}'s back hitting the ropes"
+      },
+      {
+        "start": 20.2,
+        "end": 22.0,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM, fast push-in",
+        "where": "left-hand ropes of the red ring, wooden bleachers behind {A}",
+        "action": "Now {A} is the one trapped, and {B} stays at leg's length. Three turning kicks hammer {A}'s arms, low, high, low, and each one pushes his back deeper into the ropes.",
+        "sound": "three heavy smacks, ropes groaning",
+        "cut_on": "the top rope bending behind {A}'s shoulders"
+      },
+      {
+        "start": 22.0,
+        "end": 23.0,
+        "beat": "hold",
+        "camera": "CLOSE-UP on {A}, locked",
+        "where": "left-hand ropes of the red ring, wooden bleachers behind {A}",
+        "action": "Between his gloves {A} glances back at the rope bending against his shoulders. His eyes return to {B} and he lets his weight go.",
+        "sound": "near silence, one rope creaking",
+        "cut_on": "{B}'s shoulders starting to turn"
+      },
+      {
+        "start": 23.0,
+        "end": 24.6,
+        "beat": "exchange",
+        "strikes": 1,
+        "camera": "LOW ANGLE WIDE side view, fast push-in",
+        "where": "left-hand ropes of the red ring, wooden bleachers behind {A}",
+        "action": "{B} whirls into a full spinning hook kick at the head. {A} sits back into the top rope and bends over it, and the heel whistles past a hand's width above his nose.",
+        "sound": "one huge whoosh, nothing else",
+        "cut_on": "the top rope stretched as far as it goes"
+      },
+      {
+        "start": 24.6,
+        "end": 26.0,
+        "beat": "exchange",
+        "strikes": 1,
+        "camera": "MEDIUM TWO-SHOT, fast tracking right",
+        "where": "left-hand ropes of the red ring, wooden bleachers behind {A}",
+        "action": "The rope slings {A} forward as {B}'s kicking foot comes down. {A} arrives inside the legs with one short left hook under the ribs. {B} folds over the glove, stumbles back a step to the right and his legs give way.",
+        "sound": "a rope twanging, one deep thud",
+        "cut_on": "{B}'s knee dropping to the canvas"
+      },
+      {
+        "start": 26.0,
+        "end": 30.0,
+        "beat": "hold",
+        "camera": "EYE-LEVEL MEDIUM WIDE, slow pull-back",
+        "where": "left side of the red ring, wooden bleachers and yellow apartments behind",
+        "action": "{B} is down on one knee on the right, one arm wrapped round his ribs, and shakes his head with a tired smile. {A} stands over him on the left, lowers his guard and holds out one blue glove to help him up.",
+        "line": {
+          "speaker": "A",
+          "text": "¿Otra vez?",
+          "translation": "Again?",
+          "delivery": "warm, out of breath, in Cuban Spanish"
+        },
+        "sound": "heavy breathing, a pigeon taking off, the street again"
+      }
+    ],
+    "45": [
+      {
+        "start": 0,
+        "end": 1.6,
+        "beat": "hold",
+        "camera": "EYE-LEVEL WIDE, fast push-in",
+        "where": "middle of the red ring, yellow apartments behind",
+        "action": "{A} is already walking forward from the left, gloves high. On the right {B} bounces on his bare toes, side-on, hands low, and his front knee starts to rise.",
+        "sound": "shoes squeaking on canvas, a distant street",
+        "cut_on": "{B}'s front knee snapping up"
+      },
+      {
+        "start": 1.6,
+        "end": 3.8,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM WIDE side view, fast tracking right",
+        "where": "middle of the red ring, yellow apartments behind",
+        "action": "{A} steps in with a jab. {B}'s long front-leg side kick hits his chest first and the jab stops a forearm short. {A} jabs again, and a turning kick slaps hard into his raised arm and shoves him a step back left.",
+        "sound": "a thud, a loud slap of foot on arm",
+        "cut_on": "{A}'s shoes skidding back"
+      },
+      {
+        "start": 3.8,
+        "end": 5.8,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW ANGLE MEDIUM, handheld",
+        "where": "middle of the red ring, yellow apartments behind",
+        "action": "On one standing leg {B} fires two fast turning kicks without putting the foot down, ribs then head. {A} catches the first on his elbow and ducks the second, then swings a right hook that {B} leans away from.",
+        "sound": "two whip-like whooshes, one smack",
+        "cut_on": "{B} turning his back to spin"
+      },
+      {
+        "start": 5.8,
+        "end": 8.0,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "HIGH ANGLE WIDE, fast crane down",
+        "where": "middle of the red ring, yellow apartments behind",
+        "action": "{A} charges behind a straight right. {B} spins his back to him and drives a back kick heel-first into his belly under the punch. {A} flies back left and lands sitting on the canvas, already rolling up onto his feet.",
+        "sound": "a deep thump, the ring boards booming",
+        "cut_on": "{A}'s gloves pushing off the canvas"
+      },
+      {
+        "start": 8.0,
+        "end": 9.2,
+        "beat": "hold",
+        "camera": "CLOSE-UP on {A}, fast push-in",
+        "where": "middle of the red ring, yellow apartments behind",
+        "action": "{A} knocks his blue gloves together and walks straight back in with a grin.",
+        "line": {
+          "speaker": "A",
+          "text": "Otra vez.",
+          "translation": "Again.",
+          "delivery": "amused, out of breath, in Cuban Spanish"
+        },
+        "sound": "two gloves clapping",
+        "cut_on": "{A} stepping sideways instead of forward"
+      },
+      {
+        "start": 9.2,
+        "end": 11.2,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM, fast tracking right",
+        "where": "crossing the red ring to the right, yellow apartments behind",
+        "action": "Now {A} steps across to block every way out. He takes a turning kick on his forearms, walks through a second one, and pops two quick jabs that force {B} backward to the right.",
+        "sound": "two smacks, two sharp snorts of breath",
+        "cut_on": "{B}'s back touching the ropes"
+      },
+      {
+        "start": 11.2,
+        "end": 13.4,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "CLOSE TWO-SHOT, handheld",
+        "where": "right-hand ropes of the red ring, heavy bag hanging outside behind {B}",
+        "action": "Chest to chest on the ropes, there is no room to kick. {B} tries to lift a knee and {A}'s hip jams it down. {A} digs a left hook and a right hook into the body, then an uppercut and a left hook that {B} only just covers with his forearms.",
+        "sound": "four fast dull thuds, ropes creaking",
+        "cut_on": "{B} sinking his weight back into the top rope"
+      },
+      {
+        "start": 13.4,
+        "end": 15.0,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "LOW ANGLE WIDE side view, whip pan left",
+        "where": "right-hand ropes of the red ring, heavy bag hanging outside behind {B}",
+        "action": "{B} leans far back under a wild right hook, and the top rope bends deep behind him. It slings him forward into a huge push kick that hits {A} in the chest and launches him back to the middle.",
+        "sound": "a rope twanging, a heavy thump",
+        "cut_on": "the empty top rope still shaking"
+      },
+      {
+        "start": 15.0,
+        "end": 16.2,
+        "beat": "move",
+        "camera": "OVER-THE-SHOULDER past {A}, fast push-in",
+        "where": "middle of the red ring, heavy bag beyond the far right ropes",
+        "action": "{A} finds his feet and stares past {B} at the top rope, still quivering. {B} is already sprinting at him out of the right side.",
+        "sound": "the rope humming, bare feet slapping canvas",
+        "cut_on": "{B} taking off"
+      },
+      {
+        "start": 16.2,
+        "end": 18.0,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM WIDE side view, fast tracking right",
+        "where": "middle of the red ring moving right, yellow apartments behind",
+        "action": "{B} flies in with a jumping side kick. {A} turns his shoulder and lets it pass his chest, then chases him to the right as he lands with a jab, a straight right and another jab that snap on {B}'s raised forearms.",
+        "sound": "a whoosh, three fast smacks",
+        "cut_on": "{B}'s back hitting the ropes again"
+      },
+      {
+        "start": 18.0,
+        "end": 20.0,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "CLOSE TWO-SHOT, handheld push-in",
+        "where": "right-hand ropes of the red ring, heavy bag hanging outside behind {B}",
+        "action": "{A} hooks left and right to the body. {B} leans into the top rope and springs out with the same push kick, but {A} has read it: he turns aside, the foot slides past, and his straight right thuds into {B}'s shoulder.",
+        "sound": "two thuds, a rope twanging, one smack",
+        "cut_on": "{B}'s hands grabbing the top rope"
+      },
+      {
+        "start": 20.0,
+        "end": 21.6,
+        "beat": "move",
+        "camera": "LOW ANGLE WIDE, fast tracking right",
+        "where": "right-hand ropes of the red ring, heavy bag hanging outside behind {B}",
+        "action": "{B} grips the top rope with both hands, swings both legs over it and drops out of the ring to the right. He lands barefoot on the stone beside the heavy bag, turning to face {A}.",
+        "change": "{B} is now outside the ring, on the courtyard floor to its right",
+        "sound": "rope snapping tight, two feet landing",
+        "cut_on": "{B}'s bare feet slapping the stone"
+      },
+      {
+        "start": 21.6,
+        "end": 23.0,
+        "beat": "move",
+        "camera": "MEDIUM on {B}, handheld",
+        "where": "stone courtyard floor just right of the red ring, beside the heavy bag",
+        "action": "{B} skips backward into the open space and beckons with one hand. Open stone floor all around him, no ropes.",
+        "change": "{A} has ducked out between the ropes and stands on the courtyard floor too, on the left",
+        "line": {
+          "speaker": "B",
+          "text": "밖으로 나와.",
+          "translation": "Come outside.",
+          "delivery": "bright, teasing, in Korean"
+        },
+        "sound": "bare feet skipping on stone",
+        "cut_on": "{A} ducking out between the ropes"
+      },
+      {
+        "start": 23.0,
+        "end": 25.2,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "WIDE-MEDIUM, fast tracking right",
+        "where": "stone courtyard floor just right of the red ring, beside the heavy bag",
+        "action": "With no ropes to stop him {B} circles freely. A turning kick to the ribs, another from the far side, and a side kick to the chest all land on {A}'s arms and gloves. {A} chases with a jab and hits air.",
+        "sound": "three cracking kicks echoing off the walls",
+        "cut_on": "{A}'s shoulder bumping the heavy bag"
+      },
+      {
+        "start": 25.2,
+        "end": 27.2,
+        "beat": "exchange",
+        "strikes": 2,
+        "camera": "MEDIUM side view, whip pan left",
+        "where": "stone courtyard floor just right of the red ring, beside the heavy bag",
+        "action": "The heavy bag hangs between them. {A} slams a right hook into it and it swings at {B}. {B} stops it dead with a side kick that sends it straight back, and the bag bumps {A} off balance to the left.",
+        "sound": "two booming thuds, a chain rattling",
+        "cut_on": "the bag swinging away on its chain"
+      },
+      {
+        "start": 27.2,
+        "end": 28.8,
+        "beat": "exchange",
+        "strikes": 1,
+        "camera": "LOW ANGLE WIDE, fast tracking left",
+        "where": "stone courtyard between the truck tyre and the red ring, heavy bag on the right",
+        "action": "{B} takes one step up on the truck tyre and flies at {A} with a full side kick. {A} crosses both gloves in front of his chest, and the kick hurls him back left and sits him down on the stone against the low edge of the ring.",
+        "sound": "a slap of rubber, one massive thump",
+        "cut_on": "{A}'s back hitting the edge of the ring"
+      },
+      {
+        "start": 28.8,
+        "end": 29.8,
+        "beat": "hold",
+        "camera": "CLOSE-UP on {A}, fast push-in",
+        "where": "on the stone floor, his back against the low edge of the red ring",
+        "action": "Sitting against the ring, {A} looks up at the ropes right above his head, and the grin comes back.",
+        "sound": "breathing, a rope creaking",
+        "cut_on": "{A}'s glove slapping the canvas behind him"
+      },
+      {
+        "start": 29.8,
+        "end": 31.2,
+        "beat": "move",
+        "camera": "HIGH ANGLE WIDE, fast crane up",
+        "where": "over the right-hand ropes of the red ring, courtyard below",
+        "action": "{A} pushes up onto the canvas, rolls backward under the bottom rope and comes up on his feet inside the ring, backing away left. {B} vaults over the top rope right behind him and lands running.",
+        "change": "both are back inside the red ring, {A} left, {B} right",
+        "sound": "canvas booming twice",
+        "cut_on": "{B} landing at a run"
+      },
+      {
+        "start": 31.2,
+        "end": 33.4,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM WIDE side view, fast tracking left",
+        "where": "crossing the red ring to the left, yellow apartments behind",
+        "action": "{B} drives {A} back left with one kick per step: turning kick to the ribs, turning kick to the head, back kick to the belly. {A} blocks, ducks, blocks and throws one jab on the retreat that falls short.",
+        "sound": "kicks cracking on gloves, faster and faster",
+        "cut_on": "{B} leaping off both feet"
+      },
+      {
+        "start": 33.4,
+        "end": 35.2,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW ANGLE MEDIUM, handheld push-in",
+        "where": "left side of the red ring, wooden bleachers behind {A}",
+        "action": "{B} jumps and throws two kicks in the air, left then right. {A} smothers both on his gloves, answers with a hook that misses, and stumbles backward.",
+        "sound": "two hard smacks, a gasp",
+        "cut_on": "{A}'s back hitting the ropes"
+      },
+      {
+        "start": 35.2,
+        "end": 37.0,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM, fast push-in",
+        "where": "left-hand ropes of the red ring, wooden bleachers behind {A}",
+        "action": "Now {A} is the one trapped, and {B} stays at leg's length. Three turning kicks hammer {A}'s arms, low, high, low, and each one pushes his back deeper into the ropes.",
+        "sound": "three heavy smacks, ropes groaning",
+        "cut_on": "the top rope bending behind {A}'s shoulders"
+      },
+      {
+        "start": 37.0,
+        "end": 38.0,
+        "beat": "hold",
+        "camera": "CLOSE-UP on {A}, locked",
+        "where": "left-hand ropes of the red ring, wooden bleachers behind {A}",
+        "action": "Between his gloves {A} glances back at the rope bending against his shoulders. His eyes return to {B} and he lets his weight go.",
+        "sound": "near silence, one rope creaking",
+        "cut_on": "{B}'s shoulders starting to turn"
+      },
+      {
+        "start": 38.0,
+        "end": 39.6,
+        "beat": "exchange",
+        "strikes": 1,
+        "camera": "LOW ANGLE WIDE side view, fast push-in",
+        "where": "left-hand ropes of the red ring, wooden bleachers behind {A}",
+        "action": "{B} whirls into a full spinning hook kick at the head. {A} sits back into the top rope and bends over it, and the heel whistles past a hand's width above his nose.",
+        "sound": "one huge whoosh, nothing else",
+        "cut_on": "the top rope stretched as far as it goes"
+      },
+      {
+        "start": 39.6,
+        "end": 41.0,
+        "beat": "exchange",
+        "strikes": 1,
+        "camera": "MEDIUM TWO-SHOT, fast tracking right",
+        "where": "left-hand ropes of the red ring, wooden bleachers behind {A}",
+        "action": "The rope slings {A} forward as {B}'s kicking foot comes down. {A} arrives inside the legs with one short left hook under the ribs. {B} folds over the glove, stumbles back a step to the right and his legs give way.",
+        "sound": "a rope twanging, one deep thud",
+        "cut_on": "{B}'s knee dropping to the canvas"
+      },
+      {
+        "start": 41.0,
+        "end": 45.0,
+        "beat": "hold",
+        "camera": "EYE-LEVEL MEDIUM WIDE, slow pull-back",
+        "where": "left side of the red ring, wooden bleachers and yellow apartments behind",
+        "action": "{B} is down on one knee on the right, one arm wrapped round his ribs, and shakes his head with a tired smile. {A} stands over him on the left, lowers his guard and holds out one blue glove to help him up.",
+        "line": {
+          "speaker": "A",
+          "text": "¿Otra vez?",
+          "translation": "Again?",
+          "delivery": "warm, out of breath, in Cuban Spanish"
+        },
+        "sound": "heavy breathing, a pigeon taking off, the street again"
+      }
+    ]
+  }
+}
