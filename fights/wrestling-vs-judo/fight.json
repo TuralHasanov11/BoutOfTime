@@ -1,0 +1,494 @@
+{
+  "title": "Wrestling vs Judo",
+  "aspect": "16:9",
+  "logline": "{A} drives through every standing throw, but {B} keeps turning the wrestler's own level change into balance-breaking leverage.",
+  "rule": "{A} owns a low blast double-leg and straight-line control. {B} owns kuzushi, unbalancing the body before a throw. The wrestler can always shoot, but the judoka only has to catch the moment his head and feet drift out of line.",
+  "winner": "B",
+  "outcome": "{B} wins by finding the one half-second when {A}'s head drops too low for his double-leg. {B} breaks his balance sideward, steps across, and finishes with a compact hip throw that puts {A} flat on the mat. Wrestling fans can argue that the taller wrestler was already through with a takedown, but {B} never left him his feet.",
+  "style": {
+    "family": "realistic",
+    "medium": "live_action",
+    "look": "Photorealistic modern sports film, natural skin and sweat, crisp gym light, real tatami texture and worn red mat trim",
+    "avoid": "video game look, plastic skin, cartoon proportions, weightless throws, blood, crowd, lettering on walls",
+    "motion": "Fast and heavy, real balance and footwork, hard level changes, gripping, lifting and controlled mat exits"
+  },
+  "fighters": [
+    {
+      "name": "Wrestler",
+      "origin": "real_world",
+      "label": "Red-singlet wrestler",
+      "look": "Broad-shouldered American man in his late twenties, olive skin, close-cropped dark hair, square jaw, low forehead and compact legs",
+      "outfit": "One-piece deep red wrestling singlet with thin white trim, red wrestling shoes, white ankle socks, no headgear",
+      "voice": "steady, short bursts of breath",
+      "power": "low penetration steps, fast double-leg finishes and heavy top pressure",
+      "color": "deep red"
+    },
+    {
+      "name": "Judoka",
+      "origin": "real_world",
+      "label": "White-gi judoka",
+      "look": "Japanese man in his early thirties, pale skin, swept black hair, narrow dark eyes, lean core and long reach",
+      "outfit": "White judo gi, thick jacket lapped to the left, blue belt, full-length white trousers and white split-toe wrestling shoes",
+      "voice": "quiet, measured grunts",
+      "power": "grips the collar and sleeve, breaks balance by steps and hip turns, then releases with a throw",
+      "color": "white"
+    }
+  ],
+  "arena": {
+    "place": "The main tatami floor at the Kodokan Judo Institute, with a clear green mat and red edge",
+    "light": "Cool overhead gym light, soft reflections from the polished tatami surface",
+    "reactive": "tatami edges ripple under the feet, dust rises from the mat, shoe soles squeak and grip"
+  },
+  "world": {
+    "name": "Kodokan Judo Institute, Tokyo",
+    "when": "present day, weekday afternoon",
+    "basis": "historical",
+    "landmarks": {
+      "green competition mat": "a large square green tatami mat with a red border, the red edge nearest the camera",
+      "wooden rail": "a low polished wooden barrier along the far side of the mat, with square posts",
+      "blue wall panels": "far wall panels in deep blue with pale wooden trim and framed lesson charts",
+      "bronze portrait": "a small dark-bronze portrait bust of Jigoro Kano standing on a low pale plinth"
+    },
+    "details": "stitched tatami seams, red tie-off bands, two clean water bottles on the floor, pale overhead acoustic panels",
+    "avoid": "Olympic event banners, a crowd, modern scoreboards, logos, wrestling ring ropes",
+    "facts": [
+      {
+        "shows": "The Kodokan Judo Institute is in Bunkyo-ku, Tokyo, and was founded in May 1882.",
+        "source": "https://www.kodokan.org/en/about-kodokan/organization/"
+      },
+      {
+        "shows": "The institute is at 1-16-30 Kasuga, Bunkyo-ku, Tokyo.",
+        "source": "https://www.kodokan.org/en/location/"
+      },
+      {
+        "shows": "Olympic wrestling awards takedowns and dangerous throws through control and exposure.",
+        "source": "https://stage.nbcolympics.com/news/wrestling-101-olympic-rules-and-regulations"
+      }
+    ],
+    "liberties": "The wrestlers and their meeting are invented. The belt and gi colors, mat layout and exact training-hours setup are also invented, though the Kodokan name and address are real."
+  },
+  "start_frame": "Eye-level wide shot from one side of the square mat. {A} stands on the left in a low square stance, red singlet, red shoes and one fist near the chest. {B} stands on the right in a taller judo stance, white gi and blue belt, collar and sleeve gripping hands already raised. Three metres of green tatami between them, the blue wall panels behind the gap and the wooden rail on the far side",
+  "ask": "Which two styles step into the Kodokan next?",
+  "sound": "Soft gym air, bare hands gripping cloth, shoes squeaking, mat thumping under falls, breath close but no music",
+  "youtube": {
+    "title": "Wrestling vs Judo: Who Would Win?",
+    "hook": "A wrestler charges low and straight. A judoka waits for the first broken step.",
+    "tags": [
+      "bout of time",
+      "who would win",
+      "wrestling vs judo",
+      "judo vs wrestling",
+      "wrestling",
+      "judo",
+      "martial arts",
+      "takedown",
+      "hip throw",
+      "Kodokan",
+      "Tokyo",
+      "AI fight"
+    ],
+    "thumbnail": "The red-singlet Wrestler lunges left, the white-gi Judoka pivots right over him, green mat and blue wall panels behind. Text: GRIT OR BALANCE",
+    "pinned_comment": "Did judo wait for the right moment, or did wrestling shoot too straight?"
+  },
+  "cuts": {
+    "30": [
+      {
+        "start": 0,
+        "end": 1.5,
+        "beat": "hold",
+        "camera": "EYE-LEVEL WIDE, fast push-in",
+        "where": "center of the green competition mat, blue wall panels behind",
+        "action": "{A} crouches. {B} circles left, one hand high on the collar and one firm on the sleeve.",
+        "sound": "a shoe squeak, a quiet breath",
+        "cut_on": "{A} snapping forward"
+      },
+      {
+        "start": 1.5,
+        "end": 3.5,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW ANGLE MEDIUM, fast tracking right",
+        "where": "center of the green mat, blue wall panels behind",
+        "action": "{A} blasts forward with a level-change sprawl, snaps the double-leg, and drives into {B}. {B} pulls the collar down and pushes the sleeve across, stopping the finish.",
+        "sound": "one shoe squeal and a heavy mat thud",
+        "cut_on": "{B} stepping outside"
+      },
+      {
+        "start": 3.5,
+        "end": 5.5,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM, fast lateral tracking",
+        "where": "center of the green mat, wooden rail behind",
+        "action": "{B} circles the outside, breaks {A}'s balance forward and steps in for a hip throw. {A} posts a hand and ducks the arc, then whips back to his feet.",
+        "sound": "cloth pulling, a hand slapping mat",
+        "cut_on": "{A} scrambling to both feet"
+      },
+      {
+        "start": 5.5,
+        "end": 7.5,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "CLOSE-UP on hands, whip pan to feet",
+        "where": "middle of the green mat, blue wall panels behind",
+        "action": "{A} shoots at the other side, changes direction, and chains from the leg to a body lock. {B} frames on the neck, pulls the elbow away, and regrips the sleeve.",
+        "sound": "short grips tightening, shoes dragging",
+        "cut_on": "{B} pulling the sleeve low"
+      },
+      {
+        "start": 7.5,
+        "end": 8.7,
+        "beat": "hold",
+        "camera": "LOW CLOSE-UP on feet, locked",
+        "where": "near the wooden rail, green mat underfoot",
+        "action": "{A} pauses with one knee bent. {B} inches the lead foot across his line.",
+        "sound": "fabric settling, two shoes breathing",
+        "cut_on": "{B} stepping across"
+      },
+      {
+        "start": 8.7,
+        "end": 10.9,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM TWO-SHOT, fast tracking left",
+        "where": "left half of the green mat, wooden rail behind",
+        "action": "{B} pins the sleeve and pivots behind {A}'s guard. {A} sprawls, lifts an elbow and counters with a heavy inside trip.",
+        "sound": "cloth slapping, the wooden rail humming",
+        "cut_on": "{A} driving toward the rail"
+      },
+      {
+        "start": 10.9,
+        "end": 13.1,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW WIDE, fast push-in",
+        "where": "near the wooden rail, blue wall panels beyond",
+        "action": "{A} traps {B} by the hips and turns for a back take. {B} escapes the waist, drops under the shoulder, and sweeps the near foot.",
+        "sound": "a hard foot scrape, a dull mat impact",
+        "cut_on": "{B} standing into the sweep"
+      },
+      {
+        "start": 13.1,
+        "end": 14.8,
+        "beat": "move",
+        "camera": "HIGH ANGLE WIDE, fast crane down",
+        "where": "center of the green mat, wooden rail behind",
+        "action": "They break apart and circle opposite ways, cutting around the green mat before {A} lowers again.",
+        "sound": "shoes circling, quick breaths",
+        "cut_on": "{A} starting a second shot"
+      },
+      {
+        "start": 14.8,
+        "end": 17.0,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "OVER-THE-SHOULDER past {A}, handheld",
+        "where": "center of the green mat, bronze portrait behind",
+        "action": "{A} feints low, then changes to a high crotch lift. {B} hooks the leg and answers with a low foot sweep that twists {A} sideways.",
+        "sound": "one skin-on-cloth slap, one long shoe squeal",
+        "cut_on": "{A} landing sideways"
+      },
+      {
+        "start": 17.0,
+        "end": 18.9,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "CLOSE TWO-SHOT, handheld",
+        "where": "center of the green mat, wooden rail behind",
+        "action": "{A} sprawls over {B}, strips the collar and starts a cross-face. {B} turns in, knees across and breaks the cross-face with a forearm frame.",
+        "sound": "cloth tearing at the seams, one breath",
+        "cut_on": "{B} slipping under the arm"
+      },
+      {
+        "start": 18.9,
+        "end": 21.1,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW ANGLE MEDIUM, fast half orbit",
+        "where": "center of the green mat, blue wall panels behind",
+        "action": "{A} tries to spin behind; {B} blocks the hip, pulls the head, and hurls {A} across with a loose hip turn. {A} rolls and reaches for a leg.",
+        "sound": "a heel sliding, a broad mat thud",
+        "cut_on": "{A} reaching for the leg"
+      },
+      {
+        "start": 21.1,
+        "end": 22.3,
+        "beat": "hold",
+        "camera": "CLOSE-UP on {A}, fast push-in",
+        "where": "center of the green mat, red border behind",
+        "action": "{A} wipes sweat from his brow and lowers one shoulder. {B} reads the planted knee and opens the collar.",
+        "sound": "breath, one hand dragging over skin",
+        "cut_on": "{A} starting the final shoot"
+      },
+      {
+        "start": 22.3,
+        "end": 24.5,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM, fast tracking right",
+        "where": "center of the green mat, blue wall panels behind",
+        "action": "{A} dives low for the double-leg. {B} first pulls the head high, then steps behind the red shoes and throws {A} over the hip.",
+        "sound": "gi cloth snapping, a compact mat hit",
+        "cut_on": "{A} landing flat"
+      },
+      {
+        "start": 24.5,
+        "end": 26.5,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW ANGLE WIDE, fast push-in",
+        "where": "center of the green mat, wooden rail behind",
+        "action": "{A} attempts a bridge, a roll, and a leg hook from his back. {B} keeps the hips low, releases the leg and pins both shoulders flat.",
+        "sound": "tatami stitching squeaking, then one breath",
+        "cut_on": "{A} looking to the ceiling"
+      },
+      {
+        "start": 26.5,
+        "end": 30,
+        "beat": "hold",
+        "camera": "MEDIUM LOW ANGLE, slow pull-back",
+        "where": "center of the green mat, wooden rail and blue wall behind",
+        "action": "{A} stops moving, pushes up onto one elbow and nods toward {B}. {B} rises, bows, and offers a hand. {A} takes it, both men stand, and {B} remains upright while {A} lowers his head.",
+        "sound": "a single quiet exhale, soft mat settle",
+        "cut_on": "the end of the question"
+      }
+    ],
+    "45": [
+      {
+        "start": 0,
+        "end": 1.5,
+        "beat": "hold",
+        "camera": "EYE-LEVEL WIDE, fast push-in",
+        "where": "green competition mat, blue wall panels behind",
+        "action": "{A} crouches. {B} circles left, collar and sleeve raised.",
+        "sound": "a shoe squeak, a quiet breath",
+        "cut_on": "{A} snapping forward"
+      },
+      {
+        "start": 1.5,
+        "end": 3.5,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW ANGLE MEDIUM, fast tracking right",
+        "where": "center of the green mat, blue wall panels behind",
+        "action": "{A} level-changes, shoots for the double-leg and drives forward. {B} pulls the collar down and pushes the sleeve across, stopping the finish.",
+        "sound": "shoe squeal, a heavy mat thud",
+        "cut_on": "{B} stepping outside"
+      },
+      {
+        "start": 3.5,
+        "end": 5.5,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM, fast lateral tracking",
+        "where": "center of the green mat, wooden rail behind",
+        "action": "{B} circles outside, breaks {A}'s balance forward and pivots for a hip throw. {A} posts and ducks the arc, then whips back to his feet.",
+        "sound": "cloth pulling, a hand slapping mat",
+        "cut_on": "{A} scrambling up"
+      },
+      {
+        "start": 5.5,
+        "end": 7.5,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "CLOSE-UP on hands, whip pan to feet",
+        "where": "middle of the green mat, blue wall panels behind",
+        "action": "{A} changes direction, lifts a body lock and chains to another shoot. {B} frames on the neck, releases the elbow and regrips the sleeve.",
+        "sound": "short grips tightening",
+        "cut_on": "{B} pulling the sleeve low"
+      },
+      {
+        "start": 7.5,
+        "end": 8.7,
+        "beat": "hold",
+        "camera": "LOW CLOSE-UP on feet, locked",
+        "where": "near the wooden rail, green mat underfoot",
+        "action": "{A} pauses with one knee bent. {B} inches the lead foot across his line.",
+        "sound": "fabric settling",
+        "cut_on": "{B} stepping across"
+      },
+      {
+        "start": 8.7,
+        "end": 10.9,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM TWO-SHOT, fast tracking left",
+        "where": "left half of the green mat, wooden rail behind",
+        "action": "{B} pivots behind {A}'s guard. {A} sprawls, lifts an elbow and counters with a heavy inside trip.",
+        "sound": "cloth slapping, the rail humming",
+        "cut_on": "{A} driving to the rail"
+      },
+      {
+        "start": 10.9,
+        "end": 13.1,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW WIDE, fast push-in",
+        "where": "near the wooden rail, blue wall panels beyond",
+        "action": "{A} traps {B} by the hips and turns for a back take. {B} escapes the waist, drops under the shoulder and sweeps the near foot.",
+        "sound": "a foot scrape, a mat impact",
+        "cut_on": "{B} standing into the sweep"
+      },
+      {
+        "start": 13.1,
+        "end": 14.8,
+        "beat": "move",
+        "camera": "HIGH ANGLE WIDE, fast crane down",
+        "where": "center of the green mat, wooden rail behind",
+        "action": "They break apart and circle opposite ways around the green mat before {A} lowers again.",
+        "sound": "shoes circling",
+        "cut_on": "{A} starting the second shot"
+      },
+      {
+        "start": 14.8,
+        "end": 17,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "OVER-THE-SHOULDER past {A}, handheld",
+        "where": "center of the green mat, bronze portrait behind",
+        "action": "{A} feints low, changes to a high crotch lift and drives. {B} hooks the leg and sweeps {A} sideways.",
+        "sound": "cloth slapping, a shoe squeal",
+        "cut_on": "{A} landing sideways"
+      },
+      {
+        "start": 17,
+        "end": 19,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "CLOSE TWO-SHOT, handheld",
+        "where": "center of the green mat, wooden rail behind",
+        "action": "{A} sprawls over {B}, strips the collar and starts a cross-face. {B} turns in and breaks the cross-face with a forearm frame.",
+        "sound": "cloth pulling, one breath",
+        "cut_on": "{B} slipping under"
+      },
+      {
+        "start": 19,
+        "end": 21.1,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW ANGLE MEDIUM, fast half orbit",
+        "where": "center of the green mat, blue wall panels behind",
+        "action": "{A} spins behind; {B} blocks the hip and hurls {A} across with a loose hip turn. {A} rolls and reaches for a leg.",
+        "sound": "heel sliding, a broad mat thud",
+        "cut_on": "{A} reaching for the leg"
+      },
+      {
+        "start": 21.1,
+        "end": 22.3,
+        "beat": "hold",
+        "camera": "CLOSE-UP on {A}, fast push-in",
+        "where": "center of the green mat, red border behind",
+        "action": "{A} wipes sweat from his brow and lowers one shoulder. {B} reads the planted knee and opens the collar.",
+        "sound": "breath, skin on skin",
+        "cut_on": "{A} starting the fake shot"
+      },
+      {
+        "start": 22.3,
+        "end": 24.5,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "MEDIUM, fast tracking right",
+        "where": "center of the green mat, blue wall panels behind",
+        "action": "{A} dives low for the double-leg. {B} pulls the head high, steps behind the red shoes and turns for a hip throw.",
+        "sound": "gi cloth snapping",
+        "cut_on": "{A} deflecting the hip"
+      },
+      {
+        "start": 24.5,
+        "end": 26.5,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "LOW ANGLE WIDE, fast push-in",
+        "where": "center of the green mat, wooden rail behind",
+        "action": "{A} blocks the hip with his left arm and spins to the back. {B} releases the throw and drops to protect the neck.",
+        "sound": "two shoes dragging",
+        "cut_on": "{A} taking top position"
+      },
+      {
+        "start": 26.5,
+        "end": 28.5,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "HIGH ANGLE MEDIUM, fast orbit",
+        "where": "center of the green mat, red border behind",
+        "action": "{A} straps a front headlock, presses for a turn, and reaches for the far arm. {B} frames the jaw and shrugs the weight across.",
+        "sound": "tatami rumbling under bodies",
+        "cut_on": "{B} rolling under"
+      },
+      {
+        "start": 28.5,
+        "end": 30,
+        "beat": "hold",
+        "camera": "CLOSE-UP on {B}'s hand, locked",
+        "where": "center of the green mat, red border behind",
+        "action": "{B} opens the white lapel and grips the loose back collar. {A} keeps the front headlock locked.",
+        "sound": "one slow breath",
+        "cut_on": "{B} turning the wrist"
+      },
+      {
+        "start": 30,
+        "end": 32.2,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW ANGLE MEDIUM, fast tracking left",
+        "where": "center of the green mat, bronze portrait behind",
+        "action": "{B} traps the headlock with the lapel, rolls to the side and pivots {A} onto his shoulder. {A} hooks a leg and fights free.",
+        "sound": "cloth tightening, a low mat thud",
+        "cut_on": "{A} kicking clear"
+      },
+      {
+        "start": 32.2,
+        "end": 34.2,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "MEDIUM, fast lateral tracking",
+        "where": "center of the green mat, wooden rail behind",
+        "action": "{A} shoots again, {B} snaps the head and {A} sprawls. {B} circles to the outside and catches the standing leg.",
+        "sound": "a shoe skidding, cloth snapping",
+        "cut_on": "{B} lifting the leg"
+      },
+      {
+        "start": 34.2,
+        "end": 36.2,
+        "beat": "exchange",
+        "strikes": 4,
+        "camera": "LOW WIDE, fast push-in",
+        "where": "near the wooden rail, blue wall panels behind",
+        "action": "{B} lifts the leg, {A} turns and hops clear, then hits a low single. {B} sprawls with a collar pull and a sleeve frame.",
+        "sound": "one foot clear of mat, a hard sprawl",
+        "cut_on": "{B} locking the balance"
+      },
+      {
+        "start": 36.2,
+        "end": 38.2,
+        "beat": "exchange",
+        "strikes": 3,
+        "camera": "CLOSE TWO-SHOT, handheld",
+        "where": "center of the green mat, blue wall panels behind",
+        "action": "{A} raises his head to finish. {B} draws the head lower than the knee, steps across and reads the dropping shoulder.",
+        "sound": "breath between grips",
+        "cut_on": "{B} committing to the throw"
+      },
+      {
+        "start": 38.2,
+        "end": 41,
+        "beat": "move",
+        "camera": "HIGH ANGLE WIDE, fast crane down",
+        "where": "green competition mat, red border underfoot",
+        "action": "{B} enters with one heavy hip turn and lifts {A} through the air; {A} curls for an exit and kicks the mat once.",
+        "sound": "a wide mat thud",
+        "cut_on": "{A} hitting flat"
+      },
+      {
+        "start": 41,
+        "end": 45,
+        "beat": "hold",
+        "camera": "MEDIUM LOW ANGLE, slow pull-back",
+        "where": "center of the green mat, wooden rail and blue wall behind",
+        "action": "{A} stops moving, pushes up onto one elbow and nods toward {B}. {B} rises, bows, and offers a hand. {A} takes it, both men stand, and {B} remains upright while {A} lowers his head.",
+        "sound": "a single quiet exhale, soft mat settle",
+        "cut_on": "the end of the question"
+      }
+    ]
+  }
+}
